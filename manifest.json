@@ -1,0 +1,26 @@
+{
+  "name": "Mi Escuela App — Esc. N.º 1.281 Katueté",
+  "short_name": "Esc. 1.281",
+  "description": "PWA Escolar — Escuela Básica N.º 1.281 Sagrado Corazón de Jesús, Katueté",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F5F9",
+  "theme_color": "#0F2A54",
+  "lang": "es-PY",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
