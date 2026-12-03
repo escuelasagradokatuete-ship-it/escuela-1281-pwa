@@ -459,9 +459,9 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395';
+const APP_VERSION='2.4-v395b';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95';
+const APP_VERSION_UI='v3.95b';
 if(localStorage.getItem('app_version') !== APP_VERSION){
   // v3.94: conservar tareas, entregas y avisos guardados en cada dispositivo.
   if(!localStorage.getItem('actividades')) localStorage.setItem('actividades', JSON.stringify(actividadesSeed));
@@ -5811,7 +5811,12 @@ function notasApiKey_(grado, turno, seccion){
   return t ? (g+'|'+t) : g;
 }
 function getNotasApiUrl(grado, turno, seccion){
-  const map=Object.assign({},NOTAS_API_URLS,loadStore('notasApiUrls',{}));
+  const _guardadas=loadStore('notasApiUrls',{});
+  if(_guardadas && String(_guardadas['1er Grado|Mañana (TM)|A']||'').indexOf('KBpbX12pyW6AA')>=0){
+    delete _guardadas['1er Grado|Mañana (TM)|A'];
+    try{ saveStore('notasApiUrls', _guardadas); }catch(e){}
+  }
+  const map=Object.assign({},NOTAS_API_URLS,_guardadas);
   const g=String(grado||(currentUser&&(currentUser.hijoGrado||currentUser.grado))||'').trim();
   const t=String(turno||'').trim(), sec=String(seccion||'').trim().toUpperCase();
   if(sec){
