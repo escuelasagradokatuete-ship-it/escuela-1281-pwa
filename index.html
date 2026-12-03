@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.93</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95b</span>
     </div>
   </div>
 </div>
@@ -459,9 +459,9 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395';
+const APP_VERSION='2.4-v395b';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95';
+const APP_VERSION_UI='v3.95b';
 if(localStorage.getItem('app_version') !== APP_VERSION){
   // v3.94: conservar tareas, entregas y avisos guardados en cada dispositivo.
   if(!localStorage.getItem('actividades')) localStorage.setItem('actividades', JSON.stringify(actividadesSeed));
@@ -1932,11 +1932,13 @@ function pushCargarSDK(appId) {
   window.__oneSignalCargado = true;
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   window.OneSignalDeferred.push(function (OneSignal) {
+    const _swScope = new URL('.', location.href).pathname;
     return OneSignal.init({
       appId: appId,
       allowLocalhostAsSecureOrigin: true,
       notifyButton: { enable: false },
-      serviceWorkerParam: { scope: '/' }
+      serviceWorkerPath: _swScope + 'OneSignalSDKWorker.js',
+      serviceWorkerParam: { scope: _swScope }
     }).then(function () {
       const correo = comMiCorreo();
       window.__pushError = '';
@@ -2286,7 +2288,7 @@ try { window.addEventListener('online', function () { try { pushReintentarPendie
  * (da «All included players are not subscribed» aunque el permiso esté dado).
  */
 function pushRevisarArchivos(cb) {
-  const base = location.origin;
+  const base = new URL('.', location.href).href;
   /* 🔧 v3.60 — Antes, si el celular tenía mala señal, el archivo se daba por
    * «faltante» (rojo) aunque estuviera subido: asustaba sin motivo.
    * Ahora se reintenta y, si el service worker del celular ya lo tiene instalado,
@@ -2310,7 +2312,7 @@ function pushRevisarArchivos(cb) {
       }).catch(() => res(false));
     } catch (e) { res(false); }
   });
-  return Promise.all([check('/OneSignalSDKWorker.js'), check('/manifest.json'), porWorker()]).then(r => {
+  return Promise.all([check('OneSignalSDKWorker.js'), check('manifest.json'), porWorker()]).then(r => {
     let worker = r[0];
     if (worker !== 'ok' && r[2]) worker = 'ok-sw';   // el celular ya lo tiene instalado
     const salida = { worker: worker, manifest: r[1] };
@@ -5798,7 +5800,7 @@ function d64(s){ try{ return decodeURIComponent(escape(atob(String(s||'').trim()
 const API_TOKEN = '1281katuete';   // debe coincidir con TOKEN_PWA del Apps Script
 const NOTAS_API_URLS = {
   '9no Grado': d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5Sjk4czF3TEtJUXNnU283Wkh3RVNqOF8zUWswamgyQ2VrT2U5cDljOHRFNUFJMVozQjFFT0swM0JrOWpVYWF5QTQvZXhlYw=='),
-  '1er Grado|Mañana (TM)|A': d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6dmxMcmRzSEZhN0kwMmtFLWVIbVhVRW4wRVNsc1dILUF2aU5YU0dlRzJna0VWQUJkTzVqMmY5S0JwYlgxMnB5VzZBQS9leGVj')
+  '1er Grado|Mañana (TM)|A': d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J3a1NIMG43MnZqUF9NNFpaSjRRbG9URlBWQnZhcmptS1hNWExGWHhrVlUteHNjdmhEU0pfQ2MyX2FYc0Qtajl0S25zdy9leGVj')
 };
 const NOTAS_API_URL = ''; // fallback único (opcional)
 /** Llave de planilla: grado|turno (legado) o grado|turno|sección. */
@@ -5809,7 +5811,12 @@ function notasApiKey_(grado, turno, seccion){
   return t ? (g+'|'+t) : g;
 }
 function getNotasApiUrl(grado, turno, seccion){
-  const map=Object.assign({},NOTAS_API_URLS,loadStore('notasApiUrls',{}));
+  const _guardadas=loadStore('notasApiUrls',{});
+  if(_guardadas && String(_guardadas['1er Grado|Mañana (TM)|A']||'').indexOf('KBpbX12pyW6AA')>=0){
+    delete _guardadas['1er Grado|Mañana (TM)|A'];
+    try{ saveStore('notasApiUrls', _guardadas); }catch(e){}
+  }
+  const map=Object.assign({},NOTAS_API_URLS,_guardadas);
   const g=String(grado||(currentUser&&(currentUser.hijoGrado||currentUser.grado))||'').trim();
   const t=String(turno||'').trim(), sec=String(seccion||'').trim().toUpperCase();
   if(sec){
