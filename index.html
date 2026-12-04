@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95b</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95c</span>
     </div>
   </div>
 </div>
@@ -459,9 +459,9 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395b';
+const APP_VERSION='2.4-v395c';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95b';
+const APP_VERSION_UI='v3.95c';
 if(localStorage.getItem('app_version') !== APP_VERSION){
   // v3.94: conservar tareas, entregas y avisos guardados en cada dispositivo.
   if(!localStorage.getItem('actividades')) localStorage.setItem('actividades', JSON.stringify(actividadesSeed));
@@ -7496,9 +7496,13 @@ function docenteRegistro(d) {
   ].join('|');
 }
 
+function docentesApiUrl_() {
+  return getNotasApiUrl('9no Grado', 'Mañana (TM)', 'A') || alumnoApiUrl();
+}
+
 function docentesSubir(cb) {
   cb = cb || function () { };
-  const url = alumnoApiUrl();
+  const url = docentesApiUrl_();
   if (!url) return cb(false, 'La PWA no tiene configurado el enlace de la planilla');
   const arr = docentesStore();
   if (!arr.length) return cb(false, 'No hay docentes cargados');
@@ -7534,7 +7538,7 @@ function docentesSubir(cb) {
 
 function docentesBajar(cb) {
   cb = cb || function () { };
-  const url = alumnoApiUrl();
+  const url = docentesApiUrl_();
   if (!url) return cb(false, 'La PWA no tiene configurado el enlace de la planilla');
   jsonpCall(url, { docget: '1' }, (res) => {
     if (!res || !res.ok) return cb(false, (res && res.error) || 'La planilla no respondió');
@@ -7586,7 +7590,7 @@ function docentesBajar(cb) {
         nuevos++;
       }
     });
-    guardarDocentes(local);
+    saveStore(DOC_KEY, local);
     docentesMarcarSync('ok', local.length + ' docentes');
     cb(true, { nuevos, actualizados, total: local.length });
   }, { timeout: 45000 });
