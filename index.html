@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95g</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95h</span>
     </div>
   </div>
 </div>
@@ -421,9 +421,9 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395g';
+const APP_VERSION='2.4-v395h';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95g';
+const APP_VERSION_UI='v3.95h';
 if(localStorage.getItem('app_version') !== APP_VERSION){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
@@ -7239,13 +7239,26 @@ function esDocente() { return currentUser && currentUser.role === 'docente'; }
 function esDirector() { return currentUser && currentUser.role === 'director'; }
 
 /* ---------------- materias del 9no (nombres reales de la planilla) -------- */
-const MATERIAS_9NO = [
-  'CASTELLANO', 'GUARANI', 'EDUC. ARTISTICA', 'MATEMATICA',
-  'HIST. Y GEOGRAFIA', 'FORM. ETICA Y CIUD.',
-  'CIENCIAS DE LA NAT. Y DE LA SALUD', 'TRABAJO Y TECNOLOGIA',
-  'EDUCACION FISICA', 'AGRICULTURA', 'BOVINO DE LECHE',
-  'ADMINISTRACION RURAL', 'MANEJO Y CONSER. DE REC NAT Y AGRAG', 'USO UNIFORME'
+const MATERIAS_COMUN_3C = [
+  'LENGUA Y LITERATURA CASTELLANA', 'LENGUA Y LITERATURA GUARANI', 'EDUCACION ARTISTICA',
+  'MATEMATICA', 'HISTORIA Y GEOGRAFIA', 'FORMACION ETICA Y CIUDADANA',
+  'CIENCIAS DE LA NATURALEZA Y DE LA SALUD', 'TRABAJO Y TECNOLOGIA', 'EDUCACION FISICA'
 ];
+const MATERIAS_POR_GRADO = {
+  '7mo Grado': MATERIAS_COMUN_3C.concat([
+    'HORTICULTURA', 'AVICULTURA', 'ADMINISTRACION RURAL', 'INGENIERIA RURAL',
+    'MANEJO Y CONSERVACION DE RECURSOS NATURALES Y AGROECOLOGIA'
+  ]),
+  '8vo Grado': MATERIAS_COMUN_3C.concat([
+    'FRUTICULTURA', 'SUINOTECNIA', 'ADMINISTRACION RURAL',
+    'MANEJO Y CONSERVACION DE RECURSOS NATURALES Y AGROECOLOGIA'
+  ]),
+  '9no Grado': MATERIAS_COMUN_3C.concat([
+    'AGRICULTURA', 'BOVINO DE LECHE', 'ADMINISTRACION RURAL',
+    'MANEJO Y CONSERVACION DE RECURSOS NATURALES Y AGROECOLOGIA'
+  ])
+};
+const MATERIAS_9NO = MATERIAS_POR_GRADO['9no Grado'];
 
 /* ---------------- almacenamiento local de docentes ----------------------- */
 const DOC_KEY = 'adm_docentes';
@@ -7264,11 +7277,11 @@ const CICLOS = [
 ];
 
 const CATALOGO_DEFAULT = {
-  c1: ['CASTELLANO', 'GUARANI', 'MATEMATICA', 'MEDIO NATURAL Y SALUD',
-       'MEDIO SOCIAL Y CULTURAL', 'EDUC. ARTISTICA', 'EDUCACION FISICA', 'FORM. ETICA Y CIU.'],
-  c2: ['CASTELLANO', 'GUARANI', 'MATEMATICA', 'CIENCIAS DE LA NAT. Y DE LA SALUD',
-       'HIST. Y GEOGRAFIA', 'EDUC. ARTISTICA', 'EDUCACION FISICA', 'FORM. ETICA Y CIU.',
-       'TRABAJO Y TECNOLOGIA'],
+  c1: ['LENGUA MATERNA (CASTELLANO)', 'SEGUNDA LENGUA (GUARANI)', 'EXPRESION ARTISTICA',
+       'VIDA SOCIAL Y TRABAJO', 'MEDIO NATURAL Y SALUD', 'MATEMATICA', 'INGLES'],
+  c2: ['LENGUA MATERNA (CASTELLANO)', 'SEGUNDA LENGUA (GUARANI)', 'EDUCACION ARTISTICA',
+       'MATEMATICA', 'CIENCIAS SOCIALES', 'TRABAJO Y TECNOLOGIA', 'CIENCIAS NATURALES',
+       'EDUCACION PARA LA SALUD', 'EDUCACION FISICA', 'INGLES'],
   c3: MATERIAS_9NO.slice()
 };
 
@@ -7298,7 +7311,12 @@ function cicloDeGrado(grado) {
 
 /** Materias que le corresponden a un grado, según su ciclo. */
 function materiasDeGrado(grado) {
-  const c = cicloDeGrado(grado);
+  const g = String(grado || '').trim();
+  const c = cicloDeGrado(g);
+  const guardado = loadStore(CAT_KEY, {}) || {};
+  if (c.id === 'c3' && MATERIAS_POR_GRADO[g] && !(Array.isArray(guardado.c3) && guardado.c3.length)) {
+    return MATERIAS_POR_GRADO[g].slice();
+  }
   return catalogoMaterias()[c.id] || [];
 }
 
@@ -9366,10 +9384,14 @@ function openDocenteForm(id) {
       ${checks}
     </div>
 
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+      <button class="btn btn-ghost" style="font-size:11.5px;padding:5px 9px" onclick="docenteMarcarTitular()">👩‍🏫 Docente titular (sin Inglés)</button>
+      <button class="btn btn-ghost" style="font-size:11.5px;padding:5px 9px" onclick="docenteMarcarSoloIngles()">🇬🇧 Solo Inglés</button>
+      <button class="btn btn-ghost" style="font-size:11.5px;padding:5px 9px" onclick="marcarTodasMaterias(true)">Marcar todas</button>
+      <button class="btn btn-ghost" style="font-size:11.5px;padding:5px 9px" onclick="marcarTodasMaterias(false)">Desmarcar</button>
+    </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="guardarDocenteForm(${d ? d.id : 'null'})">💾 Guardar</button>
-      <button class="btn btn-ghost" onclick="marcarTodasMaterias(true)">Marcar todas</button>
-      <button class="btn btn-ghost" onclick="marcarTodasMaterias(false)">Desmarcar</button>
     </div>
   `);
 }
@@ -9390,17 +9412,35 @@ function docenteChecksMaterias(marcadas, gradosForzados) {
     }
   }
   let html = '';
+  const vistas = new Set();
   CICLOS.forEach(cic => {
     const gs = grados.filter(g => cic.grados.indexOf(g) >= 0);
     if (!gs.length) return;
-    const mats = materiasDeGrado(gs[0]);
-    html += `<div style="font-size:11px;font-weight:800;color:#1D4ED8;margin:6px 0 2px;border-top:1px solid #E2E8F0;padding-top:6px">
-        ${cic.nombre} — ${gs.join(', ')}</div>`;
-    mats.forEach(m => {
-      html += `<label style="display:flex;gap:7px;align-items:flex-start;font-size:12.5px;padding:3px 0">
-        <input type="checkbox" class="dm" value="${m}" ${marcadas.has(m) ? 'checked' : ''} style="margin-top:2px">
-        <span>${m}</span></label>`;
-    });
+    if (cic.id === 'c3') {
+      gs.forEach(g => {
+        const mats = materiasDeGrado(g);
+        html += `<div style="font-size:11px;font-weight:800;color:#1D4ED8;margin:6px 0 2px;border-top:1px solid #E2E8F0;padding-top:6px">
+            ${g}</div>`;
+        mats.forEach(m => {
+          if (vistas.has(m)) return;
+          vistas.add(m);
+          html += `<label style="display:flex;gap:7px;align-items:flex-start;font-size:12.5px;padding:3px 0">
+            <input type="checkbox" class="dm" value="${m}" ${marcadas.has(m) ? 'checked' : ''} style="margin-top:2px">
+            <span>${m}</span></label>`;
+        });
+      });
+    } else {
+      const mats = materiasDeGrado(gs[0]);
+      html += `<div style="font-size:11px;font-weight:800;color:#1D4ED8;margin:6px 0 2px;border-top:1px solid #E2E8F0;padding-top:6px">
+          ${cic.nombre} — ${gs.join(', ')}</div>`;
+      mats.forEach(m => {
+        if (vistas.has(m)) return;
+        vistas.add(m);
+        html += `<label style="display:flex;gap:7px;align-items:flex-start;font-size:12.5px;padding:3px 0">
+          <input type="checkbox" class="dm" value="${m}" ${marcadas.has(m) ? 'checked' : ''} style="margin-top:2px">
+          <span>${m}</span></label>`;
+      });
+    }
   });
   if (!html) html = '<div style="font-size:12px;color:#B45309">Marcá primero los cursos de arriba y acá aparecen las materias.</div>';
   return html;
@@ -9416,6 +9456,13 @@ function docenteRefrescarMaterias() {
 function docenteMarcarTurno(turno, v) {
   document.querySelectorAll('.dc').forEach(c => { if (c.dataset.turno === turno) c.checked = !!v; });
   docenteResumenCursos();
+  docenteRefrescarMaterias();
+}
+function docenteMarcarTitular() {
+  document.querySelectorAll('.dm').forEach(c => { c.checked = !/ingl[eé]s/i.test(String(c.value || '')); });
+}
+function docenteMarcarSoloIngles() {
+  document.querySelectorAll('.dm').forEach(c => { c.checked = /ingl[eé]s/i.test(String(c.value || '')); });
 }
 function docenteResumenCursos() {
   const n = [...document.querySelectorAll('.dc')].filter(c => c.checked).length;
