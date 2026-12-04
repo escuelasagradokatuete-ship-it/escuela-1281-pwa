@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95c</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95d</span>
     </div>
   </div>
 </div>
@@ -459,9 +459,9 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395c';
+const APP_VERSION='2.4-v395d';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95c';
+const APP_VERSION_UI='v3.95d';
 if(localStorage.getItem('app_version') !== APP_VERSION){
   // v3.94: conservar tareas, entregas y avisos guardados en cada dispositivo.
   if(!localStorage.getItem('actividades')) localStorage.setItem('actividades', JSON.stringify(actividadesSeed));
@@ -1160,6 +1160,23 @@ function startApp(){
   // 📢 docente: avisos de Dirección + notificaciones en el celular
   try{ if(currentUser && (currentUser.role==='docente'||currentUser.role==='director')){ pushIniciar(); } }catch(e){}
   try{ if(currentUser && currentUser.role==='docente'){ comAutoSync(); } }catch(e){}
+  // ⬇️ v3.95d: al abrir como Dirección o Docente, bajar alumnos de 1.º y refrescar ficha docente
+  try{
+    if(currentUser && (currentUser.role==='docente'||currentUser.role==='director') && navigator.onLine!==false){
+      if(typeof padron1MAPull_==='function'){
+        padron1MAPull_((ok)=>{ if(ok && (currentView==='asistencia'||currentView==='alumnos'||currentView==='dashboard')) refrescar(); });
+      }
+      if(currentUser.role==='docente' && typeof docentesBajar==='function'){
+        docentesBajar((ok)=>{
+          if(!ok) return;
+          try{
+            const d=(docentesStore()||[]).find(x=>String(x.correo||'').toLowerCase()===String(currentUser.email||'').toLowerCase());
+            if(d){ currentUser.docente=docenteNormalizar(d); currentUser.grado=currentUser.docente.grado; currentUser.materias=currentUser.docente.materias; guardarSesion(); if(currentView==='asistencia'||currentView==='dashboard') refrescar(); }
+          }catch(e){}
+        });
+      }
+    }
+  }catch(e){}
   // 👕 el padre y el alumno traen su uniforme de la planilla (para verlo en el inicio)
   try{ if(currentUser && (currentUser.role==='padre'||currentUser.role==='estudiante')){ uniSincronizar_(true); } }catch(e){}
   window.scrollTo(0,0);
