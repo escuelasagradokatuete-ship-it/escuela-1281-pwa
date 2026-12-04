@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95e</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95f</span>
     </div>
   </div>
 </div>
@@ -459,9 +459,9 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395e';
+const APP_VERSION='2.4-v395f';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95e';
+const APP_VERSION_UI='v3.95f';
 if(localStorage.getItem('app_version') !== APP_VERSION){
   // v3.94: conservar tareas, entregas y avisos guardados en cada dispositivo.
   if(!localStorage.getItem('actividades')) localStorage.setItem('actividades', JSON.stringify(actividadesSeed));
@@ -4147,18 +4147,15 @@ function asisPendQuitar(fecha) {
  *  así la hoja nunca queda con «(sin nombre)». */
 function asisPaquete(fecha) {
   const dia = asisStore()[fecha] || {};
-  const esCtl = asisEsControl();
   const nombres = {};
-  if (esCtl) {
-    try {
-      (alumnosCurso() || []).forEach(a => {
-        const ci = soloDig(a.cedula);
-        if (ci) nombres[ci] = String(a.nombre || '').replace(/[;=:|]/g, ' ').trim();
-      });
-    } catch (e) { }
-  }
+  try {
+    (alumnosCurso() || []).forEach(a => {
+      const ci = soloDig(a.cedula);
+      if (ci) nombres[ci] = String(a.nombre || '').replace(/[;=:|]/g, ' ').trim();
+    });
+  } catch (e) { }
   return Object.keys(dia).map(ci => {
-    const n = esCtl ? (nombres[ci] || '') : '';
+    const n = nombres[ci] || '';
     return ci + '=' + dia[ci] + (n ? ':' + n : '');
   }).join(';');
 }
