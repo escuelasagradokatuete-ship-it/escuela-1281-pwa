@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95f</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95g</span>
     </div>
   </div>
 </div>
@@ -355,45 +355,7 @@ if(ADM_ALUMNOS.length){
  * Ahora los datos salen del padrón real: la planilla de la escuela o los del 9no de acá abajo. */
 // ===== ALUMNOS REALES — 9no GRADO TURNO MAÑANA (Esc. 1.281 Katueté) =====
 // Fuente: planilla oficial del 9no. La cédula es la llave de acceso del padre.
-const ALUMNOS_9NO_TM = [
-  {codigo:'8770311', nombre:'ACOSTA ORTELLADO, TALLYSSON DANIEL', cedula:'8770311', cel:'0984 279054', pin:'0311'},
-  {codigo:'8389305', nombre:'AGUERO RAMOS, CESAR DENIS', cedula:'8389305', cel:'0981 787110', pin:'9305'},
-  {codigo:'8390750', nombre:'AGUERO RAMOS, JENIFER', cedula:'8390750', cel:'0981 787110', pin:'0750'},
-  {codigo:'7126743', nombre:'ALVARENGA SOSA, ANDREA AVIGAIL', cedula:'7126743', cel:'0985 509199', pin:'6743'},
-  {codigo:'7682083', nombre:'AREVALO IRALA, GLADIS RAMONA', cedula:'7682083', cel:'0986 393974', pin:'2083'},
-  {codigo:'7994548', nombre:'ARGUELLO GONZALEZ, LEONARDO TORIBIO', cedula:'7994548', cel:'0987 166620', pin:'4548'},
-  {codigo:'7408530', nombre:'BASTIAN BLOCH, CARMEN', cedula:'7408530', cel:'0982 672266', pin:'8530'},
-  {codigo:'1450129', nombre:'BENITEZ OLIVEIRA, SUZIANE', cedula:'1450129', cel:'0986 553058', pin:'0129'},
-  {codigo:'8846327', nombre:'BOGADO VENEGA, ARNALDO', cedula:'8846327', cel:'0993 518772', pin:'6327'},
-  {codigo:'9233361', nombre:'BOGADO WEISS, ALAN DAVID', cedula:'9233361', cel:'0983 259879', pin:'3361'},
-  {codigo:'7842251', nombre:'CACERES MARECO, ANGELLIS YASIRA', cedula:'7842251', cel:'0984 750757', pin:'2251'},
-  {codigo:'7460511', nombre:'CANDIA PENAYO, FIORELLA', cedula:'7460511', cel:'0983 562470', pin:'0511'},
-  {codigo:'9210855', nombre:'DA COSTA MARTINEZ, DANIELA MARISOL', cedula:'9210855', cel:'0984 393919', pin:'0855'},
-  {codigo:'8185388', nombre:'DE MELLO SCHULLA, NAIARA ELOA', cedula:'8185388', cel:'0986 377326', pin:'5388'},
-  {codigo:'8289933', nombre:'DE SOUZA MADEIRA, ALLANA', cedula:'8289933', cel:'0983 108793', pin:'9933'},
-  {codigo:'7513807', nombre:'ESCHER SCHMITZ, ALISON LUIS', cedula:'7513807', cel:'0984 589714', pin:'3807'},
-  {codigo:'7313919', nombre:'FARIAS MONGELOS, FERNANDO', cedula:'7313919', cel:'0986 601296', pin:'3919'},
-  {codigo:'7219737', nombre:'FRUTOS ACOSTA, ORTENCIA ABIGAIL', cedula:'7219737', cel:'0985 396839', pin:'9737'},
-  {codigo:'7435806', nombre:'GALVALISIS MARECO, GEOVANNA MABELY', cedula:'7435806', cel:'0987 292910', pin:'5806'},
-  {codigo:'7287693', nombre:'GIMENEZ DUARTE, MATHIAS EZEQUIEL', cedula:'7287693', cel:'0985 396839', pin:'7693'},
-  {codigo:'7439305', nombre:'GONCALVES WEIGMANN, VITORIA EMANUELLY', cedula:'7439305', cel:'0983 920752', pin:'9305'},
-  {codigo:'8428398', nombre:'GONZALEZ, CAMILA EUGENIA', cedula:'8428398', cel:'0985 419150', pin:'8398'},
-  {codigo:'8421317', nombre:'GONZALEZ MOLDENHAUER, ANA', cedula:'8421317', cel:'0985 572671', pin:'1317'},
-  {codigo:'7534634', nombre:'GRUNEVALDT SALES, ARTHUR PIETRO', cedula:'7534634', cel:'0983 156618', pin:'4634'},
-  {codigo:'7466675', nombre:'LOPEZ MACAN, LISA GUADALUPE', cedula:'7466675', cel:'0973 178570', pin:'6675'},
-  {codigo:'147457472', nombre:'MAGALLAES DE ANDRADE, ANA LARA', cedula:'147457472', cel:'0985 568257', pin:'7472'},
-  {codigo:'7240217', nombre:'MARTINELI PERALTA, KETLIN KAUANE', cedula:'7240217', cel:'0983 673672', pin:'0217'},
-  {codigo:'7035158', nombre:'ORTIGOZA ARAUJO, JULIANA', cedula:'7035158', cel:'0985 264734', pin:'5158'},
-  {codigo:'7612170', nombre:'PERALTA BOGARIN, YENIFER DAHIANA', cedula:'7612170', cel:'0983 980614', pin:'2170'},
-  {codigo:'8016816', nombre:'PIREZ BATISTI, GABRIEL CAUA', cedula:'8016816', cel:'0983 764870', pin:'6816'},
-  {codigo:'162419862', nombre:'QUICHARO SARAIVA, GEOVANA', cedula:'162419862', cel:'0983 132166', pin:'9862'},
-  {codigo:'8033595', nombre:'QUINTANA FERNANDEZ, NELSON RAMON', cedula:'8033595', cel:'0983 820319', pin:'3595'},
-  {codigo:'8814646', nombre:'ROSSATO FRANCO, JORGE LUIS', cedula:'8814646', cel:'0983 555622', pin:'4646'},
-  {codigo:'8235021', nombre:'SUAREZ FACHINI, SARA KAMILY', cedula:'8235021', cel:'0983 648524', pin:'5021'},
-  {codigo:'7635435', nombre:'VERA CABALLERO, MIRIAN ANALIA', cedula:'7635435', cel:'0984 536043', pin:'5435'},
-  {codigo:'7474422', nombre:'VERA LEZCANO, NATALIA FIORELLA', cedula:'7474422', cel:'0986 353156', pin:'4422'},
-  {codigo:'8553571', nombre:'VILLAR APONTE, ANA LUIZA', cedula:'8553571', cel:'0984 007819', pin:'3571'},
-];
+const ALUMNOS_9NO_TM = []; // Limpiado: 1er Grado TM es el único curso oficial
 
 // Se agregan SIEMPRE a la lista (además de lo que cargue el Director en el panel)
 ALUMNOS_9NO_TM.forEach(a=>{
@@ -459,14 +421,24 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395f';
+const APP_VERSION='2.4-v395g';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95f';
+const APP_VERSION_UI='v3.95g';
 if(localStorage.getItem('app_version') !== APP_VERSION){
-  // v3.94: conservar tareas, entregas y avisos guardados en cada dispositivo.
-  if(!localStorage.getItem('actividades')) localStorage.setItem('actividades', JSON.stringify(actividadesSeed));
-  if(!localStorage.getItem('entregasInteractivas')) localStorage.setItem('entregasInteractivas', JSON.stringify([]));
-  if(!localStorage.getItem('notifs')) localStorage.setItem('notifs', JSON.stringify(notifsSeed));
+  // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
+  try{
+    const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
+    if(Array.isArray(_al)){
+      localStorage.setItem('adm_alumnos', JSON.stringify(_al.filter(a => String(a && a.grado || '') === '1er Grado')));
+    }
+    localStorage.setItem('adm_sin_seed', 'true');
+    localStorage.setItem('justificativos', JSON.stringify([]));
+    localStorage.setItem('notifs', JSON.stringify([]));
+    localStorage.setItem('actividades', JSON.stringify([]));
+    localStorage.setItem('entregasInteractivas', JSON.stringify([]));
+    localStorage.setItem('adm_movimientos', JSON.stringify([]));
+    localStorage.removeItem('asis9_v1');
+  }catch(e){}
   localStorage.setItem('app_version', APP_VERSION);
   console.log('Actualizado a',APP_VERSION);
 }
@@ -5798,8 +5770,8 @@ function renderReportes(){
 // Para agregar otro grado: agregá la clave y el valor codificado con d64().
 function d64(s){ try{ return decodeURIComponent(escape(atob(String(s||'').trim()))); }catch(e){ return ''; } }
 const API_TOKEN = '1281katuete';   // debe coincidir con TOKEN_PWA del Apps Script
+const DOCENTES_URL_FIJA = d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5Sjk4czF3TEtJUXNnU283Wkh3RVNqOF8zUWswamgyQ2VrT2U5cDljOHRFNUFJMVozQjFFT0swM0JrOWpVYWF5QTQvZXhlYw==');
 const NOTAS_API_URLS = {
-  '9no Grado': d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5Sjk4czF3TEtJUXNnU283Wkh3RVNqOF8zUWswamgyQ2VrT2U5cDljOHRFNUFJMVozQjFFT0swM0JrOWpVYWF5QTQvZXhlYw=='),
   '1er Grado|Mañana (TM)|A': d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J3a1NIMG43MnZqUF9NNFpaSjRRbG9URlBWQnZhcmptS1hNWExGWHhrVlUteHNjdmhEU0pfQ2MyX2FYc0Qtajl0S25zdy9leGVj')
 };
 const NOTAS_API_URL = ''; // fallback único (opcional)
@@ -6863,11 +6835,8 @@ function alumnosBajarLegacy_(cb) {
 function alumnosBajar(cb){
   cb=cb||function(){};
   padron1MAPull_((ok1,det1)=>{
-    alumnosBajarLegacy_((ok2,det2)=>{
-      if(ok2) return cb(true,det2);
-      if(ok1) return cb(true,det1);
-      cb(false,det2||det1||'No se pudo sincronizar el padrón');
-    });
+    if(ok1) return cb(true,det1);
+    cb(false,det1||'No se pudo sincronizar el padrón de 1.º Grado');
   });
 }
 
@@ -7497,7 +7466,7 @@ function docenteRegistro(d) {
 }
 
 function docentesApiUrl_() {
-  return getNotasApiUrl('9no Grado', 'Mañana (TM)', 'A') || alumnoApiUrl();
+  return DOCENTES_URL_FIJA || getNotasApiUrl('1er Grado', 'Mañana (TM)', 'A') || alumnoApiUrl();
 }
 
 function docentesSubir(cb) {
