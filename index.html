@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95d</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95e</span>
     </div>
   </div>
 </div>
@@ -459,9 +459,9 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395d';
+const APP_VERSION='2.4-v395e';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95d';
+const APP_VERSION_UI='v3.95e';
 if(localStorage.getItem('app_version') !== APP_VERSION){
   // v3.94: conservar tareas, entregas y avisos guardados en cada dispositivo.
   if(!localStorage.getItem('actividades')) localStorage.setItem('actividades', JSON.stringify(actividadesSeed));
@@ -4113,26 +4113,12 @@ function asisGuardar(store) { saveStore(asisKey(), store); }
 // Si no hay internet, queda en cola y se sube sola después.
 // ============================================================================
 
+const ASIS_URL_FIJA = 'https://script.google.com/macros/s/AKfycbxJpDUjjbAaYDkAjCb-TY5VTyihwgU3OAahY2D29M8aw39bO5uV4Hx_Bv9PmqDaieD0Vw/exec';
 function asisApiUrl() {
-  // 🏫 cada curso apunta a SU planilla (grado + turno).
-  // ⚠️ v3.86: YA NO se cae a la planilla del 9no. Antes, si el 8vo no estaba
-  // vinculado, la asistencia del 8vo se guardaba en la planilla del 9no y se
-  // mezclaban los cursos. Ahora, si falta vincular, se avisa y queda en cola.
-  try {
-    return getNotasApiUrl(asisGradoActual(), asisTurnoActual(), asisSeccionActual());
-  } catch (e) { return ''; }
+  return ASIS_URL_FIJA;
 }
-/* 👩‍🏫 El registro por materia vive en el MÓDULO DE COMUNICADOS (hoja
- * ASISTENCIA_CONTROL), no en el servidor de notas de la escuela.
- * Antes se mandaba al servidor equivocado y por eso NO se guardaba. */
 function asisApiControl() {
-  try {
-    if (typeof comUrl === 'function') {
-      const u = comUrl();
-      if (u) return u;
-    }
-  } catch (e) { }
-  try { return (typeof COM_URL_FIJA === 'string') ? COM_URL_FIJA : ''; } catch (e) { return ''; }
+  return ASIS_URL_FIJA;
 }
 
 function asisSyncEstado() {
@@ -4223,7 +4209,7 @@ function asisBajarDia(fecha, cb) {
   const url = asisEsControl() ? asisApiControl() : asisApiUrl();
   if (!url) return cb(false, 'Sin enlace configurado');
   const pDia = asisEsControl()
-    ? { asisctlget: '1', fecha: fecha, curso: asisEtiqueta(), materia: asisMateriaActual() }
+    ? { asisctlget: '1', fecha: fecha, curso: asisEtiqueta(), materia: asisMateriaActual(), docente: (currentUser && (currentUser.name || currentUser.email)) || 'Docente' }
     : { asisdia: fecha, curso: asisEtiqueta() };
   jsonpCall(url, pDia, (res) => {
     if (!res || !res.ok) return cb(false, (res && res.error) || 'Sin respuesta');
@@ -4245,7 +4231,7 @@ function asisBajarTodo(cb) {
   const url = asisEsControl() ? asisApiControl() : asisApiUrl();
   if (!url) return cb(false, 'Sin enlace configurado');
   const pTodo = asisEsControl()
-    ? { asisctltodo: '1', curso: asisEtiqueta(), materia: asisMateriaActual() }
+    ? { asisctltodo: '1', curso: asisEtiqueta(), materia: asisMateriaActual(), docente: (currentUser && (currentUser.name || currentUser.email)) || 'Docente' }
     : { asistodo: '1', curso: asisEtiqueta() };
   jsonpCall(url, pTodo, (res) => {
     if (!res || !res.ok) return cb(false, (res && res.error) || 'Sin respuesta');
