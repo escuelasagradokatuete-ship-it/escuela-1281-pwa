@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95m</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95n</span>
     </div>
   </div>
 </div>
@@ -421,9 +421,9 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395m';
+const APP_VERSION='2.4-v395n';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95m';
+const APP_VERSION_UI='v3.95n';
 if(localStorage.getItem('app_version') !== APP_VERSION){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
@@ -10780,7 +10780,7 @@ function aporSincronizar_(silencioso) {
   });
 }
 function aporSet(id, estado) {
-  const dia = aporHoy(), por = (currentUser && currentUser.name) || 'Dirección';
+  const dia = aporHoy(), por = 'ACE';
   const u = aporStore(), hh = aporHist();
   u[String(id)] = { estado: estado, fecha: dia, por: por };
   hh[aporClave(id, dia)] = { id: String(id), fecha: dia, estado: estado, por: por, nube: false };
@@ -10801,7 +10801,7 @@ function aporSetTodos(estado) {
   const alumnos = (typeof uniAlumnos === 'function') ? uniAlumnos() : [];
   if (!alumnos.length) return toast('⚠️ No hay alumnos activos en el curso');
   if (!confirm('¿Marcar ' + e.t + ' a los ' + alumnos.length + ' alumnos del curso?')) return;
-  const dia = aporHoy(), por = (currentUser && currentUser.name) || 'Dirección';
+  const dia = aporHoy(), por = 'ACE';
   const u = aporStore(), hh = aporHist();
   alumnos.forEach(a => {
     u[String(a.id)] = { estado: estado, fecha: dia, por: por };
@@ -10945,19 +10945,27 @@ function renderAporte() {
   const mio = aporDe(id);
   const st = mio ? aporEstado(mio.estado) : null;
 
+  const APOR_MENSAJES = {
+    total: '¡Muchas gracias! La ACE agradece y valora profundamente su compromiso y colaboración. Su aporte fortalece las mejoras de nuestra escuela en beneficio de todos los niños y niñas.',
+    parcial: '¡Muchas gracias por su colaboración inicial! La ACE valora su apoyo y le solicita amablemente completar el pago total cuando le sea posible, para seguir impulsando mejoras en beneficio de nuestros hijos e hijas.',
+    pendiente: 'La ACE le recuerda con mucho respeto que su aporte voluntario se encuentra pendiente. Su colaboración es fundamental para mejorar las condiciones y el bienestar de sus hijos e hijas en la escuela.'
+  };
+  const msgAporte = st ? (APOR_MENSAJES[st.k] || '') : '';
+
   return `<div class="card">
     <div class="card-title">🤝 Aporte voluntario — ${nombre}</div>
     <div class="card-sub">${esPadre ? (currentUser.hijoCursoNombre || '') : (currentUser.cursoNombre || '')} • 👁️ Solo lectura</div>
-    ${st ? `<div style="margin-top:14px;background:${st.bg};border:1px solid ${st.br};border-radius:14px;padding:16px;text-align:center">
+    ${st ? `<div style="margin-top:14px;background:${st.bg};border:1px solid ${st.br};border-radius:14px;padding:18px 16px;text-align:center">
         <div style="font-size:34px">${st.ic}</div>
         <b style="font-size:19px;color:${st.fg}">${st.t}</b>
-        ${mio && mio.fecha ? `<div style="font-size:11.5px;color:#475569;margin-top:4px">Registrado el ${mio.fecha}</div>` : ''}
-        ${mio && mio.por ? `<div style="font-size:11px;color:#64748B;margin-top:2px">Por ${mio.por}</div>` : ''}
-        <div style="margin-top:8px"><span class="pill" style="background:white;color:${st.fg};border:1px solid ${st.br}">👁️ Solo lectura</span></div>
+        ${msgAporte ? `<p style="font-size:13px;line-height:1.5;color:#1E293B;margin:10px auto 6px;max-width:460px">${msgAporte}</p>` : ''}
+        ${mio && mio.fecha ? `<div style="font-size:11.5px;color:#475569;margin-top:6px">Registrado el ${mio.fecha} · Registrado por la ACE</div>` : '<div style="font-size:11.5px;color:#475569;margin-top:6px">Registrado por la ACE</div>'}
+        <div style="margin-top:10px"><span class="pill" style="background:white;color:${st.fg};border:1px solid ${st.br}">👁️ Solo lectura</span></div>
       </div>`
       : `<div style="margin-top:14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:16px;text-align:center">
         <div style="font-size:30px">🤝</div>
         <b style="font-size:14px;color:#334155">Todavía sin registro en este celular</b>
+        <p style="font-size:12.5px;color:#64748B;margin:6px auto 0;max-width:440px">El aporte voluntario administrado por la ACE ayuda a sostener mejoras para el bienestar de sus hijos e hijas.</p>
       </div>`}
   </div>`;
 }
