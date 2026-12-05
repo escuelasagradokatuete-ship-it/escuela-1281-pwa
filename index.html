@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95j</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95l</span>
     </div>
   </div>
 </div>
@@ -421,9 +421,9 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395j';
+const APP_VERSION='2.4-v395l';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95j';
+const APP_VERSION_UI='v3.95l';
 if(localStorage.getItem('app_version') !== APP_VERSION){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
@@ -1150,7 +1150,7 @@ function startApp(){
     }
   }catch(e){}
   // 👕 el padre y el alumno traen su uniforme de la planilla (para verlo en el inicio)
-  try{ if(currentUser && (currentUser.role==='padre'||currentUser.role==='estudiante')){ uniSincronizar_(true); } }catch(e){}
+  try{ if(currentUser && (currentUser.role==='padre'||currentUser.role==='estudiante')){ uniSincronizar_(true); if(currentUser.role==='padre' && typeof aporSincronizar_==='function') aporSincronizar_(true); } }catch(e){}
   window.scrollTo(0,0);
 }
 
@@ -2482,6 +2482,7 @@ function buildSidebar(){
       {id:'dashboard', ic:'📊', label:'Panel', sub:'Mis materias'},
       {id:'asistencia', ic:'✅', label:'Asistencia', sub:'Mi curso'},
       {id:'uniforme', ic:'👕', label:'Uniforme', sub:'Completo / incompleto'},
+    {id:'aporte', ic:'🤝', label:'Aporte voluntario', sub:'Total / parcial / pendiente'},
       {id:'familias', ic:'📢', label:'Aviso a familias', sub:'Por WhatsApp'},
       {id:'actividades', ic:'✨', label:'Tareas', sub:'Mis materias'},
       {id:'avisos', ic:'📢', label:'Avisos de Dirección', sub:'Con acuse de lectura'},
@@ -2497,7 +2498,7 @@ function buildSidebar(){
   } else if(isEst){
     items=[{id:'dashboard',ic:'🏠',label:'Inicio',sub:'Mi progreso'},{id:'avisosfam',ic:'📢',label:'Avisos',sub:'De la maestra'},{id:'actividades',ic:'✨',label:'Mis tareas',sub:'¡Hazlas aquí!'},{id:'calificaciones',ic:'📊',label:'Mis notas',sub:'Boletín'},{id:'asistencia',ic:'✅',label:'Mi asistencia',sub:'Mes'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Mi kit'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:currentUser.grado},{id:'recursos',ic:'📂',label:'Recursos',sub:'Material'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'Profes'}];
   } else {
-    items=[{id:'dashboard',ic:'🏠',label:'Inicio',sub:'Mi hijo/a'},{id:'avisosfam',ic:'📢',label:'Avisos de la escuela',sub:'De la maestra'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Solo lectura'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Solo lectura'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Solo lectura'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'A la maestra'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Solo lectura'},{id:'informes',ic:'📄',label:'Informes',sub:'Solo lectura'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'Solo lectura'},{id:'recursos',ic:'📂',label:'Recursos',sub:'Material'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'Solo lectura'}];
+    items=[{id:'dashboard',ic:'🏠',label:'Inicio',sub:'Mi hijo/a'},{id:'avisosfam',ic:'📢',label:'Avisos de la escuela',sub:'De la maestra'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Solo lectura'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Solo lectura'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Solo lectura'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'A la maestra'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Solo lectura'},{id:'aporte',ic:'🤝',label:'Aporte voluntario',sub:'Solo lectura'},{id:'informes',ic:'📄',label:'Informes',sub:'Solo lectura'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'Solo lectura'},{id:'recursos',ic:'📂',label:'Recursos',sub:'Material'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'Solo lectura'}];
   }
   // Solo el Director puede cargar/editar alumnos
   if(currentUser.role==='director'){
@@ -2530,7 +2531,7 @@ function buildSidebar(){
   const NAV_CORTO={dashboard:'Panel',asistencia:'Asistencia',actividades:'Tareas',calificaciones:'Notas',
     informes:'Informes',mensajes:'Mensajes',avisos:'Avisos',cuadernillos:'Cuadern.',recursos:'Recursos',
     comunicados:'Comunic.',notifs:'Avisos',reportes:'Reportes',alumnos:'Alumnos',docentes:'Docentes',
-    movimientos:'Movim.',uniforme:'Uniforme',justificativos:'Justif.',familias:'Familias',avisosfam:'Avisos'};
+    movimientos:'Movim.',uniforme:'Uniforme',aporte:'Aporte',justificativos:'Justif.',familias:'Familias',avisosfam:'Avisos'};
   const corto = (it)=> NAV_CORTO[it.id] || String(it.label||'').split(' ')[0].slice(0,9);
   const hayMas = items.length > 5;
   const visibles = hayMas ? items.slice(0,4) : items.slice(0,5);
@@ -2675,6 +2676,7 @@ function navigate(v){
   if(v==='gestioncontenido'){ c.innerHTML=renderGestionContenido(); setTimeout(()=>contenidoAdminCargar(false),80); }
   if(v==='calificaciones') c.innerHTML=renderCalificaciones();
   if(v==='uniforme'){ c.innerHTML=renderUniforme(); try{ uniSincronizar_(); }catch(e){} }
+    if(v==='aporte'){ c.innerHTML=renderAporte(); try{ aporSincronizar_(); }catch(e){} }
   if(v==='informes') c.innerHTML=renderInformes();
   if(v==='mensajes'){
     c.innerHTML=renderMensajes();
@@ -7197,14 +7199,14 @@ function contenidoAdminCambiar_(tipo,idCod,estado){
 /* Módulos permitidos por rol. Si no está en la lista, no entra. */
 const PERMISOS = {
   director: ['dashboard', 'alumnos', 'movimientos', 'docentes', 'asistencia', 'familias', 'actividades',
-    'calificaciones', 'uniforme', 'informes', 'mensajes', 'cuadernillos', 'recursos',
+    'calificaciones', 'uniforme', 'aporte', 'informes', 'mensajes', 'cuadernillos', 'recursos',
     'notifs', 'reportes', 'diagnostico', 'comunicados', 'gestioncontenido', 'plataformas'],
   docente: ['dashboard', 'asistencia', 'actividades', 'calificaciones',
     'informes', 'mensajes', 'cuadernillos', 'recursos', 'avisos', 'plataformas', 'familias', 'uniforme'],
   estudiante: ['dashboard', 'avisosfam', 'actividades', 'calificaciones', 'asistencia',
     'uniforme', 'cuadernillos', 'recursos', 'notifs'],
   padre: ['dashboard', 'avisosfam', 'actividades', 'asistencia', 'calificaciones',
-    'mensajes', 'uniforme', 'informes', 'cuadernillos', 'recursos', 'notifs']
+    'mensajes', 'uniforme', 'aporte', 'informes', 'cuadernillos', 'recursos', 'notifs']
 };
 
 /** ¿El usuario actual puede entrar a este módulo? */
@@ -10697,6 +10699,269 @@ function setNota(alumnoId,campo,val){ const notas=loadStore('notas',[]); let n=n
   if(!n){ const al=ALUMNOS_SEED.find(a=>String(a.id)===String(alumnoId)||String(a.cedula)===String(alumnoId));
     n={alumnoId, curso:(al&&al.cursoNombre)||currentUser.cursoNombre||''}; notas.push(n); }
   n[campo]=val===''?null:parseFloat(val); saveStore('notas',notas); }
+
+
+// ============ APORTE VOLUNTARIO — SOLO 3 ESTADOS ============
+const APORTE_URL_FIJA = 'https://script.google.com/macros/s/AKfycbwawr0riPekRozLiEvzXK3SQ5kUDzSvabii2Q4SetDw7HZrAoI3gvp7puR28vmRCHM9dQ/exec';
+function aporApiUrl_() { return APORTE_URL_FIJA; }
+const APOR_ESTADOS = [
+  { k: 'total',     t: 'PAGO TOTAL',   ic: '✅', bg: '#F0FDF4', br: '#BBF7D0', fg: '#166534' },
+  { k: 'parcial',   t: 'PAGO PARCIAL', ic: '⚠️', bg: '#FFFBEB', br: '#FDE68A', fg: '#92400E' },
+  { k: 'pendiente', t: 'PENDIENTE',    ic: '⏳', bg: '#FEF2F2', br: '#FECACA', fg: '#991B1B' }
+];
+function aporEstado(k) { return APOR_ESTADOS.find(x => x.k === k) || null; }
+function aporStore() { const o = loadStore('apor_estado', {}); return (o && typeof o === 'object') ? o : {}; }
+function aporGuardar(o) { saveStore('apor_estado', o || {}); }
+function aporHist() { const o = loadStore('apor_hist', {}); return (o && typeof o === 'object') ? o : {}; }
+function aporHistGuardar(o) { saveStore('apor_hist', o || {}); }
+function aporHoy() { return new Date().toISOString().slice(0, 10); }
+function aporClave(id, f) { return String(id) + '|' + String(f || aporHoy()).slice(0, 10); }
+function aporDe(id) { return aporStore()[String(id)] || null; }
+function aporSubir_(ids, fecha, cb) {
+  cb = cb || function () { };
+  const url = aporApiUrl_();
+  if (!url) { cb(false, null); return; }
+  const hh = aporHist();
+  const todos = (typeof alumnosStore === 'function' ? alumnosStore() : []);
+  const regs = (ids || []).map(id => {
+    const dia = String(fecha || aporHoy()).slice(0, 10);
+    const m = hh[aporClave(id, dia)];
+    if (!m || !m.estado) return null;
+    const a = todos.find(x => String(x.id) === String(id)) || {};
+    return {
+      cedula: String(a.cedula || id), nombre: String(a.nombre || ''),
+      grado: String(a.grado || ''), turno: String(a.turno || ''), seccion: String(a.seccion || ''),
+      estado: String(m.estado), fecha: dia, por: String(m.por || '')
+    };
+  }).filter(Boolean);
+  if (!regs.length) { cb(false, null); return; }
+  jsonpCall(url, { aporsave: '1', d: b64Json_(regs) }, (res) => {
+    cb(!!(res && res.ok), res || null);
+  }, { timeout: 20000 });
+}
+function aporBajar_(cb) {
+  cb = cb || function () { return false; };
+  const url = aporApiUrl_();
+  if (!url) { cb(false, 0); return; }
+  const rol = (currentUser && currentUser.role) || '';
+  const esFamilia = (rol === 'padre' || rol === 'estudiante');
+  const miId = String((rol === 'padre' ? (currentUser.hijoId || currentUser.ci) : (currentUser.codigo || currentUser.ci)) || '');
+  const params = { aporget: '1' };
+  if (esFamilia && miId) params.cedula = miId;
+  jsonpCall(url, params, (res) => {
+    if (!res || !res.ok || !res.filas) return cb(false, 0);
+    const u = aporStore(), hh = aporHist();
+    let cambios = 0;
+    res.filas.forEach(f => {
+      const ced = String(f[1] || '').replace(/\D/g, '');
+      const est = String(f[3] || '').toLowerCase().trim();
+      if (!ced || !aporEstado(est)) return;
+      const fechaISO = uniISO_(f[2]);
+      if (!fechaISO) return;
+      const clave = aporClave(ced, fechaISO);
+      const previo = hh[clave];
+      if (!previo || previo.estado !== est || !previo.nube) {
+        hh[clave] = { id: ced, fecha: fechaISO, estado: est, por: String(f[8] || ''), nube: true };
+        cambios++;
+      }
+      if (!u[ced] || (u[ced].fecha || '') <= fechaISO) {
+        u[ced] = { estado: est, fecha: fechaISO, por: String(f[8] || ''), nube: true };
+      }
+    });
+    aporGuardar(u); aporHistGuardar(hh);
+    cb(true, cambios);
+  }, { timeout: 20000 });
+}
+function aporSincronizar_(silencioso) {
+  const ahora = Date.now();
+  if (silencioso && window.__aporSyncTs && (ahora - window.__aporSyncTs) < 25000) return;
+  window.__aporSyncTs = ahora;
+  aporBajar_((ok, cambios) => {
+    if (ok && cambios > 0 && currentView === 'aporte') aporRepintar();
+  });
+}
+function aporSet(id, estado) {
+  const dia = aporHoy(), por = (currentUser && currentUser.name) || 'Dirección';
+  const u = aporStore(), hh = aporHist();
+  u[String(id)] = { estado: estado, fecha: dia, por: por };
+  hh[aporClave(id, dia)] = { id: String(id), fecha: dia, estado: estado, por: por, nube: false };
+  aporGuardar(u); aporHistGuardar(hh);
+  if (currentView === 'aporte') aporRepintar();
+  aporSubir_([String(id)], dia, (okk) => {
+    if (okk) {
+      const h2 = aporHist();
+      if (h2[aporClave(id, dia)]) h2[aporClave(id, dia)].nube = true;
+      aporHistGuardar(h2);
+      toast('☁️ Aporte guardado en la planilla');
+    } else toast('⚠️ Quedó en este celular pero NO se pudo subir a la planilla');
+  });
+}
+function aporSetTodos(estado) {
+  const e = aporEstado(estado);
+  if (!e) return;
+  const alumnos = (typeof uniAlumnos === 'function') ? uniAlumnos() : [];
+  if (!alumnos.length) return toast('⚠️ No hay alumnos activos en el curso');
+  if (!confirm('¿Marcar ' + e.t + ' a los ' + alumnos.length + ' alumnos del curso?')) return;
+  const dia = aporHoy(), por = (currentUser && currentUser.name) || 'Dirección';
+  const u = aporStore(), hh = aporHist();
+  alumnos.forEach(a => {
+    u[String(a.id)] = { estado: estado, fecha: dia, por: por };
+    hh[aporClave(a.id, dia)] = { id: String(a.id), fecha: dia, estado: estado, por: por, nube: false };
+  });
+  aporGuardar(u); aporHistGuardar(hh);
+  toast(e.ic + ' ' + e.t + ' a todo el curso (' + alumnos.length + ')');
+  aporRepintar();
+  aporSubir_(alumnos.map(a => String(a.id)), dia, (okk, res) => {
+    if (okk) toast('☁️ ' + ((res && res.total) || alumnos.length) + ' registros guardados en la planilla');
+    else toast('⚠️ Quedó en este celular pero NO se pudo subir a la planilla');
+  });
+}
+function aporBorrarHoy() {
+  const dia = aporHoy();
+  const alumnos = (typeof uniAlumnos === 'function' ? uniAlumnos() : []);
+  if (!confirm('¿Borrar SOLO las marcas de hoy (' + dia + ')?\nLos días anteriores NO se tocan.')) return;
+  const u = aporStore(), hh = aporHist();
+  const ids = [];
+  alumnos.forEach(a => {
+    delete hh[aporClave(a.id, dia)];
+    if (u[String(a.id)] && u[String(a.id)].fecha === dia) delete u[String(a.id)];
+    ids.push(String(a.id) + '-' + dia.replace(/-/g, ''));
+  });
+  aporGuardar(u); aporHistGuardar(hh);
+  toast('🧹 Marcas de hoy borradas');
+  aporRepintar();
+  const url = aporApiUrl_();
+  if (url) jsonpCall(url, { apordel: '1', d: ids.join(',') }, (res) => {
+    if (res && res.ok) toast('🧹 Hoy también se borró de la planilla (' + (res.borrados || 0) + ')');
+  }, { timeout: 20000 });
+}
+function aporBorrarTodo() {
+  if (!confirm('⚠️ ¿Borrar TODO el historial de aporte voluntario?\nEsto NO se puede deshacer.')) return;
+  saveStore('apor_estado', {}); saveStore('apor_hist', {});
+  window.__aporFiltro = 'todos';
+  toast('🧹 Historial de aporte borrado');
+  aporRepintar();
+  const url = aporApiUrl_();
+  if (url) jsonpCall(url, { apordel: '1', d: '' }, (res) => {
+    if (res && res.ok) toast('🧹 También se borró de la planilla (' + (res.borrados || 0) + ')');
+    else toast('⚠️ Se borró acá; la planilla no confirmó');
+  }, { timeout: 20000 });
+}
+function aporFiltrar(k) { window.__aporFiltro = k; aporRepintar(); }
+function aporRepintar() {
+  const c = document.getElementById('appContent');
+  if (c && currentView === 'aporte') c.innerHTML = renderAporte();
+}
+function aporResumen(alumnos) {
+  const u = aporStore(), r = { total: 0, parcial: 0, pendiente: 0, sinmarcar: 0 };
+  (alumnos || []).forEach(a => {
+    const e = u[String(a.id)];
+    if (e && e.estado && r[e.estado] != null) r[e.estado]++; else r.sinmarcar++;
+  });
+  return r;
+}
+function renderAporte() {
+  const rol = (currentUser && currentUser.role) || '';
+  if (rol === 'director') {
+    const alumnos = uniAlumnos();
+    const cursos = uniCursosDisponibles();
+    const sel = uniCursoSel();
+    const cursoTxt = (sel && sel.label) || 'Mi curso';
+    const r = aporResumen(alumnos);
+    const filtro = window.__aporFiltro || 'todos';
+    const u = aporStore();
+
+    const chip = (k, txt, n, col) => `<button onclick="aporFiltrar('${k}')"
+      style="cursor:pointer;border:1px solid ${filtro === k ? col.br : '#E2E8F0'};background:${filtro === k ? col.bg : 'white'};
+      color:${col.fg};border-radius:11px;padding:8px 12px;font:inherit;font-size:12px;font-weight:700">
+      ${txt} <span style="background:${col.br};border-radius:20px;padding:1px 7px;margin-left:4px">${n}</span></button>`;
+
+    const lista = alumnos.filter(a => {
+      if (filtro === 'todos') return true;
+      const e = u[String(a.id)];
+      if (filtro === 'sinmarcar') return !(e && e.estado);
+      return !!(e && e.estado === filtro);
+    });
+
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div><div class="card-title">🤝 Aporte voluntario — ${cursoTxt}</div>
+          <div class="card-sub">Elegí una de las tres opciones para cada alumno. Registro del día <b>${aporHoy()}</b>.</div></div>
+        <div style="text-align:right">
+          <span class="pill" style="background:#EFF6FF;color:#1E3A8A;border:1px solid #BFDBFE">☁️ Se guarda en la planilla</span>
+          <div style="font-size:10.5px;color:#64748B;margin-top:3px">Las familias lo ven en su app (solo lectura)</div>
+        </div>
+      </div>
+
+      ${cursos.length ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0">
+        <span style="font-size:12px;font-weight:700;color:#334155">🏫 Curso:</span>
+        <select class="select" style="width:auto;min-width:190px;font-weight:700" onchange="window.__uniCursoKey=this.value;aporRepintar()">
+          ${cursos.map(c => `<option value="${c.k}" ${sel && c.k === sel.k ? 'selected' : ''}>${c.label} · ${c.seccion || '—'}</option>`).join('')}
+        </select>
+        <span style="font-size:11px;color:#64748B">${alumnos.length} alumno(s)</span>
+      </div>` : ''}
+
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin:12px 0">
+        ${chip('todos', 'Todos', alumnos.length, { bg: '#F8FAFC', br: '#CBD5E1', fg: '#0F172A' })}
+        ${chip('total', '✅ Pago total', r.total, APOR_ESTADOS[0])}
+        ${chip('parcial', '⚠️ Pago parcial', r.parcial, APOR_ESTADOS[1])}
+        ${chip('pendiente', '⏳ Pendiente', r.pendiente, APOR_ESTADOS[2])}
+        ${chip('sinmarcar', '⬜ Sin marcar', r.sinmarcar, { bg: '#F8FAFC', br: '#CBD5E1', fg: '#475569' })}
+      </div>
+
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn btn-primary" style="font-size:12px;padding:8px 12px" onclick="aporSetTodos('total')">✅ Marcar todo PAGO TOTAL</button>
+        <button class="btn btn-ghost" style="font-size:12px;padding:8px 12px" onclick="aporBorrarHoy()">🧹 Borrar solo hoy</button>
+        <button class="btn btn-ghost" style="font-size:12px;padding:8px 12px;color:#991B1B" onclick="aporBorrarTodo()">🗑️ Borrar todo el historial</button>
+      </div>
+
+      ${lista.length ? lista.map((a, i) => {
+      const e = u[String(a.id)] || {};
+      return `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 0;border-top:1px solid #E2E8F0">
+        <div style="min-width:170px;flex:1">
+          <b style="font-size:13px">${i + 1}. ${a.nombre || ''}</b><br>
+          <span style="font-size:11px;color:var(--muted)">CI ${a.cedula || a.id}${e.fecha ? ' • último ' + e.fecha : ' • sin marcar'}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${APOR_ESTADOS.map(st => {
+        const on = e.estado === st.k;
+        return `<button onclick="aporSet('${a.id}','${st.k}')"
+              style="cursor:pointer;border:1px solid ${on ? st.br : '#E2E8F0'};background:${on ? st.bg : 'white'};
+              color:${on ? st.fg : '#64748B'};border-radius:9px;padding:7px 10px;font:inherit;font-size:11.5px;font-weight:${on ? 800 : 600}">
+              ${st.ic} ${st.t}</button>`;
+      }).join('')}
+        </div>
+      </div>`;
+    }).join('') : `<div style="padding:14px;text-align:center;color:var(--muted);font-size:12.5px">No hay alumnos en este filtro.</div>`}
+
+      <div style="margin-top:10px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:10px 12px;font-size:11.5px;color:#1E3A8A">
+        ☁️ <b>Se guarda en la planilla</b> (hoja APORTE_VOLUNTARIO) al instante cada vez que marcás una opción.
+      </div>
+    </div>`;
+  }
+
+  const esPadre = rol === 'padre';
+  const nombre = esPadre ? (currentUser.hijo || '') : (currentUser.name || '');
+  const id = String((esPadre ? (currentUser.hijoId || currentUser.ci) : (currentUser.codigo || currentUser.ci)) || '');
+  const mio = aporDe(id);
+  const st = mio ? aporEstado(mio.estado) : null;
+
+  return `<div class="card">
+    <div class="card-title">🤝 Aporte voluntario — ${nombre}</div>
+    <div class="card-sub">${esPadre ? (currentUser.hijoCursoNombre || '') : (currentUser.cursoNombre || '')} • 👁️ Solo lectura</div>
+    ${st ? `<div style="margin-top:14px;background:${st.bg};border:1px solid ${st.br};border-radius:14px;padding:16px;text-align:center">
+        <div style="font-size:34px">${st.ic}</div>
+        <b style="font-size:19px;color:${st.fg}">${st.t}</b>
+        ${mio && mio.fecha ? `<div style="font-size:11.5px;color:#475569;margin-top:4px">Registrado el ${mio.fecha}</div>` : ''}
+        ${mio && mio.por ? `<div style="font-size:11px;color:#64748B;margin-top:2px">Por ${mio.por}</div>` : ''}
+        <div style="margin-top:8px"><span class="pill" style="background:white;color:${st.fg};border:1px solid ${st.br}">👁️ Solo lectura</span></div>
+      </div>`
+      : `<div style="margin-top:14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:16px;text-align:center">
+        <div style="font-size:30px">🤝</div>
+        <b style="font-size:14px;color:#334155">Todavía sin registro en este celular</b>
+      </div>`}
+  </div>`;
+}
 
 // ============ UNIFORME — SOLO 3 ESTADOS (vive solo en la PWA) ============
 /* 👕 El control de uniforme tiene TRES opciones y nada más:
