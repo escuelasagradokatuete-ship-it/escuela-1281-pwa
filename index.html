@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95l</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.95m</span>
     </div>
   </div>
 </div>
@@ -421,9 +421,9 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395l';
+const APP_VERSION='2.4-v395m';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95l';
+const APP_VERSION_UI='v3.95m';
 if(localStorage.getItem('app_version') !== APP_VERSION){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
@@ -2482,7 +2482,6 @@ function buildSidebar(){
       {id:'dashboard', ic:'📊', label:'Panel', sub:'Mis materias'},
       {id:'asistencia', ic:'✅', label:'Asistencia', sub:'Mi curso'},
       {id:'uniforme', ic:'👕', label:'Uniforme', sub:'Completo / incompleto'},
-    {id:'aporte', ic:'🤝', label:'Aporte voluntario', sub:'Total / parcial / pendiente'},
       {id:'familias', ic:'📢', label:'Aviso a familias', sub:'Por WhatsApp'},
       {id:'actividades', ic:'✨', label:'Tareas', sub:'Mis materias'},
       {id:'avisos', ic:'📢', label:'Avisos de Dirección', sub:'Con acuse de lectura'},
@@ -2494,7 +2493,7 @@ function buildSidebar(){
       {id:'plataformas', ic:'🔗', label:'Plataformas', sub:'Observación y más'}
     ];
   } else if(isDoc){
-    items=[{id:'dashboard',ic:'📊',label:'Panel',sub:'Resumen del día'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Pasar lista'},{id:'familias',ic:'📢',label:'Aviso a familias',sub:'Por WhatsApp'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Crear y seguir'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Cargar notas'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Completo / incompleto'},{id:'informes',ic:'📄',label:'Informes',sub:'Trimestrales'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'De padres'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'MEC por grado'},{id:'recursos',ic:'📂',label:'Recursos',sub:'PDF y videos'},{id:'plataformas',ic:'🔗',label:'Plataformas',sub:'Observación y más'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'A padres'},{id:'reportes',ic:'📈',label:'Reportes',sub:'Excel MEC'}];
+    items=[{id:'dashboard',ic:'📊',label:'Panel',sub:'Resumen del día'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Pasar lista'},{id:'familias',ic:'📢',label:'Aviso a familias',sub:'Por WhatsApp'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Crear y seguir'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Cargar notas'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Completo / incompleto'},{id:'aporte',ic:'🤝',label:'Aporte voluntario',sub:'Total / parcial / pendiente'},{id:'informes',ic:'📄',label:'Informes',sub:'Trimestrales'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'De padres'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'MEC por grado'},{id:'recursos',ic:'📂',label:'Recursos',sub:'PDF y videos'},{id:'plataformas',ic:'🔗',label:'Plataformas',sub:'Observación y más'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'A padres'},{id:'reportes',ic:'📈',label:'Reportes',sub:'Excel MEC'}];
   } else if(isEst){
     items=[{id:'dashboard',ic:'🏠',label:'Inicio',sub:'Mi progreso'},{id:'avisosfam',ic:'📢',label:'Avisos',sub:'De la maestra'},{id:'actividades',ic:'✨',label:'Mis tareas',sub:'¡Hazlas aquí!'},{id:'calificaciones',ic:'📊',label:'Mis notas',sub:'Boletín'},{id:'asistencia',ic:'✅',label:'Mi asistencia',sub:'Mes'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Mi kit'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:currentUser.grado},{id:'recursos',ic:'📂',label:'Recursos',sub:'Material'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'Profes'}];
   } else {
