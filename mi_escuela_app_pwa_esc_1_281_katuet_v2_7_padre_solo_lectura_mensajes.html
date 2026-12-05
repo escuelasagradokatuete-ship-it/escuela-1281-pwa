@@ -301,7 +301,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
     <div class="pt-foot">
       <b>Portal Educativo 1.281</b> · uso oficial de la escuela<br>
-      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.93</span>
+      Funciona sin internet en el celular · <span class="pt-ver" id="selloVersion">PWA v3.96</span>
     </div>
   </div>
 </div>
@@ -355,45 +355,7 @@ if(ADM_ALUMNOS.length){
  * Ahora los datos salen del padrón real: la planilla de la escuela o los del 9no de acá abajo. */
 // ===== ALUMNOS REALES — 9no GRADO TURNO MAÑANA (Esc. 1.281 Katueté) =====
 // Fuente: planilla oficial del 9no. La cédula es la llave de acceso del padre.
-const ALUMNOS_9NO_TM = [
-  {codigo:'8770311', nombre:'ACOSTA ORTELLADO, TALLYSSON DANIEL', cedula:'8770311', cel:'0984 279054', pin:'0311'},
-  {codigo:'8389305', nombre:'AGUERO RAMOS, CESAR DENIS', cedula:'8389305', cel:'0981 787110', pin:'9305'},
-  {codigo:'8390750', nombre:'AGUERO RAMOS, JENIFER', cedula:'8390750', cel:'0981 787110', pin:'0750'},
-  {codigo:'7126743', nombre:'ALVARENGA SOSA, ANDREA AVIGAIL', cedula:'7126743', cel:'0985 509199', pin:'6743'},
-  {codigo:'7682083', nombre:'AREVALO IRALA, GLADIS RAMONA', cedula:'7682083', cel:'0986 393974', pin:'2083'},
-  {codigo:'7994548', nombre:'ARGUELLO GONZALEZ, LEONARDO TORIBIO', cedula:'7994548', cel:'0987 166620', pin:'4548'},
-  {codigo:'7408530', nombre:'BASTIAN BLOCH, CARMEN', cedula:'7408530', cel:'0982 672266', pin:'8530'},
-  {codigo:'1450129', nombre:'BENITEZ OLIVEIRA, SUZIANE', cedula:'1450129', cel:'0986 553058', pin:'0129'},
-  {codigo:'8846327', nombre:'BOGADO VENEGA, ARNALDO', cedula:'8846327', cel:'0993 518772', pin:'6327'},
-  {codigo:'9233361', nombre:'BOGADO WEISS, ALAN DAVID', cedula:'9233361', cel:'0983 259879', pin:'3361'},
-  {codigo:'7842251', nombre:'CACERES MARECO, ANGELLIS YASIRA', cedula:'7842251', cel:'0984 750757', pin:'2251'},
-  {codigo:'7460511', nombre:'CANDIA PENAYO, FIORELLA', cedula:'7460511', cel:'0983 562470', pin:'0511'},
-  {codigo:'9210855', nombre:'DA COSTA MARTINEZ, DANIELA MARISOL', cedula:'9210855', cel:'0984 393919', pin:'0855'},
-  {codigo:'8185388', nombre:'DE MELLO SCHULLA, NAIARA ELOA', cedula:'8185388', cel:'0986 377326', pin:'5388'},
-  {codigo:'8289933', nombre:'DE SOUZA MADEIRA, ALLANA', cedula:'8289933', cel:'0983 108793', pin:'9933'},
-  {codigo:'7513807', nombre:'ESCHER SCHMITZ, ALISON LUIS', cedula:'7513807', cel:'0984 589714', pin:'3807'},
-  {codigo:'7313919', nombre:'FARIAS MONGELOS, FERNANDO', cedula:'7313919', cel:'0986 601296', pin:'3919'},
-  {codigo:'7219737', nombre:'FRUTOS ACOSTA, ORTENCIA ABIGAIL', cedula:'7219737', cel:'0985 396839', pin:'9737'},
-  {codigo:'7435806', nombre:'GALVALISIS MARECO, GEOVANNA MABELY', cedula:'7435806', cel:'0987 292910', pin:'5806'},
-  {codigo:'7287693', nombre:'GIMENEZ DUARTE, MATHIAS EZEQUIEL', cedula:'7287693', cel:'0985 396839', pin:'7693'},
-  {codigo:'7439305', nombre:'GONCALVES WEIGMANN, VITORIA EMANUELLY', cedula:'7439305', cel:'0983 920752', pin:'9305'},
-  {codigo:'8428398', nombre:'GONZALEZ, CAMILA EUGENIA', cedula:'8428398', cel:'0985 419150', pin:'8398'},
-  {codigo:'8421317', nombre:'GONZALEZ MOLDENHAUER, ANA', cedula:'8421317', cel:'0985 572671', pin:'1317'},
-  {codigo:'7534634', nombre:'GRUNEVALDT SALES, ARTHUR PIETRO', cedula:'7534634', cel:'0983 156618', pin:'4634'},
-  {codigo:'7466675', nombre:'LOPEZ MACAN, LISA GUADALUPE', cedula:'7466675', cel:'0973 178570', pin:'6675'},
-  {codigo:'147457472', nombre:'MAGALLAES DE ANDRADE, ANA LARA', cedula:'147457472', cel:'0985 568257', pin:'7472'},
-  {codigo:'7240217', nombre:'MARTINELI PERALTA, KETLIN KAUANE', cedula:'7240217', cel:'0983 673672', pin:'0217'},
-  {codigo:'7035158', nombre:'ORTIGOZA ARAUJO, JULIANA', cedula:'7035158', cel:'0985 264734', pin:'5158'},
-  {codigo:'7612170', nombre:'PERALTA BOGARIN, YENIFER DAHIANA', cedula:'7612170', cel:'0983 980614', pin:'2170'},
-  {codigo:'8016816', nombre:'PIREZ BATISTI, GABRIEL CAUA', cedula:'8016816', cel:'0983 764870', pin:'6816'},
-  {codigo:'162419862', nombre:'QUICHARO SARAIVA, GEOVANA', cedula:'162419862', cel:'0983 132166', pin:'9862'},
-  {codigo:'8033595', nombre:'QUINTANA FERNANDEZ, NELSON RAMON', cedula:'8033595', cel:'0983 820319', pin:'3595'},
-  {codigo:'8814646', nombre:'ROSSATO FRANCO, JORGE LUIS', cedula:'8814646', cel:'0983 555622', pin:'4646'},
-  {codigo:'8235021', nombre:'SUAREZ FACHINI, SARA KAMILY', cedula:'8235021', cel:'0983 648524', pin:'5021'},
-  {codigo:'7635435', nombre:'VERA CABALLERO, MIRIAN ANALIA', cedula:'7635435', cel:'0984 536043', pin:'5435'},
-  {codigo:'7474422', nombre:'VERA LEZCANO, NATALIA FIORELLA', cedula:'7474422', cel:'0986 353156', pin:'4422'},
-  {codigo:'8553571', nombre:'VILLAR APONTE, ANA LUIZA', cedula:'8553571', cel:'0984 007819', pin:'3571'},
-];
+const ALUMNOS_9NO_TM = []; // Limpiado: 1er Grado TM es el único curso oficial
 
 // Se agregan SIEMPRE a la lista (además de lo que cargue el Director en el panel)
 ALUMNOS_9NO_TM.forEach(a=>{
@@ -459,14 +421,25 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v395b';
+const APP_VERSION='2.4-v397';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.95b';
-if(localStorage.getItem('app_version') !== APP_VERSION){
-  // v3.94: conservar tareas, entregas y avisos guardados en cada dispositivo.
-  if(!localStorage.getItem('actividades')) localStorage.setItem('actividades', JSON.stringify(actividadesSeed));
-  if(!localStorage.getItem('entregasInteractivas')) localStorage.setItem('entregasInteractivas', JSON.stringify([]));
-  if(!localStorage.getItem('notifs')) localStorage.setItem('notifs', JSON.stringify(notifsSeed));
+const APP_VERSION_UI='v3.97';
+const _prevVer = localStorage.getItem('app_version') || '';
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+  // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
+  try{
+    const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
+    if(Array.isArray(_al)){
+      localStorage.setItem('adm_alumnos', JSON.stringify(_al.filter(a => String(a && a.grado || '') === '1er Grado')));
+    }
+    localStorage.setItem('adm_sin_seed', 'true');
+    localStorage.setItem('justificativos', JSON.stringify([]));
+    localStorage.setItem('notifs', JSON.stringify([]));
+    localStorage.setItem('actividades', JSON.stringify([]));
+    localStorage.setItem('entregasInteractivas', JSON.stringify([]));
+    localStorage.setItem('adm_movimientos', JSON.stringify([]));
+    localStorage.removeItem('asis9_v1');
+  }catch(e){}
   localStorage.setItem('app_version', APP_VERSION);
   console.log('Actualizado a',APP_VERSION);
 }
@@ -1160,8 +1133,33 @@ function startApp(){
   // 📢 docente: avisos de Dirección + notificaciones en el celular
   try{ if(currentUser && (currentUser.role==='docente'||currentUser.role==='director')){ pushIniciar(); } }catch(e){}
   try{ if(currentUser && currentUser.role==='docente'){ comAutoSync(); } }catch(e){}
+  // 🌐 v3.97: sincronizar lista central de cursos para todos los usuarios
+  try{
+    if(navigator.onLine!==false && typeof cursosCentralPull_==='function' && cursosApiUrl_()){
+      cursosCentralPull_(()=>{});
+    }
+  }catch(e){}
+  // ⬇️ v3.95d: al abrir como Dirección o Docente, bajar alumnos y refrescar ficha docente
+  try{
+    if(currentUser && (currentUser.role==='docente'||currentUser.role==='director') && navigator.onLine!==false){
+      if(typeof padronTodosPull_==='function'){
+        padronTodosPull_((ok)=>{ if(ok && (currentView==='asistencia'||currentView==='alumnos'||currentView==='dashboard')) refrescar(); });
+      } else if(typeof padron1MAPull_==='function'){
+        padron1MAPull_((ok)=>{ if(ok && (currentView==='asistencia'||currentView==='alumnos'||currentView==='dashboard')) refrescar(); });
+      }
+      if(currentUser.role==='docente' && typeof docentesBajar==='function'){
+        docentesBajar((ok)=>{
+          if(!ok) return;
+          try{
+            const d=(docentesStore()||[]).find(x=>String(x.correo||'').toLowerCase()===String(currentUser.email||'').toLowerCase());
+            if(d){ currentUser.docente=docenteNormalizar(d); currentUser.grado=currentUser.docente.grado; currentUser.materias=currentUser.docente.materias; guardarSesion(); if(currentView==='asistencia'||currentView==='dashboard') refrescar(); }
+          }catch(e){}
+        });
+      }
+    }
+  }catch(e){}
   // 👕 el padre y el alumno traen su uniforme de la planilla (para verlo en el inicio)
-  try{ if(currentUser && (currentUser.role==='padre'||currentUser.role==='estudiante')){ uniSincronizar_(true); } }catch(e){}
+  try{ if(currentUser && (currentUser.role==='padre'||currentUser.role==='estudiante')){ uniSincronizar_(true); if(currentUser.role==='padre' && typeof aporSincronizar_==='function') aporSincronizar_(true); } }catch(e){}
   window.scrollTo(0,0);
 }
 
@@ -2504,11 +2502,11 @@ function buildSidebar(){
       {id:'plataformas', ic:'🔗', label:'Plataformas', sub:'Observación y más'}
     ];
   } else if(isDoc){
-    items=[{id:'dashboard',ic:'📊',label:'Panel',sub:'Resumen del día'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Pasar lista'},{id:'familias',ic:'📢',label:'Aviso a familias',sub:'Por WhatsApp'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Crear y seguir'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Cargar notas'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Completo / incompleto'},{id:'informes',ic:'📄',label:'Informes',sub:'Trimestrales'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'De padres'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'MEC por grado'},{id:'recursos',ic:'📂',label:'Recursos',sub:'PDF y videos'},{id:'plataformas',ic:'🔗',label:'Plataformas',sub:'Observación y más'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'A padres'},{id:'reportes',ic:'📈',label:'Reportes',sub:'Excel MEC'}];
+    items=[{id:'dashboard',ic:'📊',label:'Panel',sub:'Resumen del día'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Pasar lista'},{id:'familias',ic:'📢',label:'Aviso a familias',sub:'Por WhatsApp'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Crear y seguir'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Cargar notas'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Completo / incompleto'},{id:'aporte',ic:'🤝',label:'Aporte voluntario',sub:'Total / parcial / pendiente'},{id:'informes',ic:'📄',label:'Informes',sub:'Trimestrales'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'De padres'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'MEC por grado'},{id:'recursos',ic:'📂',label:'Recursos',sub:'PDF y videos'},{id:'plataformas',ic:'🔗',label:'Plataformas',sub:'Observación y más'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'A padres'},{id:'reportes',ic:'📈',label:'Reportes',sub:'Excel MEC'}];
   } else if(isEst){
     items=[{id:'dashboard',ic:'🏠',label:'Inicio',sub:'Mi progreso'},{id:'avisosfam',ic:'📢',label:'Avisos',sub:'De la maestra'},{id:'actividades',ic:'✨',label:'Mis tareas',sub:'¡Hazlas aquí!'},{id:'calificaciones',ic:'📊',label:'Mis notas',sub:'Boletín'},{id:'asistencia',ic:'✅',label:'Mi asistencia',sub:'Mes'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Mi kit'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:currentUser.grado},{id:'recursos',ic:'📂',label:'Recursos',sub:'Material'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'Profes'}];
   } else {
-    items=[{id:'dashboard',ic:'🏠',label:'Inicio',sub:'Mi hijo/a'},{id:'avisosfam',ic:'📢',label:'Avisos de la escuela',sub:'De la maestra'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Solo lectura'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Solo lectura'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Solo lectura'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'A la maestra'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Solo lectura'},{id:'informes',ic:'📄',label:'Informes',sub:'Solo lectura'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'Solo lectura'},{id:'recursos',ic:'📂',label:'Recursos',sub:'Material'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'Solo lectura'}];
+    items=[{id:'dashboard',ic:'🏠',label:'Inicio',sub:'Mi hijo/a'},{id:'avisosfam',ic:'📢',label:'Avisos de la escuela',sub:'De la maestra'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Solo lectura'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Solo lectura'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Solo lectura'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'A la maestra'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Solo lectura'},{id:'aporte',ic:'🤝',label:'Aporte voluntario',sub:'Solo lectura'},{id:'informes',ic:'📄',label:'Informes',sub:'Solo lectura'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'Solo lectura'},{id:'recursos',ic:'📂',label:'Recursos',sub:'Material'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'Solo lectura'}];
   }
   // Solo el Director puede cargar/editar alumnos
   if(currentUser.role==='director'){
@@ -2541,7 +2539,7 @@ function buildSidebar(){
   const NAV_CORTO={dashboard:'Panel',asistencia:'Asistencia',actividades:'Tareas',calificaciones:'Notas',
     informes:'Informes',mensajes:'Mensajes',avisos:'Avisos',cuadernillos:'Cuadern.',recursos:'Recursos',
     comunicados:'Comunic.',notifs:'Avisos',reportes:'Reportes',alumnos:'Alumnos',docentes:'Docentes',
-    movimientos:'Movim.',uniforme:'Uniforme',justificativos:'Justif.',familias:'Familias',avisosfam:'Avisos'};
+    movimientos:'Movim.',uniforme:'Uniforme',aporte:'Aporte',justificativos:'Justif.',familias:'Familias',avisosfam:'Avisos'};
   const corto = (it)=> NAV_CORTO[it.id] || String(it.label||'').split(' ')[0].slice(0,9);
   const hayMas = items.length > 5;
   const visibles = hayMas ? items.slice(0,4) : items.slice(0,5);
@@ -2686,6 +2684,7 @@ function navigate(v){
   if(v==='gestioncontenido'){ c.innerHTML=renderGestionContenido(); setTimeout(()=>contenidoAdminCargar(false),80); }
   if(v==='calificaciones') c.innerHTML=renderCalificaciones();
   if(v==='uniforme'){ c.innerHTML=renderUniforme(); try{ uniSincronizar_(); }catch(e){} }
+    if(v==='aporte'){ c.innerHTML=renderAporte(); try{ aporSincronizar_(); }catch(e){} }
   if(v==='informes') c.innerHTML=renderInformes();
   if(v==='mensajes'){
     c.innerHTML=renderMensajes();
@@ -4096,26 +4095,12 @@ function asisGuardar(store) { saveStore(asisKey(), store); }
 // Si no hay internet, queda en cola y se sube sola después.
 // ============================================================================
 
+const ASIS_URL_FIJA = 'https://script.google.com/macros/s/AKfycbxJpDUjjbAaYDkAjCb-TY5VTyihwgU3OAahY2D29M8aw39bO5uV4Hx_Bv9PmqDaieD0Vw/exec';
 function asisApiUrl() {
-  // 🏫 cada curso apunta a SU planilla (grado + turno).
-  // ⚠️ v3.86: YA NO se cae a la planilla del 9no. Antes, si el 8vo no estaba
-  // vinculado, la asistencia del 8vo se guardaba en la planilla del 9no y se
-  // mezclaban los cursos. Ahora, si falta vincular, se avisa y queda en cola.
-  try {
-    return getNotasApiUrl(asisGradoActual(), asisTurnoActual(), asisSeccionActual());
-  } catch (e) { return ''; }
+  return ASIS_URL_FIJA;
 }
-/* 👩‍🏫 El registro por materia vive en el MÓDULO DE COMUNICADOS (hoja
- * ASISTENCIA_CONTROL), no en el servidor de notas de la escuela.
- * Antes se mandaba al servidor equivocado y por eso NO se guardaba. */
 function asisApiControl() {
-  try {
-    if (typeof comUrl === 'function') {
-      const u = comUrl();
-      if (u) return u;
-    }
-  } catch (e) { }
-  try { return (typeof COM_URL_FIJA === 'string') ? COM_URL_FIJA : ''; } catch (e) { return ''; }
+  return ASIS_URL_FIJA;
 }
 
 function asisSyncEstado() {
@@ -4144,18 +4129,15 @@ function asisPendQuitar(fecha) {
  *  así la hoja nunca queda con «(sin nombre)». */
 function asisPaquete(fecha) {
   const dia = asisStore()[fecha] || {};
-  const esCtl = asisEsControl();
   const nombres = {};
-  if (esCtl) {
-    try {
-      (alumnosCurso() || []).forEach(a => {
-        const ci = soloDig(a.cedula);
-        if (ci) nombres[ci] = String(a.nombre || '').replace(/[;=:|]/g, ' ').trim();
-      });
-    } catch (e) { }
-  }
+  try {
+    (alumnosCurso() || []).forEach(a => {
+      const ci = soloDig(a.cedula);
+      if (ci) nombres[ci] = String(a.nombre || '').replace(/[;=:|]/g, ' ').trim();
+    });
+  } catch (e) { }
   return Object.keys(dia).map(ci => {
-    const n = esCtl ? (nombres[ci] || '') : '';
+    const n = nombres[ci] || '';
     return ci + '=' + dia[ci] + (n ? ':' + n : '');
   }).join(';');
 }
@@ -4206,7 +4188,7 @@ function asisBajarDia(fecha, cb) {
   const url = asisEsControl() ? asisApiControl() : asisApiUrl();
   if (!url) return cb(false, 'Sin enlace configurado');
   const pDia = asisEsControl()
-    ? { asisctlget: '1', fecha: fecha, curso: asisEtiqueta(), materia: asisMateriaActual() }
+    ? { asisctlget: '1', fecha: fecha, curso: asisEtiqueta(), materia: asisMateriaActual(), docente: (currentUser && (currentUser.name || currentUser.email)) || 'Docente' }
     : { asisdia: fecha, curso: asisEtiqueta() };
   jsonpCall(url, pDia, (res) => {
     if (!res || !res.ok) return cb(false, (res && res.error) || 'Sin respuesta');
@@ -4228,7 +4210,7 @@ function asisBajarTodo(cb) {
   const url = asisEsControl() ? asisApiControl() : asisApiUrl();
   if (!url) return cb(false, 'Sin enlace configurado');
   const pTodo = asisEsControl()
-    ? { asisctltodo: '1', curso: asisEtiqueta(), materia: asisMateriaActual() }
+    ? { asisctltodo: '1', curso: asisEtiqueta(), materia: asisMateriaActual(), docente: (currentUser && (currentUser.name || currentUser.email)) || 'Docente' }
     : { asistodo: '1', curso: asisEtiqueta() };
   jsonpCall(url, pTodo, (res) => {
     if (!res || !res.ok) return cb(false, (res && res.error) || 'Sin respuesta');
@@ -4357,41 +4339,25 @@ function alumnosCurso() {
   const arr = (typeof alumnosStore === 'function' ? alumnosStore() : []);
   let lista = arr.filter(a => alumnoActivo(a));
 
-  // 👩‍🏫 el docente ve SOLO su curso y su turno
+  // 👩‍🏫 el docente ve SOLO el grado, turno y sección elegidos (si está vacío, queda en blanco)
   if (currentUser && currentUser.role === 'docente' && currentUser.docente) {
-    const mios = docenteCursos(currentUser.docente);
-    const grados = [...new Set(mios.map(c => c.grado))];
-    // 1) el curso elegido en el selector
     const sel = asisCursoDocente();
     let porCurso = lista.filter(a => String(a.grado || '') === sel.grado &&
       (!sel.turno || String(a.turno || '') === sel.turno));
-    // 🅰️🅱️ si el docente eligió una sección, ve solo esa
     const secDoc = String((window.asisSeccionDocente != null && window.asisSeccionDocente !== '')
       ? window.asisSeccionDocente : ((currentUser.docente || {}).seccion || '')).toUpperCase();
     if (secDoc) {
-      const solo = porCurso.filter(a => String(a.seccion || 'A').toUpperCase() === secDoc);
-      if (solo.length) porCurso = solo;
+      porCurso = porCurso.filter(a => String(a.seccion || 'A').toUpperCase() === secDoc);
     }
-    if (porCurso.length) return porCurso;
-    // 2) todos sus grados (por si el turno de la ficha no coincide exacto)
-    let porGrado = lista.filter(a => grados.indexOf(String(a.grado || '')) >= 0);
-    if (porGrado.length) return porGrado;
-    return arr.filter(a => alumnoActivo(a) && grados.indexOf(String(a.grado || '')) >= 0);
+    return porCurso;
   }
-  // 🏫 Dirección: ve el curso que elija en el selector
+  // 🏫 Dirección: filtra exacto por grado, turno y sección elegidos
   if (currentUser && currentUser.role === 'director') {
     const c = asisCursoSel();
     if (c && c.grado) {
       let f = lista.filter(a => String(a.grado || '') === c.grado);
-      if (c.turno) {
-        const conTurno = f.filter(a => String(a.turno || '') === c.turno);
-        if (conTurno.length) f = conTurno;
-      }
-      // 🅰️🅱️ si el curso es de una sección, se pasa lista solo de esa sección
-      if (c.seccion) {
-        const conSec = f.filter(a => String(a.seccion || 'A').toUpperCase() === String(c.seccion).toUpperCase());
-        if (conSec.length) f = conSec;
-      }
+      if (c.turno) f = f.filter(a => String(a.turno || '') === c.turno);
+      if (c.seccion) f = f.filter(a => String(a.seccion || 'A').toUpperCase() === String(c.seccion).toUpperCase());
       return f;
     }
   }
@@ -5798,9 +5764,10 @@ function renderReportes(){
 // Para agregar otro grado: agregá la clave y el valor codificado con d64().
 function d64(s){ try{ return decodeURIComponent(escape(atob(String(s||'').trim()))); }catch(e){ return ''; } }
 const API_TOKEN = '1281katuete';   // debe coincidir con TOKEN_PWA del Apps Script
+const DOCENTES_URL_FIJA = d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5Sjk4czF3TEtJUXNnU283Wkh3RVNqOF8zUWswamgyQ2VrT2U5cDljOHRFNUFJMVozQjFFT0swM0JrOWpVYWF5QTQvZXhlYw==');
 const NOTAS_API_URLS = {
-  '9no Grado': d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5Sjk4czF3TEtJUXNnU283Wkh3RVNqOF8zUWswamgyQ2VrT2U5cDljOHRFNUFJMVozQjFFT0swM0JrOWpVYWF5QTQvZXhlYw=='),
-  '1er Grado|Mañana (TM)|A': d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J3a1NIMG43MnZqUF9NNFpaSjRRbG9URlBWQnZhcmptS1hNWExGWHhrVlUteHNjdmhEU0pfQ2MyX2FYc0Qtajl0S25zdy9leGVj')
+  '1er Grado|Mañana (TM)|A': d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J3a1NIMG43MnZqUF9NNFpaSjRRbG9URlBWQnZhcmptS1hNWExGWHhrVlUteHNjdmhEU0pfQ2MyX2FYc0Qtajl0S25zdy9leGVj'),
+  '1er Grado|Tarde (TT)|A': d64('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J3YUVEczQzZHB2a2J4bGxGSGUzU3pHc1FIT1d0TTFkU3RTajhEbm1zMTRoRWRaNHQ1aVhFZnRjRUxjMEc3UjZYNkcvZXhlYw==')
 };
 const NOTAS_API_URL = ''; // fallback único (opcional)
 /** Llave de planilla: grado|turno (legado) o grado|turno|sección. */
@@ -5846,56 +5813,173 @@ const NOTAS_SEED = {
   'Ciencias':     {1:5, 2:4.5, 3:5, prom:4.8},
   'Ciencias Sociales':{1:4,2:4, 3:4, prom:4.0}
 };
-// Sincronización específica del padrón 1.º mañana A 2027.
-function rosterEs1MA_(a){
-  if(!a) return false;
-  const grado=String(a.grado||'').trim().toLowerCase();
-  const turno=String(a.turno||'').trim().toLowerCase();
-  return grado==='1er grado' && (turno==='mañana (tm)'||turno==='mañana') && String(a.seccion||'').trim().toUpperCase()==='A';
+// 🌐 REGISTRO CENTRAL DE CURSOS (CURSOS_1281) — v3.97
+// Pegar aquí UNA SOLA VEZ el /exec del proyecto CURSOS_1281 para que todos los teléfonos
+// descarguen automáticamente los 15+ grados sin volver a editar index.html.
+const CURSOS_URL_FIJA = 'https://script.google.com/macros/s/AKfycbw4dTSWpt0dGpcu4asrC0vvqWRp8kiQP_6YL7EVZzu3ooygqerWsj94WnrdCPdIblcU/exec';
+function cursosApiUrl_(){
+  return String(loadStore('cursos_central_url', '') || '').trim() || CURSOS_URL_FIJA;
 }
-function rosterUrl1MA_(){ return getNotasApiUrl('1er Grado','Mañana (TM)','A'); }
-function rosterCall1MA_(params,cb){
-  const url=rosterUrl1MA_();
-  if(!url) return (cb||function(){})(false,{ok:false,error:'Falta configurar el enlace de 1.º mañana A.'});
+function cursosCentralStore_(){
+  const a = loadStore('cursos_central_lista', []);
+  return Array.isArray(a) ? a : [];
+}
+function cursosCentralPull_(cb){
+  cb = cb || function(){};
+  const url = cursosApiUrl_();
+  if(!url) return cb(false, 'Sin registro central configurado');
+  jsonpCall(url, { curget: '1' }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok || !Array.isArray(r.cursos)){
+      return cb(false, (r && r.error) || 'No se pudo leer CURSOS_1281');
+    }
+    saveStore('cursos_central_lista', r.cursos);
+    const map = Object.assign({}, loadStore('notasApiUrls', {}));
+    r.cursos.forEach(c => {
+      if(!c || !c.grado || !c.url) return;
+      if(String(c.estado||'ACTIVO').toUpperCase() !== 'ACTIVO') return;
+      const k = notasApiKey_(c.grado, c.turno, c.seccion || 'A');
+      map[k] = String(c.url).trim();
+    });
+    saveStore('notasApiUrls', map);
+    cb(true, r.cursos);
+  }, { timeout: 20000 });
+}
+
+// Sincronización dinámica de padrones (1.º Mañana A, 1.º Tarde A + todos los cursos de CURSOS_1281).
+const ROSTER_2027_CURSOS = [
+  { grado: '1er Grado', turno: 'Mañana (TM)', seccion: 'A', curso: '1er A - Mañana (TM)', label: '1.º mañana A', tipoPadron: 'COMUNICACION' },
+  { grado: '1er Grado', turno: 'Tarde (TT)',  seccion: 'A', curso: '1er A - Tarde (TT)',  label: '1.º tarde A',  tipoPadron: 'COMUNICACION' }
+];
+function rosterNormTurno_(t){
+  const s=String(t||'').trim().toLowerCase();
+  if(s==='mañana (tm)'||s==='mañana'||s==='manana'||s==='tm') return 'Mañana (TM)';
+  if(s==='tarde (tt)'||s==='tarde'||s==='tt') return 'Tarde (TT)';
+  if(s==='noche (tn)'||s==='noche'||s==='tn') return 'Noche (TN)';
+  return String(t||'').trim();
+}
+function rosterCursosActivos_(){
+  const vistos = {}, out = [];
+  const agregar = (c) => {
+    if(!c || !c.grado) return;
+    const g = String(c.grado||'').trim();
+    const t = rosterNormTurno_(c.turno||'');
+    const sec = String(c.seccion||'A').trim().toUpperCase();
+    const k = (g+'|'+t+'|'+sec).toLowerCase();
+    if(vistos[k]) return;
+    vistos[k] = true;
+    const corto = g.split(' ')[0] + ' ' + sec + (t ? ' - ' + t : '');
+    out.push({
+      grado: g,
+      turno: t,
+      seccion: sec,
+      curso: c.curso || corto,
+      label: c.etiqueta || c.label || ((typeof etiquetaCurso==='function'?etiquetaCurso(g,t,sec):'') || (g+(t?' · '+t:'')+' '+sec)),
+      tipoPadron: String(c.tipoPadron||'COMUNICACION').toUpperCase()
+    });
+  };
+  ROSTER_2027_CURSOS.forEach(agregar);
+  cursosCentralStore_().forEach(c => {
+    if(String(c.estado||'ACTIVO').toUpperCase() === 'ACTIVO') agregar(c);
+  });
+  const map = Object.assign({}, NOTAS_API_URLS, loadStore('notasApiUrls', {}));
+  Object.keys(map).forEach(k => {
+    const pts = String(k).split('|');
+    if(pts.length >= 3 && map[k]){
+      agregar({ grado: pts[0], turno: pts[1], seccion: pts[2], tipoPadron: 'COMUNICACION' });
+    }
+  });
+  return out;
+}
+function rosterCursoDe_(a){
+  if(!a) return null;
+  const g=String(a.grado||'').trim().toLowerCase();
+  const t=rosterNormTurno_(a.turno).toLowerCase();
+  const sec=String(a.seccion||'A').trim().toUpperCase();
+  return rosterCursosActivos_().find(c=>c.grado.toLowerCase()===g && c.turno.toLowerCase()===t && c.seccion===sec) || null;
+}
+function rosterEs1MA_(a){ return !!rosterCursoDe_(a); }
+function rosterCallCurso_(cursoObj,params,cb){
+  const url=getNotasApiUrl(cursoObj.grado, cursoObj.turno, cursoObj.seccion);
+  if(!url) return (cb||function(){})(false,{ok:false,error:'Falta configurar el enlace de '+cursoObj.label+'.'});
   jsonpCall(url,params||{},res=>{
     if(!res||!res.ok) return (cb||function(){})(false,res||{ok:false,error:'Sin respuesta del servidor'});
     (cb||function(){})(true,res);
   },{timeout:45000});
 }
 function rosterAlta1MA_(a,cb){
-  if(!rosterEs1MA_(a)) return (cb||function(){})(true,{omitido:true});
-  rosterCall1MA_({rosteradd:'1',ced:soloDig(a.cedula),nombre:String(a.nombre||'').trim(),cel:String(a.celPadre||'').trim()},cb);
+  const c=rosterCursoDe_(a);
+  if(!c) return (cb||function(){})(true,{omitido:true});
+  rosterCallCurso_(c,{rosteradd:'1',ced:soloDig(a.cedula),nombre:String(a.nombre||'').trim(),cel:String(a.celPadre||'').trim()},cb);
 }
 function rosterEditar1MA_(a,cb){
-  if(!rosterEs1MA_(a)) return (cb||function(){})(true,{omitido:true});
-  rosterCall1MA_({rosteredit:'1',ced:soloDig(a.cedula),nombre:String(a.nombre||'').trim(),cel:String(a.celPadre||'').trim()},cb);
+  const c=rosterCursoDe_(a);
+  if(!c) return (cb||function(){})(true,{omitido:true});
+  rosterCallCurso_(c,{rosteredit:'1',ced:soloDig(a.cedula),nombre:String(a.nombre||'').trim(),cel:String(a.celPadre||'').trim()},cb);
 }
 function rosterEstado1MA_(a,activo,cb){
-  if(!rosterEs1MA_(a)) return (cb||function(){})(true,{omitido:true});
-  rosterCall1MA_({rosterstate:'1',ced:soloDig(a.cedula),estado:activo?'ACTIVO':'INACTIVO'},cb);
+  const c=rosterCursoDe_(a);
+  if(!c) return (cb||function(){})(true,{omitido:true});
+  rosterCallCurso_(c,{rosterstate:'1',ced:soloDig(a.cedula),estado:activo?'ACTIVO':'INACTIVO'},cb);
 }
-function padron1MAPull_(cb){
+function padronCursoPull_(cursoObj,cb){
   cb=cb||function(){};
-  rosterCall1MA_({rosterget:'1'},(ok,res)=>{
-    if(!ok) return cb(false,res&&res.error||'No se pudo leer COMUNICACION');
+  const usaAlum = String(cursoObj.tipoPadron||'COMUNICACION').toUpperCase() === 'ALUMNOS';
+  const req = usaAlum ? {alumget:'1'} : {rosterget:'1'};
+  rosterCallCurso_(cursoObj,req,(ok,res)=>{
+    if(!ok) return cb(false,res&&res.error||'No se pudo leer el padrón');
     const local=alumnosStore(); let nuevos=0,actualizados=0;
-    (res.filas||[]).forEach(f=>{
-      const ci=soloDig(f[1]); if(!ci) return;
-      const reg={codigo:ci,cedula:ci,nombre:String(f[2]||''),grado:'1er Grado',turno:'Mañana (TM)',seccion:'A',
-        curso:'1er A - Mañana (TM)',pin:pinBonito(f[7]||ci.slice(-4)),estado:String(f[8]||'activo').toLowerCase(),
-        celPadre:String(f[6]||''),verif:'',roster2027:'COMUNICACION'};
+    const filas = res.filas || res.alumnos || [];
+    filas.forEach(f=>{
+      let ci='', nom='', cel='', pin='', est='activo';
+      if(Array.isArray(f)){
+        ci=soloDig(f[1]||f[0]); nom=String(f[2]||f[1]||''); cel=String(f[6]||''); pin=String(f[7]||''); est=String(f[8]||'activo');
+      } else if(f && typeof f==='object'){
+        ci=soloDig(f.cedula||f.ci||f.codigo); nom=String(f.nombre||''); cel=String(f.celPadre||f.cel||''); pin=String(f.pin||''); est=String(f.estado||'activo');
+      }
+      if(!ci) return;
+      const reg={codigo:ci,cedula:ci,nombre:nom,grado:cursoObj.grado,turno:cursoObj.turno,seccion:cursoObj.seccion,
+        curso:cursoObj.curso,pin:pinBonito(pin||ci.slice(-4)),estado:est.toLowerCase(),
+        celPadre:cel,verif:'',roster2027:usaAlum?'ALUMNOS':'COMUNICACION'};
       const old=local.find(x=>soloDig(x.cedula)===ci);
       if(old){
-        // El teléfono viene del servidor compartido (columna detectada por encabezado).
         Object.assign(old,reg);
         actualizados++;
+      } else {
+        local.push(Object.assign({id:Date.now()+Math.floor(Math.random()*999)},reg));
+        nuevos++;
       }
-      else { local.push(Object.assign({id:Date.now()+Math.floor(Math.random()*999)},reg)); nuevos++; }
     });
-    // No activar la sincronización antigua de lista completa: solo guardar caché local.
     saveStore('adm_alumnos',local); saveStore('alm_padron_ts',Date.now());
-    return cb(true,{nuevos,actualizados,total:(res.filas||[]).length});
+    return cb(true,{nuevos,actualizados,total:filas.length,curso:cursoObj.label});
   });
+}
+function padron1MAPull_(cb){ return padronCursoPull_(ROSTER_2027_CURSOS[0], cb); }
+function padron1TAPull_(cb){ return padronCursoPull_(ROSTER_2027_CURSOS[1], cb); }
+function padronTodosPull_(cb){
+  cb=cb||function(){};
+  const ejecutar=()=>{
+    const lista = rosterCursosActivos_();
+    let idx=0, okAny=false, total=0, nuevos=0, actualizados=0, errores=[];
+    const paso=()=>{
+      if(idx>=lista.length){
+        return cb(okAny, okAny ? {nuevos,actualizados,total} : (errores.join(' · ')||'No se pudo sincronizar'));
+      }
+      const c=lista[idx++];
+      if(!getNotasApiUrl(c.grado, c.turno, c.seccion)){ paso(); return; }
+      padronCursoPull_(c,(ok,det)=>{
+        if(ok){ okAny=true; total+=(det.total||0); nuevos+=(det.nuevos||0); actualizados+=(det.actualizados||0); }
+        else { errores.push(c.label+': '+det); }
+        paso();
+      });
+    };
+    paso();
+  };
+  if(cursosApiUrl_() && navigator.onLine!==false){
+    cursosCentralPull_(()=>ejecutar());
+  } else {
+    ejecutar();
+  }
 }
 
 // ================= 👥 MÓDULO ALUMNOS (solo Dirección) =================
@@ -6010,6 +6094,7 @@ function renderAlumnos(){
       <button class="btn btn-ghost" onclick="alumnosSubirUI()">☁️ Subir fichas a la planilla</button>
       <button class="btn btn-ghost" onclick="alumnosBajarUI()">⬇️ Traer fichas de la planilla</button>
       <button class="btn btn-ghost" onclick="padron1MAPull_(function(ok,d){toast(ok?'☁️ 1.º mañana A actualizado: '+d.total+' alumnos':'⚠️ '+d);refrescar('alumnos')})">⬇️ Actualizar 1.º mañana A 2027</button>
+      <button class="btn btn-ghost" onclick="padron1TAPull_(function(ok,d){toast(ok?'☁️ 1.º tarde A actualizado: '+d.total+' alumnos':'⚠️ '+d);refrescar('alumnos')})">⬇️ Actualizar 1.º tarde A 2027</button>
       <button class="btn btn-ghost" onclick="padronBuscarUI()">🧲 Buscar alumnos que faltan</button>
       <button class="btn btn-ghost" onclick="probarCedulaUI()">🔎 Probar una cédula</button>
       <button class="btn btn-ghost" onclick="alumnosSubirSiPendiente(true)">📤 Reintentar pendientes</button>
@@ -6862,12 +6947,9 @@ function alumnosBajarLegacy_(cb) {
 
 function alumnosBajar(cb){
   cb=cb||function(){};
-  padron1MAPull_((ok1,det1)=>{
-    alumnosBajarLegacy_((ok2,det2)=>{
-      if(ok2) return cb(true,det2);
-      if(ok1) return cb(true,det1);
-      cb(false,det2||det1||'No se pudo sincronizar el padrón');
-    });
+  padronTodosPull_((ok1,det1)=>{
+    if(ok1) return cb(true,det1);
+    cb(false,det1||'No se pudo sincronizar el padrón de 1.º Grado');
   });
 }
 
@@ -7244,14 +7326,14 @@ function contenidoAdminCambiar_(tipo,idCod,estado){
 /* Módulos permitidos por rol. Si no está en la lista, no entra. */
 const PERMISOS = {
   director: ['dashboard', 'alumnos', 'movimientos', 'docentes', 'asistencia', 'familias', 'actividades',
-    'calificaciones', 'uniforme', 'informes', 'mensajes', 'cuadernillos', 'recursos',
+    'calificaciones', 'uniforme', 'aporte', 'informes', 'mensajes', 'cuadernillos', 'recursos',
     'notifs', 'reportes', 'diagnostico', 'comunicados', 'gestioncontenido', 'plataformas'],
   docente: ['dashboard', 'asistencia', 'actividades', 'calificaciones',
     'informes', 'mensajes', 'cuadernillos', 'recursos', 'avisos', 'plataformas', 'familias', 'uniforme'],
   estudiante: ['dashboard', 'avisosfam', 'actividades', 'calificaciones', 'asistencia',
     'uniforme', 'cuadernillos', 'recursos', 'notifs'],
   padre: ['dashboard', 'avisosfam', 'actividades', 'asistencia', 'calificaciones',
-    'mensajes', 'uniforme', 'informes', 'cuadernillos', 'recursos', 'notifs']
+    'mensajes', 'uniforme', 'aporte', 'informes', 'cuadernillos', 'recursos', 'notifs']
 };
 
 /** ¿El usuario actual puede entrar a este módulo? */
@@ -7270,13 +7352,26 @@ function esDocente() { return currentUser && currentUser.role === 'docente'; }
 function esDirector() { return currentUser && currentUser.role === 'director'; }
 
 /* ---------------- materias del 9no (nombres reales de la planilla) -------- */
-const MATERIAS_9NO = [
-  'CASTELLANO', 'GUARANI', 'EDUC. ARTISTICA', 'MATEMATICA',
-  'HIST. Y GEOGRAFIA', 'FORM. ETICA Y CIUD.',
-  'CIENCIAS DE LA NAT. Y DE LA SALUD', 'TRABAJO Y TECNOLOGIA',
-  'EDUCACION FISICA', 'AGRICULTURA', 'BOVINO DE LECHE',
-  'ADMINISTRACION RURAL', 'MANEJO Y CONSER. DE REC NAT Y AGRAG', 'USO UNIFORME'
+const MATERIAS_COMUN_3C = [
+  'LENGUA Y LITERATURA CASTELLANA', 'LENGUA Y LITERATURA GUARANI', 'EDUCACION ARTISTICA',
+  'MATEMATICA', 'HISTORIA Y GEOGRAFIA', 'FORMACION ETICA Y CIUDADANA',
+  'CIENCIAS DE LA NATURALEZA Y DE LA SALUD', 'TRABAJO Y TECNOLOGIA', 'EDUCACION FISICA'
 ];
+const MATERIAS_POR_GRADO = {
+  '7mo Grado': MATERIAS_COMUN_3C.concat([
+    'HORTICULTURA', 'AVICULTURA', 'ADMINISTRACION RURAL', 'INGENIERIA RURAL',
+    'MANEJO Y CONSERVACION DE RECURSOS NATURALES Y AGROECOLOGIA'
+  ]),
+  '8vo Grado': MATERIAS_COMUN_3C.concat([
+    'FRUTICULTURA', 'SUINOTECNIA', 'ADMINISTRACION RURAL',
+    'MANEJO Y CONSERVACION DE RECURSOS NATURALES Y AGROECOLOGIA'
+  ]),
+  '9no Grado': MATERIAS_COMUN_3C.concat([
+    'AGRICULTURA', 'BOVINO DE LECHE', 'ADMINISTRACION RURAL',
+    'MANEJO Y CONSERVACION DE RECURSOS NATURALES Y AGROECOLOGIA'
+  ])
+};
+const MATERIAS_9NO = MATERIAS_POR_GRADO['9no Grado'];
 
 /* ---------------- almacenamiento local de docentes ----------------------- */
 const DOC_KEY = 'adm_docentes';
@@ -7295,11 +7390,11 @@ const CICLOS = [
 ];
 
 const CATALOGO_DEFAULT = {
-  c1: ['CASTELLANO', 'GUARANI', 'MATEMATICA', 'MEDIO NATURAL Y SALUD',
-       'MEDIO SOCIAL Y CULTURAL', 'EDUC. ARTISTICA', 'EDUCACION FISICA', 'FORM. ETICA Y CIU.'],
-  c2: ['CASTELLANO', 'GUARANI', 'MATEMATICA', 'CIENCIAS DE LA NAT. Y DE LA SALUD',
-       'HIST. Y GEOGRAFIA', 'EDUC. ARTISTICA', 'EDUCACION FISICA', 'FORM. ETICA Y CIU.',
-       'TRABAJO Y TECNOLOGIA'],
+  c1: ['LENGUA MATERNA (CASTELLANO)', 'SEGUNDA LENGUA (GUARANI)', 'EXPRESION ARTISTICA',
+       'VIDA SOCIAL Y TRABAJO', 'MEDIO NATURAL Y SALUD', 'MATEMATICA', 'INGLES'],
+  c2: ['LENGUA MATERNA (CASTELLANO)', 'SEGUNDA LENGUA (GUARANI)', 'EDUCACION ARTISTICA',
+       'MATEMATICA', 'CIENCIAS SOCIALES', 'TRABAJO Y TECNOLOGIA', 'CIENCIAS NATURALES',
+       'EDUCACION PARA LA SALUD', 'EDUCACION FISICA', 'INGLES'],
   c3: MATERIAS_9NO.slice()
 };
 
@@ -7329,7 +7424,12 @@ function cicloDeGrado(grado) {
 
 /** Materias que le corresponden a un grado, según su ciclo. */
 function materiasDeGrado(grado) {
-  const c = cicloDeGrado(grado);
+  const g = String(grado || '').trim();
+  const c = cicloDeGrado(g);
+  const guardado = loadStore(CAT_KEY, {}) || {};
+  if (c.id === 'c3' && MATERIAS_POR_GRADO[g] && !(Array.isArray(guardado.c3) && guardado.c3.length)) {
+    return MATERIAS_POR_GRADO[g].slice();
+  }
   return catalogoMaterias()[c.id] || [];
 }
 
@@ -7496,9 +7596,13 @@ function docenteRegistro(d) {
   ].join('|');
 }
 
+function docentesApiUrl_() {
+  return DOCENTES_URL_FIJA || getNotasApiUrl('1er Grado', 'Mañana (TM)', 'A') || alumnoApiUrl();
+}
+
 function docentesSubir(cb) {
   cb = cb || function () { };
-  const url = alumnoApiUrl();
+  const url = docentesApiUrl_();
   if (!url) return cb(false, 'La PWA no tiene configurado el enlace de la planilla');
   const arr = docentesStore();
   if (!arr.length) return cb(false, 'No hay docentes cargados');
@@ -7534,7 +7638,7 @@ function docentesSubir(cb) {
 
 function docentesBajar(cb) {
   cb = cb || function () { };
-  const url = alumnoApiUrl();
+  const url = docentesApiUrl_();
   if (!url) return cb(false, 'La PWA no tiene configurado el enlace de la planilla');
   jsonpCall(url, { docget: '1' }, (res) => {
     if (!res || !res.ok) return cb(false, (res && res.error) || 'La planilla no respondió');
@@ -7586,7 +7690,7 @@ function docentesBajar(cb) {
         nuevos++;
       }
     });
-    guardarDocentes(local);
+    saveStore(DOC_KEY, local);
     docentesMarcarSync('ok', local.length + ' docentes');
     cb(true, { nuevos, actualizados, total: local.length });
   }, { timeout: 45000 });
@@ -9393,10 +9497,14 @@ function openDocenteForm(id) {
       ${checks}
     </div>
 
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+      <button class="btn btn-ghost" style="font-size:11.5px;padding:5px 9px" onclick="docenteMarcarTitular()">👩‍🏫 Docente titular (sin Inglés)</button>
+      <button class="btn btn-ghost" style="font-size:11.5px;padding:5px 9px" onclick="docenteMarcarSoloIngles()">🇬🇧 Solo Inglés</button>
+      <button class="btn btn-ghost" style="font-size:11.5px;padding:5px 9px" onclick="marcarTodasMaterias(true)">Marcar todas</button>
+      <button class="btn btn-ghost" style="font-size:11.5px;padding:5px 9px" onclick="marcarTodasMaterias(false)">Desmarcar</button>
+    </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="guardarDocenteForm(${d ? d.id : 'null'})">💾 Guardar</button>
-      <button class="btn btn-ghost" onclick="marcarTodasMaterias(true)">Marcar todas</button>
-      <button class="btn btn-ghost" onclick="marcarTodasMaterias(false)">Desmarcar</button>
     </div>
   `);
 }
@@ -9417,17 +9525,35 @@ function docenteChecksMaterias(marcadas, gradosForzados) {
     }
   }
   let html = '';
+  const vistas = new Set();
   CICLOS.forEach(cic => {
     const gs = grados.filter(g => cic.grados.indexOf(g) >= 0);
     if (!gs.length) return;
-    const mats = materiasDeGrado(gs[0]);
-    html += `<div style="font-size:11px;font-weight:800;color:#1D4ED8;margin:6px 0 2px;border-top:1px solid #E2E8F0;padding-top:6px">
-        ${cic.nombre} — ${gs.join(', ')}</div>`;
-    mats.forEach(m => {
-      html += `<label style="display:flex;gap:7px;align-items:flex-start;font-size:12.5px;padding:3px 0">
-        <input type="checkbox" class="dm" value="${m}" ${marcadas.has(m) ? 'checked' : ''} style="margin-top:2px">
-        <span>${m}</span></label>`;
-    });
+    if (cic.id === 'c3') {
+      gs.forEach(g => {
+        const mats = materiasDeGrado(g);
+        html += `<div style="font-size:11px;font-weight:800;color:#1D4ED8;margin:6px 0 2px;border-top:1px solid #E2E8F0;padding-top:6px">
+            ${g}</div>`;
+        mats.forEach(m => {
+          if (vistas.has(m)) return;
+          vistas.add(m);
+          html += `<label style="display:flex;gap:7px;align-items:flex-start;font-size:12.5px;padding:3px 0">
+            <input type="checkbox" class="dm" value="${m}" ${marcadas.has(m) ? 'checked' : ''} style="margin-top:2px">
+            <span>${m}</span></label>`;
+        });
+      });
+    } else {
+      const mats = materiasDeGrado(gs[0]);
+      html += `<div style="font-size:11px;font-weight:800;color:#1D4ED8;margin:6px 0 2px;border-top:1px solid #E2E8F0;padding-top:6px">
+          ${cic.nombre} — ${gs.join(', ')}</div>`;
+      mats.forEach(m => {
+        if (vistas.has(m)) return;
+        vistas.add(m);
+        html += `<label style="display:flex;gap:7px;align-items:flex-start;font-size:12.5px;padding:3px 0">
+          <input type="checkbox" class="dm" value="${m}" ${marcadas.has(m) ? 'checked' : ''} style="margin-top:2px">
+          <span>${m}</span></label>`;
+      });
+    }
   });
   if (!html) html = '<div style="font-size:12px;color:#B45309">Marcá primero los cursos de arriba y acá aparecen las materias.</div>';
   return html;
@@ -9443,6 +9569,13 @@ function docenteRefrescarMaterias() {
 function docenteMarcarTurno(turno, v) {
   document.querySelectorAll('.dc').forEach(c => { if (c.dataset.turno === turno) c.checked = !!v; });
   docenteResumenCursos();
+  docenteRefrescarMaterias();
+}
+function docenteMarcarTitular() {
+  document.querySelectorAll('.dm').forEach(c => { c.checked = !/ingl[eé]s/i.test(String(c.value || '')); });
+}
+function docenteMarcarSoloIngles() {
+  document.querySelectorAll('.dm').forEach(c => { c.checked = /ingl[eé]s/i.test(String(c.value || '')); });
 }
 function docenteResumenCursos() {
   const n = [...document.querySelectorAll('.dc')].filter(c => c.checked).length;
@@ -10584,27 +10717,108 @@ function imprimirBoletin(){
 /** 🏫 Todos los cursos que existen en el padrón (grado + turno + sección). */
 function cursosPadron_(){
   const set = {}, out = [];
+  const agregar = (g, t, sec, labelOpt) => {
+    const gr = String(g||'').trim();
+    if (!gr) return;
+    const tu = rosterNormTurno_(t||'');
+    const sc = String(sec||'A').trim().toUpperCase();
+    const k = notasApiKey_(gr, tu, sc);
+    if (set[k]) return;
+    set[k] = true;
+    out.push({ k: k, grado: gr, turno: tu, seccion: sc,
+      label: labelOpt || (typeof etiquetaCurso === 'function' ? etiquetaCurso(gr, tu, sc) : '') || (gr + (tu ? ' · ' + tu : '') + ' ' + sc) });
+  };
   let lista = [];
   try { lista = (typeof alumnosStore === 'function' ? alumnosStore() : []); } catch(e){ lista = []; }
   lista.forEach(a => {
     if (typeof alumnoActivo === 'function' && !alumnoActivo(a)) return;
-    const g = String(a.grado||'').trim();
-    if (!g) return;
-    const t = String(a.turno||'').trim();
-    const sec = String(a.seccion||'A').toUpperCase();
-    const k = notasApiKey_(g, t, sec);
-    if (set[k]) return;
-    set[k] = true;
-    out.push({ k: k, grado: g, turno: t, seccion: sec,
-      label: (typeof etiquetaCurso === 'function' ? etiquetaCurso(g, t, sec) : '') || (g + (t ? ' · ' + t : '')) });
+    agregar(a.grado, a.turno, a.seccion);
   });
+  try {
+    cursosCentralStore_().forEach(c => {
+      if (String(c.estado||'ACTIVO').toUpperCase() === 'ACTIVO') agregar(c.grado, c.turno, c.seccion, c.etiqueta);
+    });
+  } catch(e){}
+  try {
+    const map = Object.assign({}, NOTAS_API_URLS, loadStore('notasApiUrls', {}));
+    Object.keys(map).forEach(k => {
+      const pts = String(k).split('|');
+      if (pts.length >= 3 && map[k]) agregar(pts[0], pts[1], pts[2]);
+    });
+  } catch(e){}
   const ord = g => { const m = String(g).match(/(\d+)/); return m ? parseInt(m[1],10) : 99; };
-  return out.sort((a,b) => ord(a.grado)-ord(b.grado) || String(a.turno).localeCompare(String(b.turno)));
+  return out.sort((a,b) => ord(a.grado)-ord(b.grado) || String(a.turno).localeCompare(String(b.turno)) || String(a.seccion).localeCompare(String(b.seccion)));
+}
+
+function guardarCentralUrlUI(){
+  const inp = document.getElementById('centralCursosUrlInp');
+  const st = document.getElementById('centralCursosRes');
+  const url = String(inp && inp.value || '').trim();
+  if(!url){
+    saveStore('cursos_central_url', '');
+    if(st) st.innerHTML = '<span style="color:#64748B">Enlace central borrado</span>';
+    return;
+  }
+  if(url.indexOf('https://script.google.com/macros/s/') !== 0 || !/\/exec(\?.*)?$/.test(url)){
+    if(st) st.innerHTML = '<span style="color:#991B1B">Debe empezar con https://script.google.com/macros/s/ y terminar en /exec</span>';
+    return;
+  }
+  saveStore('cursos_central_url', url);
+  if(st) st.innerHTML = '⏳ conectando y sincronizando…';
+  cursosCentralPull_((ok, res) => {
+    if(ok){
+      toast('✅ Registro central conectado (' + (res.length||0) + ' cursos)');
+      openConfigPlanilla();
+    } else {
+      if(st) st.innerHTML = '<span style="color:#991B1B">⚠️ ' + String(res||'No respondió') + '</span>';
+    }
+  });
+}
+
+function agregarCursoCentralUI(){
+  const g = String((document.getElementById('newCursoGrado')||{}).value||'').trim();
+  const t = String((document.getElementById('newCursoTurno')||{}).value||'').trim();
+  const s = String((document.getElementById('newCursoSeccion')||{}).value||'A').trim().toUpperCase();
+  const tp = String((document.getElementById('newCursoTipo')||{}).value||'COMUNICACION').trim().toUpperCase();
+  const url = String((document.getElementById('newCursoUrl')||{}).value||'').trim();
+  const resEl = document.getElementById('newCursoRes');
+  if(!g) return toast('Elegí un grado');
+  if(url.indexOf('https://script.google.com/macros/s/') !== 0 || !/\/exec(\?.*)?$/.test(url)){
+    if(resEl) resEl.innerHTML = '<span style="color:#991B1B">Pegá un enlace /exec válido</span>';
+    return;
+  }
+  const k = notasApiKey_(g, t, s);
+  const map = Object.assign({}, loadStore('notasApiUrls', {}));
+  map[k] = url;
+  saveStore('notasApiUrls', map);
+
+  const label = (typeof etiquetaCurso==='function'?etiquetaCurso(g,t,s):'') || (g+' · '+t+' '+s);
+  const lista = cursosCentralStore_().filter(x => notasApiKey_(x.grado, x.turno, x.seccion) !== k);
+  lista.push({ clave: k, grado: g, turno: t, seccion: s, etiqueta: label, url: url, tipoPadron: tp, estado: 'ACTIVO' });
+  saveStore('cursos_central_lista', lista);
+
+  const centralUrl = cursosApiUrl_();
+  if(centralUrl){
+    if(resEl) resEl.innerHTML = '⏳ guardando en la nube…';
+    jsonpCall(centralUrl, { cursave: '1', grado: g, turno: t, seccion: s, etiqueta: label, url: url, tipoPadron: tp, estado: 'ACTIVO' }, (err, r) => {
+      const resp = (err && !r) ? null : (r || err);
+      if(resp && resp.ok){
+        toast('✅ ' + label + ' guardado en la nube y listo para todos');
+        openConfigPlanilla();
+      } else {
+        toast('⚠️ Guardado en este equipo, pero no subió al registro central');
+        openConfigPlanilla();
+      }
+    }, { timeout: 20000 });
+  } else {
+    toast('✅ ' + label + ' guardado en este equipo');
+    openConfigPlanilla();
+  }
 }
 
 function openConfigPlanilla(){
-  const map = Object.assign({}, NOTAS_API_URLS, loadStore('notasApiUrls', {}));
   const cursos = cursosPadron_();
+  const centralUrl = cursosApiUrl_();
   const fila = (c, i) => {
     const url = String(getNotasApiUrl(c.grado,c.turno,c.seccion) || '').trim();
     const ok = !!url;
@@ -10622,13 +10836,51 @@ function openConfigPlanilla(){
       </div>
     </div>`;
   };
+  const gradosOpts = ['Preescolar','Jardín'].concat(GRADOS).map(g => `<option value="${g}">${g}</option>`).join('');
   openModal(`<h3 style="margin:0 0 4px">🔗 Planillas de notas por curso</h3>
-    <div class="card-sub" style="margin-bottom:10px">Cada grado, turno y sección tiene <b>su propia planilla</b>. Pegá el <b>/exec</b> correspondiente y guardá. Las planillas vinculadas aparecen en verde; A y B se configuran por separado.</div>
+    <div class="card-sub" style="margin-bottom:10px">Cada grado, turno y sección tiene <b>su propia planilla</b>. Agregá nuevos cursos aquí sin volver a tocar <code>index.html</code>.</div>
+    <div style="border:1px solid ${centralUrl?'#BFDBFE':'#FDE68A'};border-radius:11px;padding:10px;margin-bottom:10px;background:${centralUrl?'#EFF6FF':'#FFFBEB'}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <b style="font-size:12.5px">🌐 Registro Central de Cursos (CURSOS_1281)</b>
+        <span class="pill ${centralUrl?'pill-green':'pill-amber'}">${centralUrl?'✅ conectado':'⚠️ sin conectar'}</span>
+      </div>
+      <div style="font-size:11px;color:#475569;margin-top:3px">Guarda todos los grados en Google Sheets para que los demás teléfonos los reciban solos.</div>
+      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+        <input class="input" id="centralCursosUrlInp" value="${centralUrl.replace(/"/g,'&quot;')}" placeholder="Pegá aquí el /exec de CURSOS_1281" style="flex:1;min-width:210px;font-family:ui-monospace,Consolas,monospace;font-size:11px">
+        <button class="btn btn-ghost" style="font-size:11px;padding:5px 10px" onclick="guardarCentralUrlUI()">☁️ Conectar y sincronizar</button>
+      </div>
+      <div id="centralCursosRes" style="font-size:11px;margin-top:4px"></div>
+    </div>
+    <div style="border:1px dashed #94A3B8;border-radius:11px;padding:10px;margin-bottom:10px;background:#F8FAFC">
+      <b style="font-size:12.5px">➕ Agregar nuevo grado / sección</b>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:7px">
+        <select class="input" id="newCursoGrado" style="font-size:12px">${gradosOpts}</select>
+        <select class="input" id="newCursoTurno" style="font-size:12px">
+          <option value="Mañana (TM)">Mañana (TM)</option>
+          <option value="Tarde (TT)">Tarde (TT)</option>
+          <option value="Noche (TN)">Noche (TN)</option>
+        </select>
+        <select class="input" id="newCursoSeccion" style="font-size:12px">
+          <option value="A">Sección A</option>
+          <option value="B">Sección B</option>
+          <option value="C">Sección C</option>
+          <option value="D">Sección D</option>
+        </select>
+        <select class="input" id="newCursoTipo" style="font-size:12px">
+          <option value="COMUNICACION">Padrón: COMUNICACION</option>
+          <option value="ALUMNOS">Padrón: ALUMNOS</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+        <input class="input" id="newCursoUrl" placeholder="Pegá el /exec de este grado…" style="flex:1;min-width:210px;font-family:ui-monospace,Consolas,monospace;font-size:11px">
+        <button class="btn btn-primary" style="font-size:11.5px;padding:6px 12px" onclick="agregarCursoCentralUI()">➕ Agregar curso</button>
+      </div>
+      <div id="newCursoRes" style="font-size:11px;margin-top:4px"></div>
+    </div>
     ${cursos.length ? cursos.map(fila).join('') : `<div style="padding:14px;text-align:center;color:#64748B;font-size:12.5px">
-      Todavía no hay alumnos cargados, así que no hay cursos para vincular.<br>Cargá primero los alumnos en 👥 Alumnos.</div>`}
+      Todavía no hay cursos cargados. Usá <b>➕ Agregar nuevo grado / sección</b> arriba.</div>`}
     <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:10px;font-size:11.5px;color:#1E3A8A;margin-top:4px">
       🔒 Es de solo lectura: la planilla puede seguir privada. La app únicamente pide las notas de una cédula.
-      ${cursos.length ? '<br>💡 Podés guardar aunque falten algunas: completás el resto cuando tengas el enlace.' : ''}
     </div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
       <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="guardarConfigPlanilla()">💾 Guardar planillas</button>
@@ -10693,6 +10945,277 @@ function setNota(alumnoId,campo,val){ const notas=loadStore('notas',[]); let n=n
   if(!n){ const al=ALUMNOS_SEED.find(a=>String(a.id)===String(alumnoId)||String(a.cedula)===String(alumnoId));
     n={alumnoId, curso:(al&&al.cursoNombre)||currentUser.cursoNombre||''}; notas.push(n); }
   n[campo]=val===''?null:parseFloat(val); saveStore('notas',notas); }
+
+
+// ============ APORTE VOLUNTARIO — SOLO 3 ESTADOS ============
+const APORTE_URL_FIJA = 'https://script.google.com/macros/s/AKfycbwawr0riPekRozLiEvzXK3SQ5kUDzSvabii2Q4SetDw7HZrAoI3gvp7puR28vmRCHM9dQ/exec';
+function aporApiUrl_() { return APORTE_URL_FIJA; }
+const APOR_ESTADOS = [
+  { k: 'total',     t: 'PAGO TOTAL',   ic: '✅', bg: '#F0FDF4', br: '#BBF7D0', fg: '#166534' },
+  { k: 'parcial',   t: 'PAGO PARCIAL', ic: '⚠️', bg: '#FFFBEB', br: '#FDE68A', fg: '#92400E' },
+  { k: 'pendiente', t: 'PENDIENTE',    ic: '⏳', bg: '#FEF2F2', br: '#FECACA', fg: '#991B1B' }
+];
+function aporEstado(k) { return APOR_ESTADOS.find(x => x.k === k) || null; }
+function aporStore() { const o = loadStore('apor_estado', {}); return (o && typeof o === 'object') ? o : {}; }
+function aporGuardar(o) { saveStore('apor_estado', o || {}); }
+function aporHist() { const o = loadStore('apor_hist', {}); return (o && typeof o === 'object') ? o : {}; }
+function aporHistGuardar(o) { saveStore('apor_hist', o || {}); }
+function aporHoy() { return new Date().toISOString().slice(0, 10); }
+function aporClave(id, f) { return String(id) + '|' + String(f || aporHoy()).slice(0, 10); }
+function aporDe(id) { return aporStore()[String(id)] || null; }
+function aporSubir_(ids, fecha, cb) {
+  cb = cb || function () { };
+  const url = aporApiUrl_();
+  if (!url) { cb(false, null); return; }
+  const hh = aporHist();
+  const todos = (typeof alumnosStore === 'function' ? alumnosStore() : []);
+  const regs = (ids || []).map(id => {
+    const dia = String(fecha || aporHoy()).slice(0, 10);
+    const m = hh[aporClave(id, dia)];
+    if (!m || !m.estado) return null;
+    const a = todos.find(x => String(x.id) === String(id)) || {};
+    return {
+      cedula: String(a.cedula || id), nombre: String(a.nombre || ''),
+      grado: String(a.grado || ''), turno: String(a.turno || ''), seccion: String(a.seccion || ''),
+      estado: String(m.estado), fecha: dia, por: String(m.por || '')
+    };
+  }).filter(Boolean);
+  if (!regs.length) { cb(false, null); return; }
+  jsonpCall(url, { aporsave: '1', d: b64Json_(regs) }, (res) => {
+    cb(!!(res && res.ok), res || null);
+  }, { timeout: 20000 });
+}
+function aporBajar_(cb) {
+  cb = cb || function () { return false; };
+  const url = aporApiUrl_();
+  if (!url) { cb(false, 0); return; }
+  const rol = (currentUser && currentUser.role) || '';
+  const esFamilia = (rol === 'padre' || rol === 'estudiante');
+  const miId = String((rol === 'padre' ? (currentUser.hijoId || currentUser.ci) : (currentUser.codigo || currentUser.ci)) || '');
+  const params = { aporget: '1' };
+  if (esFamilia && miId) params.cedula = miId;
+  jsonpCall(url, params, (res) => {
+    if (!res || !res.ok || !res.filas) return cb(false, 0);
+    const u = aporStore(), hh = aporHist();
+    let cambios = 0;
+    res.filas.forEach(f => {
+      const ced = String(f[1] || '').replace(/\D/g, '');
+      const est = String(f[3] || '').toLowerCase().trim();
+      if (!ced || !aporEstado(est)) return;
+      const fechaISO = uniISO_(f[2]);
+      if (!fechaISO) return;
+      const clave = aporClave(ced, fechaISO);
+      const previo = hh[clave];
+      if (!previo || previo.estado !== est || !previo.nube) {
+        hh[clave] = { id: ced, fecha: fechaISO, estado: est, por: String(f[8] || ''), nube: true };
+        cambios++;
+      }
+      if (!u[ced] || (u[ced].fecha || '') <= fechaISO) {
+        u[ced] = { estado: est, fecha: fechaISO, por: String(f[8] || ''), nube: true };
+      }
+    });
+    aporGuardar(u); aporHistGuardar(hh);
+    cb(true, cambios);
+  }, { timeout: 20000 });
+}
+function aporSincronizar_(silencioso) {
+  const ahora = Date.now();
+  if (silencioso && window.__aporSyncTs && (ahora - window.__aporSyncTs) < 25000) return;
+  window.__aporSyncTs = ahora;
+  aporBajar_((ok, cambios) => {
+    if (ok && cambios > 0 && currentView === 'aporte') aporRepintar();
+  });
+}
+function aporSet(id, estado) {
+  const dia = aporHoy(), por = 'ACE';
+  const u = aporStore(), hh = aporHist();
+  u[String(id)] = { estado: estado, fecha: dia, por: por };
+  hh[aporClave(id, dia)] = { id: String(id), fecha: dia, estado: estado, por: por, nube: false };
+  aporGuardar(u); aporHistGuardar(hh);
+  if (currentView === 'aporte') aporRepintar();
+  aporSubir_([String(id)], dia, (okk) => {
+    if (okk) {
+      const h2 = aporHist();
+      if (h2[aporClave(id, dia)]) h2[aporClave(id, dia)].nube = true;
+      aporHistGuardar(h2);
+      toast('☁️ Aporte guardado en la planilla');
+    } else toast('⚠️ Quedó en este celular pero NO se pudo subir a la planilla');
+  });
+}
+function aporSetTodos(estado) {
+  const e = aporEstado(estado);
+  if (!e) return;
+  const alumnos = (typeof uniAlumnos === 'function') ? uniAlumnos() : [];
+  if (!alumnos.length) return toast('⚠️ No hay alumnos activos en el curso');
+  if (!confirm('¿Marcar ' + e.t + ' a los ' + alumnos.length + ' alumnos del curso?')) return;
+  const dia = aporHoy(), por = 'ACE';
+  const u = aporStore(), hh = aporHist();
+  alumnos.forEach(a => {
+    u[String(a.id)] = { estado: estado, fecha: dia, por: por };
+    hh[aporClave(a.id, dia)] = { id: String(a.id), fecha: dia, estado: estado, por: por, nube: false };
+  });
+  aporGuardar(u); aporHistGuardar(hh);
+  toast(e.ic + ' ' + e.t + ' a todo el curso (' + alumnos.length + ')');
+  aporRepintar();
+  aporSubir_(alumnos.map(a => String(a.id)), dia, (okk, res) => {
+    if (okk) toast('☁️ ' + ((res && res.total) || alumnos.length) + ' registros guardados en la planilla');
+    else toast('⚠️ Quedó en este celular pero NO se pudo subir a la planilla');
+  });
+}
+function aporBorrarHoy() {
+  const dia = aporHoy();
+  const alumnos = (typeof uniAlumnos === 'function' ? uniAlumnos() : []);
+  if (!confirm('¿Borrar SOLO las marcas de hoy (' + dia + ')?\nLos días anteriores NO se tocan.')) return;
+  const u = aporStore(), hh = aporHist();
+  const ids = [];
+  alumnos.forEach(a => {
+    delete hh[aporClave(a.id, dia)];
+    if (u[String(a.id)] && u[String(a.id)].fecha === dia) delete u[String(a.id)];
+    ids.push(String(a.id) + '-' + dia.replace(/-/g, ''));
+  });
+  aporGuardar(u); aporHistGuardar(hh);
+  toast('🧹 Marcas de hoy borradas');
+  aporRepintar();
+  const url = aporApiUrl_();
+  if (url) jsonpCall(url, { apordel: '1', d: ids.join(',') }, (res) => {
+    if (res && res.ok) toast('🧹 Hoy también se borró de la planilla (' + (res.borrados || 0) + ')');
+  }, { timeout: 20000 });
+}
+function aporBorrarTodo() {
+  if (!confirm('⚠️ ¿Borrar TODO el historial de aporte voluntario?\nEsto NO se puede deshacer.')) return;
+  saveStore('apor_estado', {}); saveStore('apor_hist', {});
+  window.__aporFiltro = 'todos';
+  toast('🧹 Historial de aporte borrado');
+  aporRepintar();
+  const url = aporApiUrl_();
+  if (url) jsonpCall(url, { apordel: '1', d: '' }, (res) => {
+    if (res && res.ok) toast('🧹 También se borró de la planilla (' + (res.borrados || 0) + ')');
+    else toast('⚠️ Se borró acá; la planilla no confirmó');
+  }, { timeout: 20000 });
+}
+function aporFiltrar(k) { window.__aporFiltro = k; aporRepintar(); }
+function aporRepintar() {
+  const c = document.getElementById('appContent');
+  if (c && currentView === 'aporte') c.innerHTML = renderAporte();
+}
+function aporResumen(alumnos) {
+  const u = aporStore(), r = { total: 0, parcial: 0, pendiente: 0, sinmarcar: 0 };
+  (alumnos || []).forEach(a => {
+    const e = u[String(a.id)];
+    if (e && e.estado && r[e.estado] != null) r[e.estado]++; else r.sinmarcar++;
+  });
+  return r;
+}
+function renderAporte() {
+  const rol = (currentUser && currentUser.role) || '';
+  if (rol === 'director') {
+    const alumnos = uniAlumnos();
+    const cursos = uniCursosDisponibles();
+    const sel = uniCursoSel();
+    const cursoTxt = (sel && sel.label) || 'Mi curso';
+    const r = aporResumen(alumnos);
+    const filtro = window.__aporFiltro || 'todos';
+    const u = aporStore();
+
+    const chip = (k, txt, n, col) => `<button onclick="aporFiltrar('${k}')"
+      style="cursor:pointer;border:1px solid ${filtro === k ? col.br : '#E2E8F0'};background:${filtro === k ? col.bg : 'white'};
+      color:${col.fg};border-radius:11px;padding:8px 12px;font:inherit;font-size:12px;font-weight:700">
+      ${txt} <span style="background:${col.br};border-radius:20px;padding:1px 7px;margin-left:4px">${n}</span></button>`;
+
+    const lista = alumnos.filter(a => {
+      if (filtro === 'todos') return true;
+      const e = u[String(a.id)];
+      if (filtro === 'sinmarcar') return !(e && e.estado);
+      return !!(e && e.estado === filtro);
+    });
+
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div><div class="card-title">🤝 Aporte voluntario — ${cursoTxt}</div>
+          <div class="card-sub">Elegí una de las tres opciones para cada alumno. Registro del día <b>${aporHoy()}</b>.</div></div>
+        <div style="text-align:right">
+          <span class="pill" style="background:#EFF6FF;color:#1E3A8A;border:1px solid #BFDBFE">☁️ Se guarda en la planilla</span>
+          <div style="font-size:10.5px;color:#64748B;margin-top:3px">Las familias lo ven en su app (solo lectura)</div>
+        </div>
+      </div>
+
+      ${cursos.length ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0">
+        <span style="font-size:12px;font-weight:700;color:#334155">🏫 Curso:</span>
+        <select class="select" style="width:auto;min-width:190px;font-weight:700" onchange="window.__uniCursoKey=this.value;aporRepintar()">
+          ${cursos.map(c => `<option value="${c.k}" ${sel && c.k === sel.k ? 'selected' : ''}>${c.label} · ${c.seccion || '—'}</option>`).join('')}
+        </select>
+        <span style="font-size:11px;color:#64748B">${alumnos.length} alumno(s)</span>
+      </div>` : ''}
+
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin:12px 0">
+        ${chip('todos', 'Todos', alumnos.length, { bg: '#F8FAFC', br: '#CBD5E1', fg: '#0F172A' })}
+        ${chip('total', '✅ Pago total', r.total, APOR_ESTADOS[0])}
+        ${chip('parcial', '⚠️ Pago parcial', r.parcial, APOR_ESTADOS[1])}
+        ${chip('pendiente', '⏳ Pendiente', r.pendiente, APOR_ESTADOS[2])}
+        ${chip('sinmarcar', '⬜ Sin marcar', r.sinmarcar, { bg: '#F8FAFC', br: '#CBD5E1', fg: '#475569' })}
+      </div>
+
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn btn-primary" style="font-size:12px;padding:8px 12px" onclick="aporSetTodos('total')">✅ Marcar todo PAGO TOTAL</button>
+        <button class="btn btn-ghost" style="font-size:12px;padding:8px 12px" onclick="aporBorrarHoy()">🧹 Borrar solo hoy</button>
+        <button class="btn btn-ghost" style="font-size:12px;padding:8px 12px;color:#991B1B" onclick="aporBorrarTodo()">🗑️ Borrar todo el historial</button>
+      </div>
+
+      ${lista.length ? lista.map((a, i) => {
+      const e = u[String(a.id)] || {};
+      return `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 0;border-top:1px solid #E2E8F0">
+        <div style="min-width:170px;flex:1">
+          <b style="font-size:13px">${i + 1}. ${a.nombre || ''}</b><br>
+          <span style="font-size:11px;color:var(--muted)">CI ${a.cedula || a.id}${e.fecha ? ' • último ' + e.fecha : ' • sin marcar'}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${APOR_ESTADOS.map(st => {
+        const on = e.estado === st.k;
+        return `<button onclick="aporSet('${a.id}','${st.k}')"
+              style="cursor:pointer;border:1px solid ${on ? st.br : '#E2E8F0'};background:${on ? st.bg : 'white'};
+              color:${on ? st.fg : '#64748B'};border-radius:9px;padding:7px 10px;font:inherit;font-size:11.5px;font-weight:${on ? 800 : 600}">
+              ${st.ic} ${st.t}</button>`;
+      }).join('')}
+        </div>
+      </div>`;
+    }).join('') : `<div style="padding:14px;text-align:center;color:var(--muted);font-size:12.5px">No hay alumnos en este filtro.</div>`}
+
+      <div style="margin-top:10px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:10px 12px;font-size:11.5px;color:#1E3A8A">
+        ☁️ <b>Se guarda en la planilla</b> (hoja APORTE_VOLUNTARIO) al instante cada vez que marcás una opción.
+      </div>
+    </div>`;
+  }
+
+  const esPadre = rol === 'padre';
+  const nombre = esPadre ? (currentUser.hijo || '') : (currentUser.name || '');
+  const id = String((esPadre ? (currentUser.hijoId || currentUser.ci) : (currentUser.codigo || currentUser.ci)) || '');
+  const mio = aporDe(id);
+  const st = mio ? aporEstado(mio.estado) : null;
+
+  const APOR_MENSAJES = {
+    total: '¡Muchas gracias! La ACE agradece y valora profundamente su compromiso y colaboración. Su aporte fortalece las mejoras de nuestra escuela en beneficio de todos los niños y niñas.',
+    parcial: '¡Muchas gracias por su colaboración inicial! La ACE valora su apoyo y le solicita amablemente completar el pago total cuando le sea posible, para seguir impulsando mejoras en beneficio de nuestros hijos e hijas.',
+    pendiente: 'La ACE le recuerda con mucho respeto que su aporte voluntario se encuentra pendiente. Su colaboración es fundamental para mejorar las condiciones y el bienestar de sus hijos e hijas en la escuela.'
+  };
+  const msgAporte = st ? (APOR_MENSAJES[st.k] || '') : '';
+
+  return `<div class="card">
+    <div class="card-title">🤝 Aporte voluntario — ${nombre}</div>
+    <div class="card-sub">${esPadre ? (currentUser.hijoCursoNombre || '') : (currentUser.cursoNombre || '')} • 👁️ Solo lectura</div>
+    ${st ? `<div style="margin-top:14px;background:${st.bg};border:1px solid ${st.br};border-radius:14px;padding:18px 16px;text-align:center">
+        <div style="font-size:34px">${st.ic}</div>
+        <b style="font-size:19px;color:${st.fg}">${st.t}</b>
+        ${msgAporte ? `<p style="font-size:13px;line-height:1.5;color:#1E293B;margin:10px auto 6px;max-width:460px">${msgAporte}</p>` : ''}
+        ${mio && mio.fecha ? `<div style="font-size:11.5px;color:#475569;margin-top:6px">Registrado el ${mio.fecha} · Registrado por la ACE</div>` : '<div style="font-size:11.5px;color:#475569;margin-top:6px">Registrado por la ACE</div>'}
+        <div style="margin-top:10px"><span class="pill" style="background:white;color:${st.fg};border:1px solid ${st.br}">👁️ Solo lectura</span></div>
+      </div>`
+      : `<div style="margin-top:14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:16px;text-align:center">
+        <div style="font-size:30px">🤝</div>
+        <b style="font-size:14px;color:#334155">Todavía sin registro en este celular</b>
+        <p style="font-size:12.5px;color:#64748B;margin:6px auto 0;max-width:440px">El aporte voluntario administrado por la ACE ayuda a sostener mejoras para el bienestar de sus hijos e hijas.</p>
+      </div>`}
+  </div>`;
+}
 
 // ============ UNIFORME — SOLO 3 ESTADOS (vive solo en la PWA) ============
 /* 👕 El control de uniforme tiene TRES opciones y nada más:
@@ -10763,10 +11286,12 @@ function uniISO_(f) {
   return t.slice(0, 10);
 }
 
+const UNI_URL_FIJA = 'https://script.google.com/macros/s/AKfycbxCYM1wzR8yvosbTkJYhtwQ1V6tpdGQvX3KOktGGHnKCpEYHMfQ5CBZTM1DqfqL_MU2og/exec';
+function uniApiUrl_() { return UNI_URL_FIJA; }
 /** ☁️ Sube a la planilla el estado de los alumnos indicados (hoja UNIFORME). */
 function uniSubir_(ids, fecha, cb) {
   cb = cb || function () { };
-  const url = (typeof comUrl === 'function' ? comUrl() : '');
+  const url = uniApiUrl_();
   if (!url) { cb(false, null); return; }
   const hh = uniHist();
   const todos = (typeof alumnosStore === 'function' ? alumnosStore() : []);
@@ -10790,7 +11315,7 @@ function uniSubir_(ids, fecha, cb) {
 /** ☁️ Trae de la planilla el control. Para el padre/alumno, solo su cédula. */
 function uniBajar_(cb) {
   cb = cb || function () { return false; };
-  const url = (typeof comUrl === 'function' ? comUrl() : '');
+  const url = uniApiUrl_();
   if (!url) { cb(false, 0); return; }
   const rol = (currentUser && currentUser.role) || '';
   const esFamilia = (rol === 'padre' || rol === 'estudiante');
@@ -10899,7 +11424,7 @@ function uniBorrarHoy() {
   window.__uniFiltro = 'todos';
   toast('🧹 Borrado solo el día de hoy');
   uniRepintar();
-  const url = (typeof comUrl === 'function' ? comUrl() : '');
+  const url = uniApiUrl_();
   if (url) jsonpCall(url, { unidel: '1', d: ids.join(',') }, (res) => {
     if (res && res.ok) toast('🧹 Hoy también se borró de la planilla (' + (res.borrados || 0) + ')');
   }, { timeout: 20000 });
@@ -10911,7 +11436,7 @@ function uniBorrarTodo() {
   window.__uniFiltro = 'todos';
   toast('🧹 Historial de uniforme borrado');
   uniRepintar();
-  const url = (typeof comUrl === 'function' ? comUrl() : '');
+  const url = uniApiUrl_();
   if (url) jsonpCall(url, { unidel: '1', d: '' }, (res) => {
     if (res && res.ok) toast('🧹 También se borró de la planilla (' + (res.borrados || 0) + ')');
     else toast('⚠️ Se borró acá; la planilla no confirmó');
