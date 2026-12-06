@@ -421,11 +421,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v399b';
+const APP_VERSION='2.4-v3100';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.99b';
+const APP_VERSION_UI='v3.100';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -1131,7 +1131,7 @@ function startApp(){
   if(chip) chip.textContent=(currentUser.role==='docente'?'👩‍🏫 ':currentUser.role==='director'?'🏫 ':(currentUser.role==='estudiante'?'🎒 ':'👪 '))+currentUser.name.split(' ')[0];
   try{ buildSidebar(); navigate('dashboard'); }catch(e){ console.error('buildSidebar error',e); alert(e.message); }
   // 📢 docente: avisos de Dirección + notificaciones en el celular
-  try{ if(currentUser && (currentUser.role==='docente'||currentUser.role==='director')){ pushIniciar(); } }catch(e){}
+  try{ if(currentUser){ pushIniciar(); } }catch(e){}
   try{ if(currentUser && currentUser.role==='docente'){ comAutoSync(); } }catch(e){}
   // 🌐 v3.97: sincronizar lista central de cursos para todos los usuarios
   try{
@@ -1911,17 +1911,60 @@ function mostrarAlertaComunicado(c, cantidad) {
 }
 
 /* ---------------- 🔔 NOTIFICACIONES EN EL CELULAR (OneSignal) -------- */
+function pushIdentidad_() {
+  if (!currentUser) return { extId: '', tags: {} };
+  const rol = currentUser.role || '';
+  if (rol === 'docente' || rol === 'director') {
+    return { extId: comMiCorreo(), tags: { rol: rol, escuela: '1281' } };
+  }
+  const ci = String(currentUser.hijoCi || currentUser.ci || currentUser.codigo || '').replace(/\D/g, '');
+  const g = String(currentUser.hijoGrado || currentUser.grado || '').trim();
+  const t = String(currentUser.hijoTurno || currentUser.turno || '').trim();
+  const s = String(currentUser.hijoSeccion || currentUser.seccion || 'A').trim().toUpperCase();
+  const cKey = (typeof notasApiKey_ === 'function' && g) ? notasApiKey_(g, t, s) : g;
+  return {
+    extId: ci ? ('fam_' + ci) : '',
+    tags: { rol: 'familia', rol_detalle: rol, curso: cKey || '', escuela: '1281' }
+  };
+}
+
+function pushEnviarFamilia_(opts) {
+  try {
+    const url = (typeof cursosApiUrl_ === 'function' ? cursosApiUrl_() : '');
+    if (!url || !opts) return;
+    jsonpCall(url, {
+      pushfam: '1',
+      titulo: String(opts.titulo || 'Escuela 1281').slice(0, 120),
+      mensaje: String(opts.mensaje || 'Tenés un nuevo aviso en la app.').slice(0, 240),
+      curso: String(opts.curso || ''),
+      cedula: String(opts.cedula || '')
+    }, () => {}, { timeout: 20000 });
+  } catch (e) {}
+}
+
 function pushIniciar() {
-  const url = comUrl();
-  if (!url) return;
-  if (!currentUser || (currentUser.role !== 'docente' && currentUser.role !== 'director')) return;
-  jsonpCall(url, { pushinfo: '1' }, (res) => {
-    if (!res || !res.ok || !res.appid) {
-      window.__pushListo = false;
+  if (!currentUser) return;
+  const cUrl = (typeof cursosApiUrl_ === 'function' ? cursosApiUrl_() : '');
+  const mUrl = comUrl();
+  const esFam = (currentUser.role === 'padre' || currentUser.role === 'estudiante');
+  const firstUrl = (esFam && cUrl) ? cUrl : (mUrl || cUrl);
+  if (!firstUrl) return;
+  jsonpCall(firstUrl, { pushinfo: '1' }, (res) => {
+    if (res && res.ok && res.appid) {
+      window.__onesignalAppId = res.appid;
+      pushCargarSDK(res.appid);
       return;
     }
-    window.__onesignalAppId = res.appid;
-    pushCargarSDK(res.appid);
+    if (esFam && mUrl && firstUrl !== mUrl) {
+      jsonpCall(mUrl, { pushinfo: '1' }, (r2) => {
+        if (r2 && r2.ok && r2.appid) {
+          window.__onesignalAppId = r2.appid;
+          pushCargarSDK(r2.appid);
+        } else { window.__pushListo = false; }
+      }, { timeout: 20000 });
+    } else {
+      window.__pushListo = false;
+    }
   }, { timeout: 30000 });
 }
 
@@ -1940,27 +1983,32 @@ function pushCargarSDK(appId) {
       serviceWorkerPath: _swScope + 'OneSignalSDKWorker.js',
       serviceWorkerParam: { scope: _swScope }
     }).then(function () {
-      const correo = comMiCorreo();
+      const ident = pushIdentidad_();
       window.__pushError = '';
-      // si el permiso ya estaba concedido, se fuerza la suscripción del celular
       try {
         const yaPermitido = (typeof Notification !== 'undefined' && Notification.permission === 'granted');
         const sub = OneSignal.User && OneSignal.User.PushSubscription;
         if (yaPermitido && sub && typeof sub.optIn === 'function') sub.optIn();
       } catch (e) { }
-      if (!correo) return;
       try {
-        if (OneSignal.login) return OneSignal.login(correo);
+        if (OneSignal.User && typeof OneSignal.User.addTags === 'function' && ident.tags) {
+          OneSignal.User.addTags(ident.tags);
+        }
+      } catch (e) { }
+      if (!ident.extId) return;
+      try {
+        if (OneSignal.login) return OneSignal.login(ident.extId);
       } catch (e) { }
     }).catch(function (err) {
-      // ⚠️ antes esto fallaba en SILENCIO: el docente tocaba «Activar» y no pasaba nada
       window.__pushError = String((err && (err.message || err)) || err);
       window.__pushListo = false;
       try { toast('⚠️ No se pudo iniciar OneSignal: ' + window.__pushError); } catch (e) { }
     }).then(function () {
-      const url = comUrl();
-      if (url) jsonpCall(url, { pushsub: '1', correo: comMiCorreo(), nombre: comMiNombre(),
-        sub: 'onesignal', disp: (navigator.userAgent || '').slice(0, 80) }, () => { });
+      if (currentUser && (currentUser.role === 'docente' || currentUser.role === 'director')) {
+        const url = comUrl();
+        if (url) jsonpCall(url, { pushsub: '1', correo: comMiCorreo(), nombre: comMiNombre(),
+          sub: 'onesignal', disp: (navigator.userAgent || '').slice(0, 80) }, () => { });
+      }
       window.__pushListo = true;
     });
   });
@@ -2065,9 +2113,14 @@ function pushActivarOneSignal() {
       try { pedido = OneSignal.Notifications.requestPermission(); } catch (e) { pedido = true; }
       return Promise.resolve(pedido).then(function (ok) {
         // queda asociado el correo y se anota el celular en la planilla YA MISMO
+        const ident = pushIdentidad_();
         let login;
-        try { login = (OneSignal.login && comMiCorreo()) ? OneSignal.login(comMiCorreo()) : null; } catch (e) { login = null; }
-        // se guardan los identificadores reales para poder revisarlos si algo falla
+        try {
+          if (OneSignal.User && typeof OneSignal.User.addTags === 'function' && ident.tags) {
+            OneSignal.User.addTags(ident.tags);
+          }
+          login = (OneSignal.login && ident.extId) ? OneSignal.login(ident.extId) : null;
+        } catch (e) { login = null; }
         Promise.resolve(login).then(function () {
           try {
             const U = OneSignal.User || {};
@@ -2075,13 +2128,17 @@ function pushActivarOneSignal() {
             window.__pushSubId = String((U.PushSubscription && U.PushSubscription.id) || '');
           } catch (e) { }
         }).catch(function (err) {
-          window.__pushError = 'No se pudo asociar el correo en OneSignal: ' + String((err && (err.message || err)) || err);
+          window.__pushError = 'No se pudo asociar el usuario en OneSignal: ' + String((err && (err.message || err)) || err);
           toast('⚠️ ' + window.__pushError);
         });
         return Promise.resolve(login).then(function () {
-          // el celular tarda unos segundos en quedar suscripto: se espera un poco
           return new Promise(function (res) { setTimeout(res, 2500); });
         }).then(function () {
+          if (currentUser && (currentUser.role === 'padre' || currentUser.role === 'estudiante')) {
+            window.__pushListo = true;
+            toast('✅ Notificaciones activadas en este celular');
+            return true;
+          }
           const url = comUrl();
           if (!url) { toast('✅ Activado (falta el enlace del módulo para anotarlo)'); return true; }
           pushAnotarCelular(url, 0);
@@ -2473,6 +2530,10 @@ function pushGuardarConfig() {
   if (!appid) return toast('Pegá el App ID');
   const url = comUrl();
   if (!url) return toast('Falta el enlace de la planilla');
+  try {
+    const cUrl = (typeof cursosApiUrl_ === 'function' ? cursosApiUrl_() : '');
+    if (cUrl) jsonpCall(cUrl, { pushcfg: '1', appid: appid, key: key }, () => {}, { timeout: 20000 });
+  } catch (e) {}
   jsonpCall(url, { pushcfg: '1', appid: appid, key: key }, (res) => {
     closeModal();
     if (!res || !res.ok) return toast('⚠️ No se pudo guardar');
@@ -2807,7 +2868,7 @@ function renderDashboard(){
       <div style="flex:1;min-width:200px"><b style="font-size:17px">${currentUser.hijo}</b><br><span style="opacity:0.92;font-size:13px">${currentUser.hijoCursoNombre||currentUser.hijoGrado||''} • CI ${currentUser.ci||'—'} • Ingresó: <b>${currentUser.name}</b></span>
         <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill" style="background:white;color:#166534">Promedio ${prom}/5</span><span class="pill" style="background:rgba(255,255,255,0.18);color:white;border:1px solid rgba(255,255,255,0.25)">👁️ Solo lectura</span><span class="pill" style="background:rgba(255,255,255,0.18);color:white;border:1px solid rgba(255,255,255,0.25)">✉️ Puede escribir a la maestra</span></div>
       </div>
-      <button class="btn" style="background:white;color:#166534;font-weight:700" onclick="navigate('mensajes')">✉️ Mensaje a la maestra</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" style="background:rgba(255,255,255,0.18);color:white;border:1px solid rgba(255,255,255,0.35);font-weight:700" onclick="pushActivarUI()">🔔 Activar avisos</button><button class="btn" style="background:white;color:#166534;font-weight:700" onclick="navigate('mensajes')">✉️ Mensaje a la maestra</button></div>
     </div>
     <div style="margin-top:12px;background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #059669;padding:10px 12px;border-radius:10px;font-size:12px">
       👪 <b>Cuenta de Padre/Madre/Tutor — solo lectura.</b> Usted puede <b>VER</b> tareas, asistencias, uniforme, calificaciones e informes de ${nombreHijo}, y <b>escribir mensajes a la maestra</b>. Las tareas, notas, asistencia y avisos los registra la escuela.
@@ -5064,6 +5125,9 @@ function famSubir_(av, cb) {
     familias: Number(av.familias || 0), estado: 'ACTIVO',
     destino: String(av.destino || 'CURSO').toUpperCase(), alumno: String(av.alumno || '') }]);
   jsonpCall(url, { famsave: '1', d: d }, (res) => {
+    if (res && res.ok) {
+      pushEnviarFamilia_({ titulo: av.titulo || 'Aviso escolar', mensaje: av.mensaje || '', curso: av.cursoKey || '', cedula: av.alumno || '' });
+    }
     cb(!!(res && res.ok), res);
   }, { timeout: 45000 });
 }
@@ -5714,7 +5778,7 @@ function renderNotifs(){
   const notifs=loadStore('notifs',[]).filter(n=>String(n.estado||'ACTIVO').toUpperCase()==='ACTIVO'), isDoc=currentUser.role==='docente'||currentUser.role==='director', isPadre=currentUser.role==='padre';
   const hayNoLeidas=notifs.some(n=>n.unread);
   return `<div class="grid2"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><div class="card-title">🔔 Notificaciones</div><div class="card-sub">${isDoc?'Avisos publicados en la PWA · sincronizados entre dispositivos':'Avisos de la escuela — solo lectura'}</div></div>${hayNoLeidas?`<button class="btn btn-ghost" style="font-size:12px" onclick="notifMarcarLeidas_()">✓ Marcar leídas</button>`:''}</div>${isPadre?`<div style="background:#EFF6FF;border:1px solid #BFDBFE;padding:8px;border-radius:8px;font-size:11px;margin-bottom:8px">👪 Usted <b>solo ve</b> los avisos — no puede enviar. Los envía el docente/dirección.</div>`:''}${notifs.map(n=>`<div class="notif ${n.unread?'unread':''}"><span style="font-size:18px">${n.unread?'🔵':'✅'}</span><div style="flex:1"><b style="font-size:13px">${contenidoAdminEsc_(n.titulo)}</b><p style="font-size:12px;color:var(--muted)">${contenidoAdminEsc_(n.desc)}</p><span style="font-size:11px" class="pill pill-gray">${contenidoAdminEsc_(n.fecha)} • ${contenidoAdminEsc_(n.para)}</span></div></div>`).join('')}</div>
-  <div>${isDoc?`<div class="card"><div class="card-title">📢 Enviar aviso</div><select id="notifPara" class="select" style="margin:6px 0"><option>Todos</option>${cursos.map(c=>`<option>${c.nombre}</option>`).join('')}</select><input id="notifTit" class="input" placeholder="Título" style="margin:6px 0"><textarea id="notifDesc" class="textarea" placeholder="Mensaje..."></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" style="flex:1" onclick="enviarNotif()">📲 Enviar</button><button class="btn btn-whatsapp" onclick="enviarNotifWA()">💬 +WhatsApp</button></div></div>`: `<div class="card"><div class="card-title">📲 Tus avisos — solo lectura</div><p style="font-size:13px;color:var(--muted)">${isPadre?`Usted ve los avisos de <b>${currentUser.hijo}</b>. No puede enviar — solo la escuela envía.`:`Recibís todo en la PWA.`}</p><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="toast('🔔 Notificaciones activas')">Activar push</button></div>`}
+  <div>${isDoc?`<div class="card"><div class="card-title">📢 Enviar aviso</div><select id="notifPara" class="select" style="margin:6px 0"><option>Todos</option>${cursos.map(c=>`<option>${c.nombre}</option>`).join('')}</select><input id="notifTit" class="input" placeholder="Título" style="margin:6px 0"><textarea id="notifDesc" class="textarea" placeholder="Mensaje..."></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" style="flex:1" onclick="enviarNotif()">📲 Enviar</button><button class="btn btn-whatsapp" onclick="enviarNotifWA()">💬 +WhatsApp</button></div></div>`: `<div class="card"><div class="card-title">📲 Tus avisos — solo lectura</div><p style="font-size:13px;color:var(--muted)">${isPadre?`Usted ve los avisos de <b>${currentUser.hijo}</b>. No puede enviar — solo la escuela envía.`:`Recibís todo en la PWA.`}</p><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="pushActivarUI()">🔔 Activar notificaciones en este celular</button></div>`}
   <div class="card" style="margin-top:14px"><div class="card-title">💬 WhatsApp</div>
     <p style="font-size:12px;color:#475569">Se abre una conversación por familia con el mensaje ya escrito (gratis, sin cuenta de Meta).
     Usa el <b>celular del padre</b> cargado en 👥 Alumnos.<br>
@@ -5729,7 +5793,11 @@ function enviarNotif(){
   const a=loadStore('notifs',[]);a.unshift(n);saveStore('notifs',a);navigate('notifs');toast('⏳ Publicando aviso…');
   const url=comUrl();if(!url)return toast('⚠️ Quedó en este equipo; falta enlace del servidor');
   jsonpCall(url,{notifsave:'1',id:n.id,fecha:n.fecha,titulo:n.titulo,mensaje:n.desc,destino:destino,autor:n.autor},(r)=>{
-    if(r&&r.ok)toast('✅ Aviso publicado y sincronizado');else toast('⚠️ No se sincronizó: '+((r&&r.error)||'revisar conexión'));
+    if(r&&r.ok){
+      const cKey = (cursoSel && typeof notasApiKey_==='function') ? notasApiKey_(cursoSel.grado, cursoSel.turno, cursoSel.seccion||'A') : (para==='Todos'?'Todos':destino);
+      pushEnviarFamilia_({ titulo: n.titulo, mensaje: n.desc, curso: cKey });
+      toast('✅ Aviso publicado y sincronizado');
+    }else toast('⚠️ No se sincronizó: '+((r&&r.error)||'revisar conexión'));
   },{timeout:45000});
 }
 /** 📲 Guarda el aviso en la app y ADEMÁS abre la lista de familias por WhatsApp. */
