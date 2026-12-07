@@ -421,11 +421,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3105';
+const APP_VERSION='2.4-v3106';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.105';
+const APP_VERSION_UI='v3.106';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -440,6 +440,7 @@ if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v31
     localStorage.setItem('adm_movimientos', JSON.stringify([]));
     localStorage.removeItem('asis9_v1');
   }catch(e){}
+  if(_prevVer && _prevVer !== APP_VERSION){ try{ localStorage.setItem('tar_pend', 'true'); }catch(e){} }
   localStorage.setItem('app_version', APP_VERSION);
   console.log('Actualizado a',APP_VERSION);
 }
@@ -3076,7 +3077,7 @@ function renderActividades(){
   return `<div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div><div class="card-title">✨ Tareas ${isPadre? 'de '+currentUser.hijo.split(' ')[0] : ''}</div><div class="card-sub" style="margin:0">${isDoc?'Cree tareas que se hacen y corrigen dentro de la app. Seguimiento automático por alumno.':(isPadre?`👁️ Solo lectura — tareas de ${currentUser.hijo}. Las realiza el estudiante desde su cuenta.`:'Todas tus tareas se hacen aquí dentro — sin salir de la app.')}</div></div>
-      ${isDoc?`<button class="btn btn-primary" onclick="openCrearInteractiva()">✨ ＋ Crear interactiva</button>`:''}
+      ${isDoc?`<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-ghost" onclick="tarSubir()">☁️ Reenviar al curso</button><button class="btn btn-primary" onclick="openCrearInteractiva()">✨ ＋ Crear interactiva</button></div>`:`<button class="btn btn-ghost" onclick="tarBajar((ok)=>{if(ok)navigate('actividades');else toast('No se encontraron tareas nuevas')})">🔄 Buscar tareas</button>`}
     </div>
     <div class="filters" style="margin-top:12px">
       <button class="filter ${filtroActTipo==='Todas'?'active':''}" onclick="filtroActTipo='Todas';navigate('actividades')">Todas (${loadStore('actividades',[]).filter(a=>String(a.estado||'').toUpperCase()!=='ARCHIVADO'&&String(a.estado||'').toUpperCase()!=='BORRADO'&&(!isDoc? a.grado===(currentUser.grado||currentUser.hijoGrado):true)).length})</button>
