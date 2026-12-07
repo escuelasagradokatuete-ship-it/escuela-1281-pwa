@@ -421,11 +421,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3102';
+const APP_VERSION='2.4-v3103';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.102';
+const APP_VERSION_UI='v3.103';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -2668,6 +2668,7 @@ function buildSidebar(){
       {id:'uniforme', ic:'👕', label:'Uniforme', sub:'Completo / incompleto'},
       {id:'familias', ic:'📢', label:'Aviso a familias', sub:'Por WhatsApp'},
       {id:'actividades', ic:'✨', label:'Tareas', sub:'Mis materias'},
+      {id:'cotejo', ic:'☑️', label:'Lista de cotejo', sub:'Evaluar y sumar'},
       {id:'avisos', ic:'📢', label:'Avisos de Dirección', sub:'Con acuse de lectura'},
       {id:'calificaciones', ic:'📊', label:'Calificaciones', sub:'Resultado PWA'},
       {id:'informes', ic:'📄', label:'Informes', sub:'Mis alumnos'},
@@ -2677,7 +2678,7 @@ function buildSidebar(){
       {id:'plataformas', ic:'🔗', label:'Plataformas', sub:'Observación y más'}
     ];
   } else if(isDoc){
-    items=[{id:'dashboard',ic:'📊',label:'Panel',sub:'Resumen del día'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Pasar lista'},{id:'familias',ic:'📢',label:'Aviso a familias',sub:'Por WhatsApp'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Crear y seguir'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Cargar notas'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Completo / incompleto'},{id:'aporte',ic:'🤝',label:'Aporte voluntario',sub:'Total / parcial / pendiente'},{id:'informes',ic:'📄',label:'Informes',sub:'Trimestrales'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'De padres'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'MEC por grado'},{id:'recursos',ic:'📂',label:'Recursos',sub:'PDF y videos'},{id:'plataformas',ic:'🔗',label:'Plataformas',sub:'Observación y más'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'A padres'},{id:'reportes',ic:'📈',label:'Reportes',sub:'Excel MEC'}];
+    items=[{id:'dashboard',ic:'📊',label:'Panel',sub:'Resumen del día'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Pasar lista'},{id:'familias',ic:'📢',label:'Aviso a familias',sub:'Por WhatsApp'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Crear y seguir'},{id:'cotejo',ic:'☑️',label:'Lista de cotejo',sub:'Evaluar y sumar'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Cargar notas'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Completo / incompleto'},{id:'aporte',ic:'🤝',label:'Aporte voluntario',sub:'Total / parcial / pendiente'},{id:'informes',ic:'📄',label:'Informes',sub:'Trimestrales'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'De padres'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'MEC por grado'},{id:'recursos',ic:'📂',label:'Recursos',sub:'PDF y videos'},{id:'plataformas',ic:'🔗',label:'Plataformas',sub:'Observación y más'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'A padres'},{id:'reportes',ic:'📈',label:'Reportes',sub:'Excel MEC'}];
   } else if(isEst){
     items=[{id:'dashboard',ic:'🏠',label:'Inicio',sub:'Mi progreso'},{id:'avisosfam',ic:'📢',label:'Avisos',sub:'De la maestra'},{id:'actividades',ic:'✨',label:'Mis tareas',sub:'¡Hazlas aquí!'},{id:'calificaciones',ic:'📊',label:'Mis notas',sub:'Boletín'},{id:'asistencia',ic:'✅',label:'Mi asistencia',sub:'Mes'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Mi kit'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:currentUser.grado},{id:'recursos',ic:'📂',label:'Recursos',sub:'Material'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'Profes'}];
   } else {
@@ -2849,6 +2850,7 @@ function navigate(v){
   if(v==='asistencia') c.innerHTML=renderAsistencia();
   if(v==='cuadernillos') c.innerHTML=renderCuadernillos();
   if(v==='actividades') c.innerHTML=renderActividades();
+  if(v==='cotejo'){ c.innerHTML=renderCotejo(); setTimeout(cotejoAutoCargar_, 50); }
   if(v==='notifs'){ c.innerHTML=renderNotifs(); try{ notifBajar_((ok,det)=>{if(ok&&currentView==='notifs')document.getElementById('appContent').innerHTML=renderNotifs();}); }catch(e){} }
   if(v==='reportes') c.innerHTML=renderReportes();
   if(v==='alumnos') c.innerHTML=renderAlumnos();
@@ -7508,10 +7510,10 @@ function contenidoAdminCambiar_(tipo,idCod,estado){
 
 /* Módulos permitidos por rol. Si no está en la lista, no entra. */
 const PERMISOS = {
-  director: ['dashboard', 'alumnos', 'movimientos', 'docentes', 'asistencia', 'familias', 'actividades',
+  director: ['dashboard', 'alumnos', 'movimientos', 'docentes', 'asistencia', 'familias', 'actividades', 'cotejo',
     'calificaciones', 'uniforme', 'aporte', 'informes', 'mensajes', 'cuadernillos', 'recursos',
     'notifs', 'reportes', 'diagnostico', 'comunicados', 'gestioncontenido', 'plataformas'],
-  docente: ['dashboard', 'asistencia', 'actividades', 'calificaciones',
+  docente: ['dashboard', 'asistencia', 'actividades', 'cotejo', 'calificaciones',
     'informes', 'mensajes', 'cuadernillos', 'recursos', 'avisos', 'plataformas', 'familias', 'uniforme'],
   estudiante: ['dashboard', 'avisosfam', 'actividades', 'calificaciones', 'asistencia',
     'uniforme', 'cuadernillos', 'recursos', 'notifs'],
@@ -12195,6 +12197,579 @@ try{
 try { appActualizarAviso(); } catch(e){}
 let deferredPrompt=null; window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e; const b=document.getElementById('btnInstall'); if(b) b.style.display='inline-flex';});
 function promptInstall(){ if(deferredPrompt) deferredPrompt.prompt(); else toast('📲 Menú ⋮ → Agregar a pantalla principal'); }
+
+/* ============================================================================
+ * ☑️ LISTAS DE COTEJO (Docentes y Dirección -> suma directo en planilla)
+ * ============================================================================ */
+let __cot = {
+  cursoIdx: 0,
+  materia: '',
+  cargando: false,
+  error: '',
+  url: '',
+  hoja: '',
+  slots: [],
+  alumnos: [],
+  listas: [],
+  editando: null,   // { id, titulo, fecha, slotId, indicadores:[], resultados:{ci:'101...'}, filtro:'' }
+  guardando: false
+};
+
+function cotejoEsc_(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function cotejoCursosDisponibles_(){
+  if(currentUser && currentUser.role === 'docente' && currentUser.docente){
+    return docenteCursosEtiquetas(currentUser.docente);
+  }
+  const vistos = {}, out = [];
+  const add = (g, t, sec) => {
+    g = String(g || '').trim();
+    if(!g) return;
+    t = (typeof rosterNormTurno_ === 'function') ? rosterNormTurno_(t || 'Mañana (TM)') : String(t || 'Mañana (TM)').trim();
+    sec = String(sec || 'A').trim().toUpperCase() || 'A';
+    const k = (g + '|' + t + '|' + sec).toLowerCase();
+    if(vistos[k]) return;
+    vistos[k] = true;
+    const label = (typeof etiquetaCurso === 'function') ? (etiquetaCurso(g, t, sec) || g) : (g + ' · ' + t + ' · ' + sec);
+    out.push({ label, grado: g, turno: t, seccion: sec });
+  };
+  try{
+    (typeof cursosCentralStore_ === 'function' ? cursosCentralStore_() : []).forEach(c => {
+      if(c && String(c.estado || 'ACTIVO').toUpperCase() === 'ACTIVO') add(c.grado, c.turno, c.seccion || 'A');
+    });
+  }catch(e){}
+  try{
+    (typeof asisCursosDisponibles === 'function' ? asisCursosDisponibles() : []).forEach(c => add(c.grado, c.turno, c.seccion || 'A'));
+  }catch(e){}
+  if(!out.length) add('7mo Grado', 'Mañana (TM)', 'A');
+  return out;
+}
+
+function cotejoMateriasParaCurso_(curso){
+  if(currentUser && currentUser.role === 'docente'){
+    const mias = (typeof materiasDelDocente === 'function') ? materiasDelDocente() : [];
+    if(mias && mias.length) return mias;
+  }
+  const g = (curso && curso.grado) || '7mo Grado';
+  if(typeof materiasDeGrado === 'function'){
+    const m = materiasDeGrado(g);
+    if(m && m.length) return m;
+  }
+  return ['LENGUA Y LITERATURA CASTELLANA'];
+}
+
+function cotejoUrlCurso_(curso){
+  if(!curso) return '';
+  try{
+    const k = (typeof notasApiKey_ === 'function')
+      ? notasApiKey_(curso.grado, curso.turno, curso.seccion || 'A')
+      : (curso.grado + '|' + curso.turno + '|' + (curso.seccion || 'A'));
+    const map = loadStore('notasApiUrls', {});
+    if(map && map[k]) return String(map[k]).trim();
+    // fallback: buscar en cursos_central_lista por grado/turno/seccion
+    const lista = (typeof cursosCentralStore_ === 'function') ? cursosCentralStore_() : [];
+    const nt = (typeof rosterNormTurno_ === 'function') ? rosterNormTurno_(curso.turno) : curso.turno;
+    const sec = String(curso.seccion || 'A').toUpperCase();
+    const hit = lista.find(c =>
+      String(c.estado || 'ACTIVO').toUpperCase() === 'ACTIVO' &&
+      String(c.grado || '').trim() === String(curso.grado || '').trim() &&
+      ((typeof rosterNormTurno_ === 'function') ? rosterNormTurno_(c.turno) : c.turno) === nt &&
+      String(c.seccion || 'A').trim().toUpperCase() === sec &&
+      c.url
+    );
+    return hit ? String(hit.url).trim() : '';
+  }catch(e){ return ''; }
+}
+
+function cotejoAutoCargar_(forzar){
+  const cursos = cotejoCursosDisponibles_();
+  if(!cursos.length) return;
+  if(__cot.cursoIdx >= cursos.length) __cot.cursoIdx = 0;
+  const curso = cursos[__cot.cursoIdx];
+  const mats = cotejoMateriasParaCurso_(curso);
+  if(!__cot.materia || mats.indexOf(__cot.materia) < 0) __cot.materia = mats[0] || '';
+
+  let url = cotejoUrlCurso_(curso);
+  if(!url && !forzar && typeof cursosCentralPull_ === 'function'){
+    __cot.cargando = true; __cot.error = '';
+    if(currentView === 'cotejo') document.getElementById('appContent').innerHTML = renderCotejo();
+    cursosCentralPull_(() => cotejoAutoCargar_(true));
+    return;
+  }
+  __cot.url = url;
+  if(!url){
+    __cot.cargando = false;
+    __cot.error = 'Este curso todavía no tiene una planilla conectada en 📚 Cursos.';
+    __cot.slots = []; __cot.alumnos = []; __cot.listas = [];
+    if(currentView === 'cotejo') document.getElementById('appContent').innerHTML = renderCotejo();
+    return;
+  }
+  if(!__cot.materia){
+    __cot.cargando = false;
+    __cot.error = 'Elegí una materia para cargar las Listas de Cotejo.';
+    if(currentView === 'cotejo') document.getElementById('appContent').innerHTML = renderCotejo();
+    return;
+  }
+
+  __cot.cargando = true; __cot.error = '';
+  if(currentView === 'cotejo') document.getElementById('appContent').innerHTML = renderCotejo();
+
+  jsonpCall(url, { cotejostatus: '1', materia: __cot.materia }, (err, res) => {
+    __cot.cargando = false;
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok){
+      __cot.error = (r && r.error) || 'No se pudo conectar con la planilla. Si actualizaste el código, recordá implementar una nueva versión en Apps Script.';
+      __cot.slots = []; __cot.alumnos = []; __cot.listas = [];
+    } else {
+      __cot.hoja = r.hoja || __cot.materia;
+      __cot.slots = Array.isArray(r.slots) ? r.slots : [];
+      __cot.alumnos = Array.isArray(r.alumnos) ? r.alumnos : [];
+      __cot.listas = Array.isArray(r.listas) ? r.listas : [];
+    }
+    if(currentView === 'cotejo') document.getElementById('appContent').innerHTML = renderCotejo();
+  }, { timeout: 22000 });
+}
+
+function cotejoCambiarCurso_(idx){
+  __cot.cursoIdx = Number(idx) || 0;
+  __cot.editando = null;
+  const cursos = cotejoCursosDisponibles_();
+  const mats = cotejoMateriasParaCurso_(cursos[__cot.cursoIdx]);
+  if(mats.indexOf(__cot.materia) < 0) __cot.materia = mats[0] || '';
+  cotejoAutoCargar_();
+}
+
+function cotejoCambiarMateria_(mat){
+  __cot.materia = String(mat || '');
+  __cot.editando = null;
+  cotejoAutoCargar_();
+}
+
+function cotejoNuevaLista_(){
+  if(!__cot.slots.length){
+    return toast('⚠️ Primero conectá una planilla con actividades disponibles');
+  }
+  const libre = __cot.slots.find(s => !s.conDatos && !s.maxPt) || __cot.slots[0];
+  const hoy = new Date().toISOString().slice(0, 10);
+  __cot.editando = {
+    id: 'cot_' + Date.now(),
+    esNueva: true,
+    titulo: '',
+    fecha: hoy,
+    slotId: libre ? libre.id : '',
+    indicadores: [''],
+    resultados: {},
+    filtro: ''
+  };
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoAbrirLista_(id){
+  const l = __cot.listas.find(x => x.id === id);
+  if(!l) return;
+  __cot.editando = {
+    id: l.id,
+    esNueva: false,
+    titulo: l.titulo || '',
+    fecha: l.fecha || new Date().toISOString().slice(0, 10),
+    slotId: l.slotId || ((__cot.slots[0] && __cot.slots[0].id) || ''),
+    indicadores: (l.indicadores && l.indicadores.length) ? l.indicadores.slice() : [''],
+    resultados: Object.assign({}, l.resultados || {}),
+    filtro: ''
+  };
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoCerrarEditor_(){
+  __cot.editando = null;
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoAddIndicador_(){
+  if(!__cot.editando) return;
+  __cot.editando.indicadores.push('');
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoDelIndicador_(idx){
+  if(!__cot.editando) return;
+  if(__cot.editando.indicadores.length <= 1) return toast('Debe quedar al menos 1 indicador');
+  __cot.editando.indicadores.splice(idx, 1);
+  // Ajustar bits de resultados
+  const n = __cot.editando.indicadores.length;
+  Object.keys(__cot.editando.resultados).forEach(ci => {
+    const arr = String(__cot.editando.resultados[ci] || '').split('');
+    arr.splice(idx, 1);
+    while(arr.length < n) arr.push('0');
+    __cot.editando.resultados[ci] = arr.slice(0, n).join('');
+  });
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoPegarVarios_(){
+  if(!__cot.editando) return;
+  openModal(`
+    <h3 style="margin:0 0 6px">📋 Pegar varios indicadores</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Escribí o pegá un indicador por renglón (cada uno vale 1 punto):</p>
+    <textarea id="cotPegarTxt" class="textarea" rows="7" placeholder="Lee comprensivamente el texto&#10;Identifica la idea principal&#10;Respeta signos de puntuación"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="cotejoAplicarPegados_()">Agregar indicadores</button>
+    </div>
+  `);
+}
+
+function cotejoAplicarPegados_(){
+  const raw = String((document.getElementById('cotPegarTxt') || {}).value || '');
+  const lineas = raw.split(/\r?\n/).map(s => s.replace(/^\s*[\d\-\*\•\.]+\s*/, '').trim()).filter(Boolean);
+  if(!lineas.length) return toast('No se encontraron renglones para agregar');
+  if(__cot.editando){
+    const actuales = __cot.editando.indicadores.filter(x => String(x || '').trim() !== '');
+    __cot.editando.indicadores = actuales.concat(lineas);
+  }
+  closeModal();
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoToggleBit_(ci, idx){
+  if(!__cot.editando) return;
+  const n = __cot.editando.indicadores.length;
+  const arr = String(__cot.editando.resultados[ci] || '').split('');
+  while(arr.length < n) arr.push('0');
+  arr[idx] = (arr[idx] === '1') ? '0' : '1';
+  __cot.editando.resultados[ci] = arr.slice(0, n).join('');
+  // Actualizar solo la celda y el total de ese alumno para no perder scroll
+  const cell = document.getElementById('cot_c_' + ci + '_' + idx);
+  if(cell){
+    const on = arr[idx] === '1';
+    cell.className = 'btn ' + (on ? 'btn-primary' : 'btn-ghost');
+    cell.style.background = on ? '#16A34A' : '';
+    cell.style.borderColor = on ? '#16A34A' : '';
+    cell.style.color = on ? '#fff' : '';
+    cell.textContent = on ? '✓' : String(idx + 1);
+  }
+  const totEl = document.getElementById('cot_tot_' + ci);
+  if(totEl){
+    const s = arr.slice(0, n).filter(x => x === '1').length;
+    totEl.textContent = s + ' / ' + n;
+  }
+}
+
+function cotejoMarcarAlumno_(ci, val){
+  if(!__cot.editando) return;
+  const n = __cot.editando.indicadores.length;
+  __cot.editando.resultados[ci] = (val ? '1' : '0').repeat(n);
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoMarcarTodos_(val){
+  if(!__cot.editando) return;
+  const n = __cot.editando.indicadores.length;
+  const pat = (val ? '1' : '0').repeat(n);
+  __cot.alumnos.forEach(a => { __cot.editando.resultados[a.ci] = pat; });
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoGuardarYEnviar_(){
+  const ed = __cot.editando;
+  if(!ed || __cot.guardando) return;
+  const titulo = String(ed.titulo || '').trim();
+  if(!titulo) return toast('⚠️ Escribí un título para la Lista de Cotejo');
+  const inds = ed.indicadores.map(x => String(x || '').trim()).filter(Boolean);
+  if(!inds.length) return toast('⚠️ Agregá al menos un indicador con texto');
+  if(!ed.slotId) return toast('⚠️ Elegí en qué actividad de la planilla suma');
+
+  const slot = __cot.slots.find(s => s.id === ed.slotId);
+  if(ed.esNueva && slot && slot.conDatos > 0){
+    if(!confirm('⚠️ ' + slot.corto + ' ya tiene notas cargadas en ' + slot.conDatos + ' alumno(s) de la planilla.\n\n¿Querés reemplazar esa columna con esta Lista de Cotejo?')) return;
+  }
+
+  // Compactar resultados solo con 0/1 del largo exacto
+  const n = inds.length;
+  const resComp = {};
+  Object.keys(ed.resultados || {}).forEach(ci => {
+    const bits = String(ed.resultados[ci] || '').slice(0, n).padEnd(n, '0');
+    if(bits.indexOf('1') >= 0 || Object.prototype.hasOwnProperty.call(ed.resultados, ci)){
+      resComp[ci] = bits;
+    }
+  });
+
+  const payload = {
+    id: ed.id,
+    titulo: titulo,
+    fecha: ed.fecha || new Date().toISOString().slice(0, 10),
+    materia: __cot.materia,
+    slotId: ed.slotId,
+    indicadores: inds,
+    resultados: resComp,
+    docente: (currentUser && currentUser.name) || 'Docente'
+  };
+
+  __cot.guardando = true;
+  document.getElementById('appContent').innerHTML = renderCotejo();
+
+  jsonpCall(__cot.url, { cotejosave: '1', data: JSON.stringify(payload) }, (err, res) => {
+    __cot.guardando = false;
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok){
+      toast('❌ ' + ((r && r.error) || 'No se pudo guardar en la planilla'));
+      document.getElementById('appContent').innerHTML = renderCotejo();
+      return;
+    }
+    toast('✅ Guardado y sumado en ' + r.hoja + ' (' + r.slot + ' · ' + r.maxPt + ' pts · ' + r.actualizados + ' alumnos)');
+    __cot.editando = null;
+    cotejoAutoCargar_();
+  }, { timeout: 25000 });
+}
+
+function cotejoEliminar_(id){
+  if(!confirm('¿Eliminar esta Lista de Cotejo del historial? (Las notas ya cargadas en la planilla no se borran.)')) return;
+  jsonpCall(__cot.url, { cotejodel: '1', id: id }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('⚠️ No se pudo eliminar');
+    toast('🗑️ Lista eliminada');
+    cotejoAutoCargar_();
+  });
+}
+
+function cotejoImprimir_(id){
+  const l = id ? __cot.listas.find(x => x.id === id) : __cot.editando;
+  if(!l) return;
+  const cursos = cotejoCursosDisponibles_();
+  const curso = cursos[__cot.cursoIdx] || {};
+  const inds = (l.indicadores || []).filter(Boolean);
+  const n = inds.length;
+  const slot = __cot.slots.find(s => s.id === l.slotId);
+
+  const filasAl = __cot.alumnos.map((a, idx) => {
+    const bits = String((l.resultados || {})[a.ci] || '');
+    let suma = 0;
+    const tds = inds.map((_, i) => {
+      const ok = bits.charAt(i) === '1';
+      if(ok) suma++;
+      return `<td style="text-align:center;font-weight:700;color:${ok?'#15803D':'#94A3B8'}">${ok?'✓':'—'}</td>`;
+    }).join('');
+    return `<tr>
+      <td style="text-align:center">${idx + 1}</td>
+      <td>${cotejoEsc_(a.nombre)}</td>
+      <td style="text-align:center">${cotejoEsc_(a.ci)}</td>
+      ${tds}
+      <td style="text-align:center;font-weight:700">${bits ? (suma + ' / ' + n) : '—'}</td>
+    </tr>`;
+  }).join('');
+
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8">
+  <title>Lista de Cotejo - ${cotejoEsc_(l.titulo)}</title>
+  <style>
+    body{font-family:Arial,sans-serif;font-size:12px;color:#111;margin:20px}
+    h2,h3{margin:0 0 4px}
+    .meta{margin:8px 0 12px;font-size:12px;line-height:1.5}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border:1px solid #444;padding:4px 6px}
+    th{background:#f1f5f9;font-size:11px}
+    .inds{margin:8px 0;padding-left:18px;font-size:11.5px}
+    @media print{button{display:none}}
+  </style></head><body>
+  <button onclick="window.print()" style="padding:8px 14px;margin-bottom:12px;cursor:pointer">🖨️ Imprimir / Guardar PDF</button>
+  <h3>ESCUELA BÁSICA N.º 1.281 "SAGRADO CORAZÓN DE JESÚS" — KATUETÉ</h3>
+  <h2>Lista de Cotejo: ${cotejoEsc_(l.titulo || 'Sin título')}</h2>
+  <div class="meta">
+    <b>Curso:</b> ${cotejoEsc_(curso.label || '')} &nbsp;|&nbsp;
+    <b>Área / Materia:</b> ${cotejoEsc_(__cot.materia)} &nbsp;|&nbsp;
+    <b>Planilla:</b> ${cotejoEsc_(slot ? slot.corto : (l.slotLabel || l.slotId || ''))} &nbsp;|&nbsp;
+    <b>Fecha:</b> ${cotejoEsc_(l.fecha || '')} &nbsp;|&nbsp;
+    <b>Docente:</b> ${cotejoEsc_(l.docente || (currentUser && currentUser.name) || '')} &nbsp;|&nbsp;
+    <b>Total:</b> ${n} pts (1 pt c/indicador)
+  </div>
+  <b>Indicadores evaluados:</b>
+  <ol class="inds">${inds.map(x => `<li>${cotejoEsc_(x)}</li>`).join('')}</ol>
+  <table>
+    <thead><tr>
+      <th style="width:28px">N.º</th>
+      <th>Estudiante</th>
+      <th style="width:76px">C.I.</th>
+      ${inds.map((_, i) => `<th style="width:26px">I${i+1}</th>`).join('')}
+      <th style="width:54px">Total</th>
+    </tr></thead>
+    <tbody>${filasAl}</tbody>
+  </table>
+  </body></html>`;
+
+  const w = window.open('', '_blank');
+  if(!w) return toast('⚠️ Permití las ventanas emergentes para imprimir');
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+function renderCotejo(){
+  const cursos = cotejoCursosDisponibles_();
+  const curso = cursos[__cot.cursoIdx] || cursos[0];
+  const mats = cotejoMateriasParaCurso_(curso);
+  if(!__cot.materia || mats.indexOf(__cot.materia) < 0) __cot.materia = mats[0] || '';
+
+  const selCurso = cursos.map((c, i) => `<option value="${i}" ${i===__cot.cursoIdx?'selected':''}>${cotejoEsc_(c.label)}</option>`).join('');
+  const selMat = mats.map(m => `<option value="${cotejoEsc_(m)}" ${m===__cot.materia?'selected':''}>${cotejoEsc_(m)}</option>`).join('');
+
+  const barraTop = `
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between">
+        <div>
+          <h2 style="margin:0 0 4px">☑️ Listas de Cotejo</h2>
+          <p style="margin:0;font-size:12.5px;color:var(--muted)">Creá tus listas (1 punto por indicador), evaluá desde el celular y sumá directo en la planilla.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost" onclick="cotejoAutoCargar_(true)" ${__cot.cargando?'disabled':''}>🔄 Actualizar</button>
+          ${!__cot.editando ? `<button class="btn btn-primary" onclick="cotejoNuevaLista_()" ${(!__cot.url||__cot.cargando)?'disabled':''}>➕ Nueva Lista de Cotejo</button>` : ''}
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px">
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Curso</label>
+          <select class="select" onchange="cotejoCambiarCurso_(this.value)">${selCurso}</select>
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Materia / Área</label>
+          <select class="select" onchange="cotejoCambiarMateria_(this.value)">${selMat}</select>
+        </div>
+      </div>
+      ${__cot.cargando ? `<div class="mini-alert-blue mini-alert" style="margin-top:10px">⏳ Conectando con la planilla de ${cotejoEsc_(curso && curso.label)}...</div>` : ''}
+      ${__cot.error ? `<div class="mini-alert" style="margin-top:10px;background:#FEF2F2;border-color:#FECACA;color:#991B1B">⚠️ ${cotejoEsc_(__cot.error)}</div>` : ''}
+    </div>
+  `;
+
+  if(__cot.editando){
+    const ed = __cot.editando;
+    const n = ed.indicadores.length;
+    const f = String(ed.filtro || '').trim().toLowerCase();
+    const alVis = __cot.alumnos.filter(a => !f || a.nombre.toLowerCase().includes(f) || a.ci.includes(f));
+
+    const optsSlot = __cot.slots.map(s => {
+      const tag = s.conDatos ? `⚠️ con ${s.conDatos} notas` : 'libre';
+      return `<option value="${cotejoEsc_(s.id)}" ${s.id===ed.slotId?'selected':''}>${cotejoEsc_(s.label)} — ${tag}</option>`;
+    }).join('');
+
+    const indsHtml = ed.indicadores.map((txt, idx) => `
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
+        <span style="min-width:26px;font-weight:700;font-size:12px;color:var(--muted)">${idx+1}.</span>
+        <input class="input" style="flex:1" value="${cotejoEsc_(txt)}" placeholder="Ej: Lee con fluidez y entonación" oninput="__cot.editando.indicadores[${idx}]=this.value">
+        <span style="font-size:11px;color:#15803D;font-weight:700;white-space:nowrap">1 pt</span>
+        <button class="btn btn-ghost" style="padding:6px 9px" onclick="cotejoDelIndicador_(${idx})" title="Quitar">✕</button>
+      </div>
+    `).join('');
+
+    const filasAl = alVis.map((a, idx) => {
+      const bits = String(ed.resultados[a.ci] || '');
+      let suma = 0;
+      const btns = ed.indicadores.map((_, i) => {
+        const on = bits.charAt(i) === '1';
+        if(on) suma++;
+        return `<button id="cot_c_${cotejoEsc_(a.ci)}_${i}" class="btn ${on?'btn-primary':'btn-ghost'}"
+          style="min-width:34px;padding:6px 4px;font-size:12px;${on?'background:#16A34A;border-color:#16A34A;color:#fff':''}"
+          onclick="cotejoToggleBit_('${cotejoEsc_(a.ci)}',${i})">${on?'✓':(i+1)}</button>`;
+      }).join('');
+      return `
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid var(--border)">
+          <div style="min-width:190px;flex:1">
+            <div style="font-weight:700;font-size:13px">${idx+1}. ${cotejoEsc_(a.nombre)}</div>
+            <div style="font-size:11px;color:var(--muted)">C.I. ${cotejoEsc_(a.ci)}</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">${btns}</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span id="cot_tot_${cotejoEsc_(a.ci)}" style="font-weight:800;font-size:13px;color:#15803D;min-width:46px;text-align:right">${suma} / ${n}</span>
+            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" onclick="cotejoMarcarAlumno_('${cotejoEsc_(a.ci)}',true)" title="Marcar todos">✓</button>
+            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" onclick="cotejoMarcarAlumno_('${cotejoEsc_(a.ci)}',false)" title="Limpiar">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return barraTop + `
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h3 style="margin:0">${ed.esNueva ? '➕ Nueva Lista de Cotejo' : '✏️ Editando Lista de Cotejo'} · ${cotejoEsc_(__cot.hoja || __cot.materia)}</h3>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost" onclick="cotejoImprimir_()">🖨️ Imprimir / PDF</button>
+            <button class="btn btn-ghost" onclick="cotejoCerrarEditor_()">← Volver</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px">
+          <div>
+            <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Título de la actividad</label>
+            <input class="input" value="${cotejoEsc_(ed.titulo)}" placeholder="Ej: Comprensión lectora - Texto 1" oninput="__cot.editando.titulo=this.value">
+          </div>
+          <div>
+            <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Fecha</label>
+            <input type="date" class="input" value="${cotejoEsc_(ed.fecha)}" oninput="__cot.editando.fecha=this.value">
+          </div>
+          <div>
+            <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Suma en la planilla en</label>
+            <select class="select" onchange="__cot.editando.slotId=this.value">${optsSlot}</select>
+          </div>
+        </div>
+
+        <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <b>Indicadores a evaluar (Total: ${n} ${n===1?'punto':'puntos'})</b>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-ghost" style="font-size:12px;padding:5px 10px" onclick="cotejoPegarVarios_()">📋 Pegar varios</button>
+              <button class="btn btn-primary" style="font-size:12px;padding:5px 10px" onclick="cotejoAddIndicador_()">+ Indicador</button>
+            </div>
+          </div>
+          ${indsHtml}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <input class="input" style="max-width:260px" placeholder="🔍 Buscar alumno o C.I." value="${cotejoEsc_(ed.filtro)}" oninput="__cot.editando.filtro=this.value;document.getElementById('appContent').innerHTML=renderCotejo()">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-ghost" style="font-size:12px" onclick="cotejoMarcarTodos_(true)">✓ Marcar toda la clase</button>
+            <button class="btn btn-ghost" style="font-size:12px" onclick="cotejoMarcarTodos_(false)">✕ Limpiar toda la clase</button>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff">
+          ${filasAl || '<div style="padding:18px;text-align:center;color:var(--muted)">No hay estudiantes para mostrar.</div>'}
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn btn-ghost" onclick="cotejoCerrarEditor_()">Cancelar</button>
+          <button class="btn btn-primary" onclick="cotejoGuardarYEnviar_()" ${__cot.guardando?'disabled':''}>
+            ${__cot.guardando ? '⏳ Guardando en planilla...' : '💾 Guardar y sumar en la planilla'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  const cardsListas = __cot.listas.length
+    ? __cot.listas.map(l => {
+        const evals = Object.keys(l.resultados || {}).length;
+        return `
+          <div class="card" style="margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-weight:800;font-size:14.5px">${cotejoEsc_(l.titulo)}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">
+                📅 ${cotejoEsc_(l.fecha || '')} · 📌 <b>${cotejoEsc_(l.slotLabel || l.slotId)}</b> · 🎯 <b>${l.maxPt || 0} pts</b> · 👥 ${evals} evaluados · 👩‍🏫 ${cotejoEsc_(l.docente || '')}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-primary" style="font-size:12px;padding:6px 11px" onclick="cotejoAbrirLista_('${cotejoEsc_(l.id)}')">✏️ Evaluar / Editar</button>
+              <button class="btn btn-ghost" style="font-size:12px;padding:6px 11px" onclick="cotejoImprimir_('${cotejoEsc_(l.id)}')">🖨️ PDF</button>
+              <button class="btn btn-ghost" style="font-size:12px;padding:6px 9px" onclick="cotejoEliminar_('${cotejoEsc_(l.id)}')" title="Eliminar">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('')
+    : `<div class="card" style="text-align:center;color:var(--muted);padding:24px">
+         Todavía no hay Listas de Cotejo creadas para <b>${cotejoEsc_(__cot.materia)}</b> en este curso.<br>
+         Tocá <b>➕ Nueva Lista de Cotejo</b> para crear la primera.
+       </div>`;
+
+  return barraTop + cardsListas;
+}
+
 </script>
 <div id="printArea"></div>
 </body>
