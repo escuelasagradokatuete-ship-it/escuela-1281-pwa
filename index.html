@@ -421,11 +421,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3103';
+const APP_VERSION='2.4-v3104';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.103';
+const APP_VERSION_UI='v3.104';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -3209,14 +3209,14 @@ function verSeguimiento(tareaId){
         return `<div class="list-item"><div class="avatar">${a.nombre[0]}</div><div style="flex:1"><b style="font-size:13px">${a.nombre}</b> ${ent?`<span class="pill pill-green">${ent.puntaje}/5</span>${pend}`: `<span class="pill pill-amber">Pendiente</span>`}<br><span style="font-size:11px;color:var(--muted)">${ent? ent.correctas+'/'+ent.total+' perfectos · '+ent.porcentaje+'% · ' + new Date(ent.fecha).toLocaleDateString() : 'No entregó'}</span></div>${ent?`<button class="btn btn-primary" style="padding:6px 10px;font-size:11px" onclick="verEntregaAlumno(${tarea.id},'${a.id}')">👁️ Ver tarea</button>`:`<button class="btn btn-whatsapp" style="padding:6px 10px;font-size:11px" onclick="toast('WhatsApp recordatorio enviado')">💬 Recordar</button>`}</div>`
       }).join('')}
     </div>
-    <div style="margin-top:10px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:10px;font-size:12px">
-      <b>📋 ¿Querés que este puntaje cuente?</b><br>
-      La PWA <b>no carga nada automáticamente</b> en la planilla oficial. Si decidís que esta actividad cuente, pasá las notas a mano:
+    <div style="margin-top:10px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:10px;font-size:12px">
+      <b>📤 Pasar estos puntajes a la planilla oficial</b><br>
+      Elegí la casilla (ACT 1..12 o Proyecto) y enviá directo los puntajes ya corregidos a la planilla del curso:
       <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
-        <button class="btn btn-primary" style="font-size:12px;padding:7px 11px" onclick="copiarNotasPlanilla(${tareaId})">📋 Copiar lista de notas</button>
-        <button class="btn btn-ghost" style="font-size:12px;padding:7px 11px" onclick="descargarNotasPlanilla(${tareaId})">⬇️ Descargar CSV</button>
+        <button class="btn btn-primary" style="font-size:12px;padding:7px 11px" onclick="tareaEnviarPlanillaModal_(${tareaId})">📤 Enviar directo a la planilla</button>
+        <button class="btn btn-ghost" style="font-size:12px;padding:7px 11px" onclick="copiarNotasPlanilla(${tareaId})">📋 Copiar lista</button>
+        <button class="btn btn-ghost" style="font-size:12px;padding:7px 11px" onclick="descargarNotasPlanilla(${tareaId})">⬇️ CSV</button>
       </div>
-      <div style="font-size:11px;color:#92400E;margin-top:6px">Formato: <b>Alumno · Cédula · Nota (1-5)</b> — listo para pegar en la planilla.</div>
     </div>
     <div style="margin-top:10px;background:#F8FAFC;padding:10px;border-radius:10px;font-size:12px"><b>🔍 Análisis por pregunta:</b><br>${tarea.preguntas.map((p,i)=>{
         const correctas = entregas.filter(e=> e.detalle[i]?.esCorrecta).length;
@@ -12768,6 +12768,178 @@ function renderCotejo(){
        </div>`;
 
   return barraTop + cardsListas;
+}
+
+
+/* ── 📤 Enviar notas de Tarea Interactiva directo a la planilla ─────────────── */
+let __tPlan = { tareaId: null, cursoIdx: 0, materia: '', slotId: '', modo: 'real', url: '', slots: [], cargando: false, error: '' };
+
+function tareaPuntosReales_(entrega, tarea){
+  const preguntas = (tarea.preguntas || []).map(itemNorm);
+  let logrado = 0, total = 0;
+  preguntas.forEach((p, i) => {
+    const pts = Number(p.puntos) || 1;
+    total += pts;
+    const det = (entrega.detalle || [])[i] || {};
+    let f = det.fraccion != null ? det.fraccion : 0;
+    if(entrega.manual && entrega.manual[p.id] != null) f = Number(entrega.manual[p.id]);
+    logrado += pts * f;
+  });
+  return { logrado: Math.round(logrado * 100) / 100, total: total || preguntas.length || 5 };
+}
+
+function tareaEnviarPlanillaModal_(tareaId){
+  const tarea = loadStore('actividades', []).find(a => a.id === tareaId);
+  if(!tarea) return toast('No se encontró la tarea');
+  const cursos = cotejoCursosDisponibles_();
+  let cIdx = 0;
+  if(tarea.grado){
+    const idxMatch = cursos.findIndex(c => c.grado === tarea.grado && (!tarea.turno || c.turno === tarea.turno));
+    if(idxMatch >= 0) cIdx = idxMatch;
+  }
+  __tPlan = {
+    tareaId: tareaId,
+    cursoIdx: cIdx,
+    materia: tarea.materia || (cotejoMateriasParaCurso_(cursos[cIdx])[0] || ''),
+    slotId: '',
+    modo: 'real',
+    url: '',
+    slots: [],
+    cargando: false,
+    error: ''
+  };
+  tareaPlanillaCargarSlots_();
+}
+
+function tareaPlanillaCargarSlots_(){
+  const cursos = cotejoCursosDisponibles_();
+  const curso = cursos[__tPlan.cursoIdx] || cursos[0];
+  const url = cotejoUrlCurso_(curso);
+  __tPlan.url = url;
+  if(!url){
+    __tPlan.cargando = false;
+    __tPlan.slots = [];
+    __tPlan.error = 'Este curso todavía no tiene una planilla conectada en 📚 Cursos.';
+    return tareaPlanillaPintarModal_();
+  }
+  __tPlan.cargando = true; __tPlan.error = '';
+  tareaPlanillaPintarModal_();
+  jsonpCall(url, { cotejostatus: '1', materia: __tPlan.materia }, (err, res) => {
+    __tPlan.cargando = false;
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok){
+      __tPlan.error = (r && r.error) || 'No se pudo consultar la planilla (verificá que tenga el código actualizado).';
+      __tPlan.slots = [];
+    } else {
+      __tPlan.slots = Array.isArray(r.slots) ? r.slots : [];
+      const libre = __tPlan.slots.find(s => !s.conDatos && !s.maxPt) || __tPlan.slots[0];
+      __tPlan.slotId = libre ? libre.id : '';
+    }
+    tareaPlanillaPintarModal_();
+  }, { timeout: 20000 });
+}
+
+function tareaPlanillaPintarModal_(){
+  const tarea = loadStore('actividades', []).find(a => a.id === __tPlan.tareaId);
+  if(!tarea) return;
+  const entregas = loadStore('entregasInteractivas', []).filter(e => e.tareaId === tarea.id);
+  const pend = entregas.filter(e => e.pendientesRevision > 0).length;
+  const cursos = cotejoCursosDisponibles_();
+  const curso = cursos[__tPlan.cursoIdx] || cursos[0];
+  const mats = cotejoMateriasParaCurso_(curso);
+  if(__tPlan.materia && mats.indexOf(__tPlan.materia) < 0) mats.unshift(__tPlan.materia);
+
+  const optsCurso = cursos.map((c, i) => `<option value="${i}" ${i===__tPlan.cursoIdx?'selected':''}>${cotejoEsc_(c.label)}</option>`).join('');
+  const optsMat = mats.map(m => `<option value="${cotejoEsc_(m)}" ${m===__tPlan.materia?'selected':''}>${cotejoEsc_(m)}</option>`).join('');
+  const optsSlot = __tPlan.slots.map(s => {
+    const tag = s.conDatos ? `⚠️ con ${s.conDatos} notas` : 'libre';
+    return `<option value="${cotejoEsc_(s.id)}" ${s.id===__tPlan.slotId?'selected':''}>${cotejoEsc_(s.label)} — ${tag}</option>`;
+  }).join('');
+
+  const totPts = (tarea.preguntas || []).reduce((acc, p) => acc + (Number((itemNorm(p)).puntos) || 1), 0) || 5;
+
+  openModal(`
+    <h3 style="margin:0 0 6px">📤 Enviar notas a la planilla</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px"><b>${cotejoEsc_(tarea.titulo)}</b> · ${entregas.length} entrega(s) registrada(s)</p>
+    ${pend ? `<div class="mini-alert" style="margin-bottom:10px;background:#FFFBEB;border-color:#FDE68A;color:#92400E">⚠️ Hay ${pend} entrega(s) con preguntas pendientes de revisión manual.</div>` : ''}
+    <div style="display:grid;gap:8px;margin-bottom:10px">
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Curso</label>
+        <select class="select" onchange="__tPlan.cursoIdx=Number(this.value)||0;tareaPlanillaCargarSlots_()">${optsCurso}</select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Materia / Área</label>
+        <select class="select" onchange="__tPlan.materia=this.value;tareaPlanillaCargarSlots_()">${optsMat}</select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Puntaje a registrar</label>
+        <select class="select" onchange="__tPlan.modo=this.value">
+          <option value="real" ${__tPlan.modo==='real'?'selected':''}>Puntaje real de la tarea (sobre ${totPts} pts)</option>
+          <option value="escala5" ${__tPlan.modo==='escala5'?'selected':''}>Escala 1 a 5</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Casilla en la planilla</label>
+        ${__tPlan.cargando ? '<div class="mini-alert-blue mini-alert">⏳ Leyendo actividades de la planilla...</div>'
+          : (__tPlan.slots.length ? `<select class="select" onchange="__tPlan.slotId=this.value">${optsSlot}</select>` : '<div style="font-size:12px;color:var(--muted)">Sin casillas disponibles</div>')}
+      </div>
+    </div>
+    ${__tPlan.error ? `<div class="mini-alert" style="margin-bottom:10px;background:#FEF2F2;border-color:#FECACA;color:#991B1B">⚠️ ${cotejoEsc_(__tPlan.error)}</div>` : ''}
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="tareaEnviarPlanillaConfirmar_()" ${(__tPlan.cargando||!__tPlan.slots.length||!entregas.length)?'disabled':''}>💾 Enviar a la planilla</button>
+    </div>
+  `);
+}
+
+function tareaEnviarPlanillaConfirmar_(){
+  const tarea = loadStore('actividades', []).find(a => a.id === __tPlan.tareaId);
+  if(!tarea || !__tPlan.url || !__tPlan.slotId) return;
+  const entregas = loadStore('entregasInteractivas', []).filter(e => e.tareaId === tarea.id);
+  if(!entregas.length) return toast('No hay entregas para enviar');
+
+  const slot = __tPlan.slots.find(s => s.id === __tPlan.slotId);
+  if(slot && slot.conDatos > 0){
+    if(!confirm('⚠️ ' + slot.corto + ' ya tiene ' + slot.conDatos + ' nota(s) cargada(s).\n\n¿Querés reemplazarla con los puntajes de esta tarea?')) return;
+  }
+
+  let maxPt = 5;
+  const puntosPorAlumno = {};
+  entregas.forEach(e => {
+    const ci = String(e.alumnoId || e.cedula || '').replace(/\D/g, '');
+    if(!ci || ci.length < 5) return;
+    if(__tPlan.modo === 'escala5'){
+      maxPt = 5;
+      puntosPorAlumno[ci] = Number(e.puntaje || 0);
+    } else {
+      const r = tareaPuntosReales_(e, tarea);
+      maxPt = r.total;
+      puntosPorAlumno[ci] = r.logrado;
+    }
+  });
+
+  if(!Object.keys(puntosPorAlumno).length){
+    return toast('⚠️ Ninguna entrega tiene cédula válida para cruzar con la planilla');
+  }
+
+  const payload = {
+    id: 'tar_' + tarea.id,
+    titulo: '[Tarea PWA] ' + String(tarea.titulo || ''),
+    fecha: new Date().toISOString().slice(0, 10),
+    materia: __tPlan.materia,
+    slotId: __tPlan.slotId,
+    maxPt: maxPt,
+    indicadores: ['Tarea interactiva: ' + String(tarea.titulo || '') + ' (' + maxPt + ' pts)'],
+    puntosPorAlumno: puntosPorAlumno,
+    docente: (currentUser && currentUser.name) || 'Docente'
+  };
+
+  jsonpCall(__tPlan.url, { cotejosave: '1', data: JSON.stringify(payload) }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('❌ ' + ((r && r.error) || 'No se pudo enviar a la planilla'));
+    closeModal();
+    toast('✅ Notas enviadas a ' + r.hoja + ' (' + r.slot + ' · ' + r.maxPt + ' pts · ' + r.actualizados + ' alumnos)');
+  }, { timeout: 25000 });
 }
 
 </script>
