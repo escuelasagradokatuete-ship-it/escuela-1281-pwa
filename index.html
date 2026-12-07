@@ -421,11 +421,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3106';
+const APP_VERSION='2.4-v3107';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.106';
+const APP_VERSION_UI='v3.107';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -3191,16 +3191,21 @@ function responderUnir(qid, idx, val){ responderPar(qid, idx, val); }
 
 
 
-function verSeguimiento(tareaId){
+function verSeguimiento(tareaId, _sinSync){
+  if(!_sinSync && typeof entBajar === 'function'){
+    entBajar((ok, det) => {
+      if(ok && det && (det.nuevos || det.actualizados)) verSeguimiento(tareaId, true);
+    });
+  }
   const tarea=loadStore('actividades',[]).find(a=>a.id===tareaId);
-  const entregas=loadStore('entregasInteractivas',[]).filter(e=>e.tareaId===tareaId);
+  const entregas=loadStore('entregasInteractivas',[]).filter(e=>String(e.tareaId)===String(tareaId));
   // alumnos reales del curso (los del padrón), no los de ejemplo
   const listaAl = (typeof alumnosCurso==='function')
     ? alumnosCurso().map(a=>({id:String(a.cedula), nombre:a.nombre}))
     : ALUMNOS_SEED.filter(a=>a.cursoId===tarea.cursoId).slice(0,12);
   const brevesPend = entregas.reduce((s,e)=>s+(e.pendientesRevision||0),0);
   const totalPts = (tarea.preguntas||[]).reduce((s,p)=>s+(Number(p.puntos)||1),0);
-  openModal(`<h3>📊 Seguimiento — ${tarea.titulo}</h3><p style="font-size:12px;color:var(--muted)">${tarea.grado} • ${tarea.materia} • ${tarea.preguntas.length} ítems • ${totalPts} puntos${brevesPend?` · <b style="color:#92400E">${brevesPend} respuesta(s) breve(s) por revisar</b>`:''}</p>
+  openModal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">📊 Seguimiento — ${tarea.titulo}</h3><button class="btn btn-ghost" style="font-size:11.5px;padding:5px 10px" onclick="entBajar((ok,det)=>{verSeguimiento(${tareaId},true);toast(ok?'🔄 Entregas actualizadas':'⚠️ No se pudo actualizar')})">🔄 Actualizar entregas</button></div><p style="font-size:12px;color:var(--muted)">${tarea.grado} • ${tarea.materia} • ${tarea.preguntas.length} ítems • ${totalPts} puntos${brevesPend?` · <b style="color:#92400E">${brevesPend} respuesta(s) breve(s) por revisar</b>`:''}</p>
     ${brevesPend?`<button class="btn btn-primary" style="width:100%;margin-top:8px;justify-content:center" onclick="corregirBreves(${tareaId})">✍️ Corregir respuestas breves</button>`:''}
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0"><div style="background:#ECFDF5;padding:10px;border-radius:10px;text-align:center"><b style="font-size:18px">${entregas.length}</b><br><span style="font-size:10px">ENTREGAS</span></div><div style="background:#EFF6FF;padding:10px;border-radius:10px;text-align:center"><b style="font-size:18px">${entregas.length? (entregas.reduce((s,e)=>s+e.puntaje,0)/entregas.length).toFixed(1) : '-'}</b><br><span style="font-size:10px">PROMEDIO</span></div><div style="background:#FFFBEB;padding:10px;border-radius:10px;text-align:center"><b style="font-size:18px">${Math.max(0,listaAl.length-entregas.length)}</b><br><span style="font-size:10px">PENDIENTES</span></div></div>
     <div style="max-height:260px;overflow:auto">
@@ -8831,56 +8836,95 @@ function entregaRegistro(e) {
     sep(e.pendientesRevision || 0), sep(e.intentos || 1), json].join('|');
 }
 
-function entSubir(cb) {
+function entSubir(cb, _reintento) {
   cb = cb || function () { };
   const todas = loadStore('entregasInteractivas', []);
   if (!todas.length) return cb(false, 'No hay entregas');
-  // sube solo las que todavía no están confirmadas
   const pend = entPendiente();
   const lista = pend.length ? todas.filter(e => pend.indexOf(String(e.tareaId) + '|' + String(e.alumnoId)) >= 0) : todas;
   if (!lista.length) return cb(true, { enviados: 0 });
-  subirTandas('ent', lista.map(entregaRegistro), (ok, det) => {
-    if (ok) {
-      const ya = entPendiente().filter(k => !lista.some(e => String(e.tareaId) + '|' + String(e.alumnoId) === k));
-      entPendSet(ya);
-    } else {
-      const conPend = listadaUnica(entPendiente().concat(lista.map(e => String(e.tareaId) + '|' + String(e.alumnoId))));
-      entPendSet(conPend);
-    }
-    cb(ok, det);
+  const acts = loadStore('actividades', []);
+  const porUrl = {};
+  lista.forEach(e => {
+    const t = acts.find(a => String(a.id) === String(e.tareaId));
+    let urls = tarUrlsDelGrado_((t && t.grado) || asisGradoActual(), asisTurnoActual(), asisSeccionActual());
+    if (!urls.length) urls = tarUrlsDelGrado_(asisGradoActual(), '', '');
+    const reg = entregaRegistro(e);
+    urls.forEach(u => {
+      if (!u) return;
+      if (!porUrl[u]) porUrl[u] = [];
+      if (porUrl[u].indexOf(reg) < 0) porUrl[u].push(reg);
+    });
   });
+  const listaUrls = Object.keys(porUrl);
+  if (!listaUrls.length && !_reintento && typeof cursosCentralPull_ === 'function') {
+    return cursosCentralPull_(() => entSubir(cb, true));
+  }
+  if (!listaUrls.length) return cb(false, 'Sin enlace de planilla');
+  let i = 0, okAlguna = false, ultimoErr = '';
+  const sig = () => {
+    if (i >= listaUrls.length) {
+      if (okAlguna) {
+        const ya = entPendiente().filter(k => !lista.some(e => String(e.tareaId) + '|' + String(e.alumnoId) === k));
+        entPendSet(ya);
+      } else {
+        const conPend = listadaUnica(entPendiente().concat(lista.map(e => String(e.tareaId) + '|' + String(e.alumnoId))));
+        entPendSet(conPend);
+      }
+      return cb(okAlguna, ultimoErr);
+    }
+    const u = listaUrls[i++];
+    subirTandasAUrl_(u, 'ent', porUrl[u], (ok, det) => {
+      if (ok) okAlguna = true; else ultimoErr = det || 'Error';
+      sig();
+    });
+  };
+  sig();
 }
 function listadaUnica(a) { return Array.from(new Set(a || [])); }
 
 /** El docente y Dirección ven las entregas hechas en otros celulares. */
-function entBajar(cb) {
+function entBajar(cb, _reintento) {
   cb = cb || function () { };
-  const url = alumnoApiUrl();
-  if (!url) return cb(false, 'sin enlace');
-  jsonpCall(url, { entget: '1' }, (res) => {
-    if (!res || !res.ok) return cb(false, (res && res.error) || 'La planilla no respondió');
-    const filas = res.filas || [];
-    if (!filas.length) return cb(true, { nuevos: 0 });
-    const local = loadStore('entregasInteractivas', []);
-    let nuevos = 0, actualizados = 0;
-    filas.forEach(f => {
-      let detalle = [];
-      try { detalle = JSON.parse(decodeURIComponent(f[10] || '')) || []; } catch (e) { detalle = []; }
-      if (!detalle.length) return;
-      const obj = {
-        tareaId: Number(f[0]) || f[0], alumnoId: String(f[1]), alumnoNombre: String(f[2]),
-        fecha: String(f[3]), puntaje: Number(f[4]) || 0, porcentaje: Number(f[5]) || 0,
-        correctas: Number(f[6]) || 0, total: Number(f[7]) || 0,
-        pendientesRevision: Number(f[8]) || 0, intentos: Number(f[9]) || 1,
-        detalle, respuestas: {}, manual: {}
-      };
-      const i = local.findIndex(x => String(x.tareaId) === String(obj.tareaId) && String(x.alumnoId) === String(obj.alumnoId));
-      if (i < 0) { local.push(obj); nuevos++; }
-      else if (Number(obj.intentos) >= Number(local[i].intentos || 0)) { local[i] = { ...local[i], ...obj }; actualizados++; }
-    });
-    if (nuevos || actualizados) saveStore('entregasInteractivas', local);
-    cb(true, { nuevos, actualizados, total: local.length });
-  }, { timeout: 45000 });
+  const urls = tarUrlsDelGrado_(asisGradoActual(), asisTurnoActual(), asisSeccionActual());
+  if (!urls.length && !_reintento && typeof cursosCentralPull_ === 'function') {
+    return cursosCentralPull_(() => entBajar(cb, true));
+  }
+  if (!urls.length) return cb(false, 'sin enlace');
+  let i = 0, nuevos = 0, actualizados = 0, okAlguna = false, ultimoErr = '';
+  const local = loadStore('entregasInteractivas', []);
+  const sig = () => {
+    if (i >= urls.length) {
+      if (okAlguna) {
+        if (nuevos || actualizados) saveStore('entregasInteractivas', local);
+        return cb(true, { nuevos, actualizados, total: local.length });
+      }
+      return cb(false, ultimoErr || 'La planilla no respondió');
+    }
+    const url = urls[i++];
+    jsonpCall(url, { entget: '1' }, (err, res) => {
+      const r = (err && !res) ? null : (res || err);
+      if (!r || !r.ok) { ultimoErr = (r && r.error) || 'Sin respuesta'; return sig(); }
+      okAlguna = true;
+      (r.filas || []).forEach(f => {
+        let detalle = [];
+        try { detalle = JSON.parse(decodeURIComponent(f[10] || '')) || []; } catch (e) { detalle = []; }
+        if (!detalle.length) return;
+        const obj = {
+          tareaId: Number(f[0]) || f[0], alumnoId: String(f[1]), alumnoNombre: String(f[2]),
+          fecha: String(f[3]), puntaje: Number(f[4]) || 0, porcentaje: Number(f[5]) || 0,
+          correctas: Number(f[6]) || 0, total: Number(f[7]) || 0,
+          pendientesRevision: Number(f[8]) || 0, intentos: Number(f[9]) || 1,
+          detalle, respuestas: {}, manual: {}
+        };
+        const idx = local.findIndex(x => String(x.tareaId) === String(obj.tareaId) && String(x.alumnoId) === String(obj.alumnoId));
+        if (idx < 0) { local.push(obj); nuevos++; }
+        else if (Number(obj.intentos) >= Number(local[idx].intentos || 0)) { local[idx] = { ...local[idx], ...obj }; actualizados++; }
+      });
+      sig();
+    }, { timeout: 25000 });
+  };
+  sig();
 }
 
 /** Se llama al abrir Tareas: comparte lo pendiente y trae lo de otros equipos. */
