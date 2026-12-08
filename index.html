@@ -421,11 +421,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3116';
+const APP_VERSION='2.4-v3117';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.116';
+const APP_VERSION_UI='v3.117';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -8831,7 +8831,20 @@ function tarSubir(cb) {
 /** Trae las tareas publicadas por otros equipos y las suma a la lista local. */
 function tarBajar(cb, _reintento) {
   cb = cb || function () { };
-  const urls = tarUrlsDelGrado_(asisGradoActual(), asisTurnoActual(), asisSeccionActual());
+  const urls = tarUrlsDelGrado_(asisGradoActual(), asisTurnoActual(), asisSeccionActual()).slice();
+  const addU = (u) => { if (u && urls.indexOf(u) < 0) urls.push(u); };
+  try {
+    loadStore('actividades', []).forEach(a => {
+      if (a && a.grado) tarUrlsDelGrado_(a.grado, '', '').forEach(addU);
+    });
+  } catch (e) { }
+  try {
+    if (currentUser && currentUser.role === 'docente' && currentUser.docente && typeof docenteCursos === 'function') {
+      docenteCursos(currentUser.docente).forEach(c => {
+        tarUrlsDelGrado_(c.grado, c.turno, c.seccion).forEach(addU);
+      });
+    }
+  } catch (e) { }
   if (!urls.length && !_reintento && typeof cursosCentralPull_ === 'function') {
     return cursosCentralPull_(() => tarBajar(cb, true));
   }
