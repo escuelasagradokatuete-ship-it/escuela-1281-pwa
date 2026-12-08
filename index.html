@@ -421,11 +421,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3114';
+const APP_VERSION='2.4-v3115';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.114';
+const APP_VERSION_UI='v3.115';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -13029,8 +13029,18 @@ function tareaPlanillaCargarSlots_(){
       __tPlan.slots = [];
     } else {
       __tPlan.slots = Array.isArray(r.slots) ? r.slots : [];
-      const libre = __tPlan.slots.find(s => !s.conDatos && !s.maxPt) || __tPlan.slots[0];
-      __tPlan.slotId = libre ? libre.id : '';
+      const codTar = 'tar_' + String(__tPlan.tareaId);
+      const previa = (Array.isArray(r.listas) ? r.listas : []).find(l => String(l.id) === codTar);
+      const mapaLocal = loadStore('tar_slots_vinc', {});
+      const vincKey = codTar + '|' + String(__tPlan.materia || '');
+      const slotVinc = (previa && previa.slotId) || mapaLocal[vincKey] || '';
+      __tPlan.vinculadaSlot = slotVinc;
+      if(slotVinc && __tPlan.slots.some(s => s.id === slotVinc)){
+        __tPlan.slotId = slotVinc;
+      } else {
+        const libre = __tPlan.slots.find(s => !s.conDatos && !s.maxPt) || __tPlan.slots[0];
+        __tPlan.slotId = libre ? libre.id : '';
+      }
     }
     tareaPlanillaPintarModal_();
   }, { timeout: 20000 });
@@ -13059,6 +13069,7 @@ function tareaPlanillaPintarModal_(){
     <h3 style="margin:0 0 6px">📤 Enviar notas a la planilla</h3>
     <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px"><b>${cotejoEsc_(tarea.titulo)}</b> · ${entregas.length} entrega(s) registrada(s)</p>
     ${pend ? `<div class="mini-alert" style="margin-bottom:10px;background:#FFFBEB;border-color:#FDE68A;color:#92400E">⚠️ Hay ${pend} entrega(s) con preguntas pendientes de revisión manual.</div>` : ''}
+    ${__tPlan.vinculadaSlot ? `<div class="mini-alert-green mini-alert" style="margin-bottom:10px">🔗 Tarea vinculada a <b>${cotejoEsc_(__tPlan.vinculadaSlot.replace('_',' '))}</b> (código <code>tar_${cotejoEsc_(String(__tPlan.tareaId))}</code>). Los nuevos puntajes se sumarán en esa misma columna.</div>` : ''}
     <div style="display:grid;gap:8px;margin-bottom:10px">
       <div>
         <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Curso</label>
@@ -13096,8 +13107,8 @@ function tareaEnviarPlanillaConfirmar_(){
   if(!entregas.length) return toast('No hay entregas para enviar');
 
   const slot = (__tPlan.slots || []).find(s => s.id === __tPlan.slotId);
-  if(slot && slot.conDatos > 0){
-    if(!confirm('⚠️ ' + slot.corto + ' ya tiene ' + slot.conDatos + ' nota(s) cargada(s).\n\n¿Querés reemplazarla con los puntajes de esta tarea?')) return;
+  if(slot && slot.conDatos > 0 && __tPlan.vinculadaSlot !== __tPlan.slotId){
+    if(!confirm('⚠️ ' + slot.corto + ' ya tiene ' + slot.conDatos + ' nota(s) cargada(s) de otra actividad.\n\n¿Querés usar esa columna igualmente?')) return;
   }
 
   let maxPt = 5;
@@ -13141,6 +13152,11 @@ function tareaEnviarPlanillaConfirmar_(){
   jsonpCall(__tPlan.url, { cotejosave: '1', data: JSON.stringify(payload) }, (err, res) => {
     const r = (err && !res) ? null : (res || err);
     if(!r || !r.ok) return toast('❌ ' + ((r && r.error) || 'No se pudo enviar a la planilla'));
+    try {
+      const mV = loadStore('tar_slots_vinc', {});
+      mV['tar_' + String(__tPlan.tareaId) + '|' + String(__tPlan.materia || '')] = __tPlan.slotId;
+      saveStore('tar_slots_vinc', mV);
+    } catch(e) {}
     closeModal();
     toast('✅ Notas enviadas a ' + r.hoja + ' (' + r.slot + ' · ' + r.maxPt + ' pts · ' + r.actualizados + ' alumnos)');
   }, { timeout: 25000 });
