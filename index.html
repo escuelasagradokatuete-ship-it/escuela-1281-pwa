@@ -421,11 +421,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3108';
+const APP_VERSION='2.4-v3110';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.108';
+const APP_VERSION_UI='v3.110';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -1127,6 +1127,7 @@ function logout(){
   try { toast('👋 Sesión cerrada'); } catch (e) { }
 }
 function startApp(){
+  try{ if(navigator.onLine!==false && typeof cursosCentralPull_==='function'){ setTimeout(()=>cursosCentralPull_(()=>{ try{ if(typeof tareasAutoSync==='function') tareasAutoSync(); }catch(e){} }), 800); } }catch(e){}
   window.__jusSync = null;
   try { guardarSesion(); } catch (e) { }
   try { pushReintentarPendiente(); } catch (e) { }
@@ -3117,7 +3118,7 @@ function renderActividades(){
           ${ent?`<div style="margin-top:8px;background:#FFFBEB;border:1px solid #FDE68A;padding:8px;border-radius:8px;font-size:12px">${isPadre?`Puntaje de la PWA de <b>${currentUser.hijo}</b> (no oficial): `:`Tu puntaje en la PWA (no oficial): `}<b>${ent.correctas}/${ent.total} correctas — ${ent.puntaje}/5</b> • <a href="#" onclick="verResultado(${a.id});return false">Ver corrección detallada</a></div>`:''}
         </div>
         <div style="display:flex;flex-direction:column;gap:6px">
-          ${isDoc?`<button class="btn btn-primary" onclick="verSeguimiento(${a.id})">📊 Seguimiento</button><button class="btn btn-ghost" onclick="duplicarTarea(${a.id})">📋 Duplicar</button>` : (isPadre? (ent? `<button class="btn btn-ghost" onclick="verResultado(${a.id})">👁️ Ver nota de ${currentUser.hijo.split(' ')[0]}</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>` : `<button class="btn btn-ghost" onclick="toast('Solo lectura: ${currentUser.hijo.split(' ')[0]} la hace desde su usuario de estudiante')">👁️ Ver tarea</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>`) : `<button class="btn ${ent?'btn-ghost':'btn-primary'}" onclick="${a.tipo==='interactiva'?`iniciarTarea(${a.id})`:`entregarTradicional(${a.id})`}">${ent? (a.tipo==='interactiva'?'Ver nota':'Ver') : (a.tipo==='interactiva'?'✨ Hacer ahora':'📤 Entregar')}</button>`)}
+          ${isDoc?`<button class="btn btn-primary" onclick="verSeguimiento(${a.id})">📊 Seguimiento</button><button class="btn btn-ghost" onclick="duplicarTarea(${a.id})">📋 Duplicar</button>${esDirector()?`<button class="btn btn-ghost" style="color:#B91C1C;border-color:#FECACA" onclick="eliminarTareaDirector(${a.id})">🗑️ Eliminar</button>`:''}` : (isPadre? (ent? `<button class="btn btn-ghost" onclick="verResultado(${a.id})">👁️ Ver nota de ${currentUser.hijo.split(' ')[0]}</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>` : `<button class="btn btn-ghost" onclick="toast('Solo lectura: ${currentUser.hijo.split(' ')[0]} la hace desde su usuario de estudiante')">👁️ Ver tarea</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>`) : `<button class="btn ${ent?'btn-ghost':'btn-primary'}" onclick="${a.tipo==='interactiva'?`iniciarTarea(${a.id})`:`entregarTradicional(${a.id})`}">${ent? (a.tipo==='interactiva'?'Ver nota':'Ver') : (a.tipo==='interactiva'?'✨ Hacer ahora':'📤 Entregar')}</button>`)}
         </div>
       </div>`
     }).join('')}
@@ -3200,12 +3201,12 @@ function responderUnir(qid, idx, val){ responderPar(qid, idx, val); }
 
 
 function verSeguimiento(tareaId, _sinSync){
+  const tarea=loadStore('actividades',[]).find(a=>String(a.id)===String(tareaId));
   if(!_sinSync && typeof entBajar === 'function'){
     entBajar((ok, det) => {
       if(ok && det && (det.nuevos || det.actualizados)) verSeguimiento(tareaId, true);
-    });
+    }, false, tarea && tarea.grado);
   }
-  const tarea=loadStore('actividades',[]).find(a=>a.id===tareaId);
   const entregas=loadStore('entregasInteractivas',[]).filter(e=>String(e.tareaId)===String(tareaId));
   // alumnos reales del curso (los del padrón), no los de ejemplo
   const listaAl = (typeof alumnosCurso==='function')
@@ -3218,7 +3219,7 @@ function verSeguimiento(tareaId, _sinSync){
   });
   const brevesPend = entregas.reduce((s,e)=>s+(e.pendientesRevision||0),0);
   const totalPts = (tarea.preguntas||[]).reduce((s,p)=>s+(Number(p.puntos)||1),0);
-  openModal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">📊 Seguimiento — ${tarea.titulo}</h3><button class="btn btn-ghost" style="font-size:11.5px;padding:5px 10px" onclick="entBajar((ok,det)=>{verSeguimiento(${tareaId},true);toast(ok?'🔄 Entregas actualizadas':'⚠️ No se pudo actualizar')})">🔄 Actualizar entregas</button></div><p style="font-size:12px;color:var(--muted)">${tarea.grado} • ${tarea.materia} • ${tarea.preguntas.length} ítems • ${totalPts} puntos${brevesPend?` · <b style="color:#92400E">${brevesPend} respuesta(s) breve(s) por revisar</b>`:''}</p>
+  openModal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">📊 Seguimiento — ${tarea.titulo}</h3><button class="btn btn-ghost" style="font-size:11.5px;padding:5px 10px" onclick="entBajar((ok,det)=>{verSeguimiento(${tareaId},true);toast(ok?'🔄 Entregas actualizadas ('+((det&&det.total)||0)+')':'⚠️ No se pudo actualizar')}, false, '${cotejoEsc_(tarea && tarea.grado || '')}')">🔄 Actualizar entregas</button></div><p style="font-size:12px;color:var(--muted)">${tarea.grado} • ${tarea.materia} • ${tarea.preguntas.length} ítems • ${totalPts} puntos${brevesPend?` · <b style="color:#92400E">${brevesPend} respuesta(s) breve(s) por revisar</b>`:''}</p>
     ${brevesPend?`<button class="btn btn-primary" style="width:100%;margin-top:8px;justify-content:center" onclick="corregirBreves(${tareaId})">✍️ Corregir respuestas breves</button>`:''}
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0"><div style="background:#ECFDF5;padding:10px;border-radius:10px;text-align:center"><b style="font-size:18px">${entregas.length}</b><br><span style="font-size:10px">ENTREGAS</span></div><div style="background:#EFF6FF;padding:10px;border-radius:10px;text-align:center"><b style="font-size:18px">${entregas.length? (entregas.reduce((s,e)=>s+e.puntaje,0)/entregas.length).toFixed(1) : '-'}</b><br><span style="font-size:10px">PROMEDIO</span></div><div style="background:#FFFBEB;padding:10px;border-radius:10px;text-align:center"><b style="font-size:18px">${Math.max(0,listaAl.length-entregas.length)}</b><br><span style="font-size:10px">PENDIENTES</span></div></div>
     <div style="max-height:260px;overflow:auto">
@@ -3279,6 +3280,30 @@ function descargarNotasPlanilla(tareaId){
   a.click(); URL.revokeObjectURL(a.href);
   toast('⬇️ CSV descargado — abrilo en Excel y pegá en la planilla');
 }
+
+function eliminarTareaDirector(id){
+  if(!esDirector()) return toast('🔒 Solo Dirección puede eliminar tareas');
+  const acts = loadStore('actividades', []);
+  const t = acts.find(a => String(a.id) === String(id));
+  if(!t) return;
+  if(!confirm('🗑️ ¿Eliminar definitivamente "' + t.titulo + '"?\n\nSe borrará para Dirección, docentes y alumnos.')) return;
+
+  // 1) Quitar de este equipo
+  saveStore('actividades', acts.filter(a => String(a.id) !== String(id)));
+  const ents = loadStore('entregasInteractivas', []);
+  saveStore('entregasInteractivas', ents.filter(e => String(e.tareaId) !== String(id)));
+
+  // 2) Borrar en las planillas del grado (TAREAS + ENTREGAS)
+  const urls = (typeof tarUrlsDelGrado_ === 'function')
+    ? tarUrlsDelGrado_(t.grado || '', '', '')
+    : [alumnoApiUrl()].filter(Boolean);
+  urls.forEach(u => {
+    try { jsonpCall(u, { tardel: '1', id: String(id) }, () => {}); } catch(e) {}
+  });
+  toast('🗑️ Tarea eliminada por Dirección');
+  navigate('actividades');
+}
+
 function duplicarTarea(id){ const acts=loadStore('actividades',[]); const t=acts.find(a=>a.id===id); const copy={...t, id: Date.now(), titulo: t.titulo + ' (copia)', cursoId: (t&&t.cursoId)||''}; acts.unshift(copy); saveStore('actividades',acts); toast('✅ Duplicada para otro curso'); navigate('actividades'); }
 function entregarTradicional(id){ openModal(`<h3>📤 Entrega tradicional</h3><p style="font-size:13px;color:var(--muted)">Esta tarea sí pide foto (ej: mapa a mano). Las interactivas no.</p><div style="border:2px dashed #CBD5E1;border-radius:12px;padding:16px;text-align:center;margin:10px 0"><div style="font-size:28px">📷</div><b>Sacar foto / elegir archivo</b></div><button class="btn btn-success" style="width:100%;justify-content:center" onclick="toast('✅ Foto enviada');closeModal()">Enviar</button>`); }
 
@@ -8671,7 +8696,7 @@ function tarUrlsDelGrado_(grado, turno, seccion) {
       pushU(c.url);
     });
   } catch (e) { }
-  if (!out.length) pushU(alumnoApiUrl());
+  if (!out.length && !g) pushU(alumnoApiUrl());
   return out;
 }
 
@@ -8897,11 +8922,12 @@ function entSubir(cb, _reintento) {
 function listadaUnica(a) { return Array.from(new Set(a || [])); }
 
 /** El docente y Dirección ven las entregas hechas en otros celulares. */
-function entBajar(cb, _reintento) {
+function entBajar(cb, _reintento, gradoOpt) {
   cb = cb || function () { };
-  const urls = tarUrlsDelGrado_(asisGradoActual(), asisTurnoActual(), asisSeccionActual());
+  const gBus = gradoOpt || asisGradoActual();
+  const urls = tarUrlsDelGrado_(gBus, gradoOpt ? '' : asisTurnoActual(), gradoOpt ? '' : asisSeccionActual());
   if (!urls.length && !_reintento && typeof cursosCentralPull_ === 'function') {
-    return cursosCentralPull_(() => entBajar(cb, true));
+    return cursosCentralPull_(() => entBajar(cb, true, gradoOpt));
   }
   if (!urls.length) return cb(false, 'sin enlace');
   let i = 0, nuevos = 0, actualizados = 0, okAlguna = false, ultimoErr = '';
@@ -8976,7 +9002,7 @@ function entSubirAuto(entrega) {
     entPendSet(listadaUnica(entPendiente().concat([k])));
   }
   if (navigator.onLine === false) return;
-  setTimeout(() => entSubir(() => { }), 600);
+  setTimeout(() => entSubir((ok) => { if(ok) toast('☁️ Tu resultado llegó al docente'); }), 600);
 }
 
 /* ============================================================================
