@@ -413,11 +413,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3124';
+const APP_VERSION='2.4-v3125';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.124';
+const APP_VERSION_UI='v3.125';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -2972,7 +2972,7 @@ function renderDashboard(){
             <div style="flex:1"><b style="font-size:13px">${a.titulo}</b> <span class="pill ${a.tipo==='interactiva'?'pill-green':'pill-gray'}" style="font-size:10px">${a.tipo==='interactiva'?`✨ INTERACTIVA • ${a.tiempo}`:'TRADICIONAL'}</span><br><span style="font-size:11px;color:var(--muted)">${a.materia} • vence ${a.vence} • ${a.preguntas?a.preguntas.length+' preguntas':''}</span><p style="font-size:12px;color:var(--muted);margin-top:4px">${a.desc}</p>
             ${isDone?`<div style="margin-top:6px;background:#ECFDF5;border:1px solid #A7F3D0;padding:8px;border-radius:8px;font-size:12px"><b>✅ Completada — Nota: ${ent.puntaje}/5</b> • ${ent.correctas}/${ent.total} correctas • <a href="#" onclick="verResultado(${a.id});return false">Ver corrección</a></div>`:''}
             </div>
-            <button class="btn ${isDone?'btn-ghost':'btn-primary'}" onclick="${a.tipo==='interactiva'?`iniciarTarea(${a.id})`:`toast('Tarea tradicional: Subir foto')`}">${isDone?'Ver':'✨ Hacer ahora'}</button>
+            <button class="btn ${isDone?'btn-ghost':'btn-primary'}" onclick="${a.tipo==='interactiva'?`iniciarTarea(${a.id})`:`entregarTradicional(${a.id})`}">${isDone?'Ver':(a.tipo==='interactiva'?'✨ Hacer ahora':'📸 Subir foto')}</button>
           </div>`
         }).join('')}
       </div>
@@ -3218,7 +3218,7 @@ function renderActividades(){
   // Si está haciendo una tarea, mostrar el quiz
   if(doingTask) return renderDoingTask();
   // ☁️ al abrir la lista: trae tareas de otros equipos y comparte lo pendiente
-  if(!window.__tarSync || (Date.now() - (window.__tarSyncTs || 0) > 10000)){ window.__tarSync = false; setTimeout(()=>{ try{ tareasAutoSync(); }catch(e){} }, 400); }
+  if(!window.__tarSync || (Date.now() - (window.__tarSyncTs || 0) > 10000)){ window.__tarSync = false; setTimeout(()=>{ try{ tareasAutoSync(); if(typeof cuadernoBajar_==='function') cuadernoBajar_(currentUser.grado||currentUser.hijoGrado||'', '', (!isDoc?getAlumnoId():''), (ok)=>{if(ok) refrescar('actividades');}); }catch(e){} }, 400); }
 
   const isDoc=currentUser.role==='docente'||currentUser.role==='director';
   const isPadre=currentUser.role==='padre';
@@ -3233,7 +3233,7 @@ function renderActividades(){
   return `<div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div><div class="card-title">✨ Tareas ${isPadre? 'de '+currentUser.hijo.split(' ')[0] : ''}</div><div class="card-sub" style="margin:0">${isDoc?'Cree tareas que se hacen y corrigen dentro de la app. Seguimiento automático por alumno.':(isPadre?`👁️ Solo lectura — tareas de ${currentUser.hijo}. Las realiza el estudiante desde su cuenta.`:'Todas tus tareas se hacen aquí dentro — sin salir de la app.')}</div></div>
-      ${isDoc?`<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-ghost" onclick="tarSubir()">☁️ Reenviar al curso</button><button class="btn btn-primary" onclick="openCrearInteractiva()">✨ ＋ Crear interactiva</button></div>`:`<button class="btn btn-ghost" onclick="entSubir(()=>{});tarBajar((ok)=>{if(ok)navigate('actividades');else toast('No se encontraron tareas nuevas')})">🔄 Sincronizar tareas</button>`}
+      ${isDoc?`<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-ghost" onclick="tarSubir()">☁️ Reenviar al curso</button><button class="btn btn-ghost" onclick="openCrearTradicional_()">📸 ＋ Crear de cuaderno</button><button class="btn btn-primary" onclick="openCrearInteractiva()">✨ ＋ Crear interactiva</button></div>`:`<button class="btn btn-ghost" onclick="entSubir(()=>{});tarBajar((ok)=>{if(ok)navigate('actividades');else toast('No se encontraron tareas nuevas')})">🔄 Sincronizar tareas</button>`}
     </div>
     <div class="filters" style="margin-top:12px">
       <button class="filter ${filtroActTipo==='Todas'?'active':''}" onclick="filtroActTipo='Todas';navigate('actividades')">Todas (${actsBase_.length})</button>
@@ -3243,9 +3243,11 @@ function renderActividades(){
     </div>
     ${acts.map(a=>{
       const alumnoId = getAlumnoId();
+      const entCuadAll = loadStore('entregasCuaderno', []);
+      const entCuad = (!isDoc && a.tipo!=='interactiva') ? entCuadAll.find(e=>String(e.tareaId)===String(a.id) && String(e.cedula)===String(alumnoId)) : null;
       const ent = !isDoc ? entregas.find(e=>e.tareaId===a.id && e.alumnoId===alumnoId) : null;
       // 📊 números REALES (antes eran inventados)
-      const misEnt = entregas.filter(e=>e.tareaId===a.id);
+      const misEnt = a.tipo==='interactiva' ? entregas.filter(e=>e.tareaId===a.id) : entCuadAll.filter(e=>String(e.tareaId)===String(a.id));
       const stats = isDoc ? {
         entregas: misEnt.length,
         total: (typeof alumnosCurso==='function' ? alumnosCurso().length : 0),
@@ -3263,9 +3265,10 @@ function renderActividades(){
           ${isPadre? `<div style="margin-top:6px;background:#EFF6FF;border:1px solid #BFDBFE;padding:6px 8px;border-radius:8px;font-size:11px">👁️ <b>Solo lectura</b> — tarea de <b>${currentUser.hijo}</b> (${alumnoId}). Las tareas las realiza el estudiante desde su cuenta; para consultas use <a href="#" onclick="navigate('mensajes');return false"><b>Mensajes</b></a>.</div>`:''}
           ${isDoc?`<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill pill-blue">📊 ${stats.entregas}/${stats.total} entregas</span><span class="pill pill-green">⭐ Promedio ${stats.promedio}</span><span class="pill pill-amber">⏱️ ${a.tiempo||'-'}</span></div>`:''}
           ${ent?`<div style="margin-top:8px;background:#FFFBEB;border:1px solid #FDE68A;padding:8px;border-radius:8px;font-size:12px">${isPadre?`Puntaje de la PWA de <b>${currentUser.hijo}</b> (no oficial): `:`Tu puntaje en la PWA (no oficial): `}<b>${ent.correctas}/${ent.total} correctas — ${ent.puntaje}/5</b> • <a href="#" onclick="verResultado(${a.id});return false">Ver corrección detallada</a></div>`:''}
+          ${entCuad?`<div style="margin-top:8px;background:${entCuad.estado==='Corregido'?'#ECFDF5':'#EFF6FF'};border:1px solid ${entCuad.estado==='Corregido'?'#A7F3D0':'#BFDBFE'};padding:8px;border-radius:8px;font-size:12px">📸 <b>${entCuad.estado==='Corregido' ? 'Corregida — Nota: '+entCuad.puntaje+'/'+(entCuad.puntajeMax||a.puntajeMax||5) : 'Foto subida a Google Drive'}</b>${entCuad.obs ? ' • ' + entCuad.obs : ''} • <a href="${entCuad.driveUrl}" target="_blank" rel="noopener"><b>👁️ Ver foto</b></a></div>`:''}
         </div>
         <div style="display:flex;flex-direction:column;gap:6px">
-          ${isDoc?`<button class="btn btn-primary" onclick="verSeguimiento(${a.id})">📊 Seguimiento</button><button class="btn btn-ghost" onclick="duplicarTarea(${a.id})">📋 Duplicar</button>${esDirector()?`<button class="btn btn-ghost" style="color:#B91C1C;border-color:#FECACA" onclick="eliminarTareaDirector(${a.id})">🗑️ Eliminar</button>`:''}` : (isPadre? (ent? `<button class="btn btn-ghost" onclick="verResultado(${a.id})">👁️ Ver nota de ${currentUser.hijo.split(' ')[0]}</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>` : `<button class="btn btn-ghost" onclick="toast('Solo lectura: ${currentUser.hijo.split(' ')[0]} la hace desde su usuario de estudiante')">👁️ Ver tarea</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>`) : `<button class="btn ${ent?'btn-ghost':'btn-primary'}" onclick="${a.tipo==='interactiva'?`iniciarTarea(${a.id})`:`entregarTradicional(${a.id})`}">${ent? (a.tipo==='interactiva'?'Ver nota':'Ver') : (a.tipo==='interactiva'?'✨ Hacer ahora':'📤 Entregar')}</button>`)}
+          ${isDoc?`<button class="btn btn-primary" onclick="verSeguimiento(${a.id})">📊 Seguimiento</button><button class="btn btn-ghost" onclick="duplicarTarea(${a.id})">📋 Duplicar</button>${esDirector()?`<button class="btn btn-ghost" style="color:#B91C1C;border-color:#FECACA" onclick="eliminarTareaDirector(${a.id})">🗑️ Eliminar</button>`:''}` : (isPadre? (ent? `<button class="btn btn-ghost" onclick="verResultado(${a.id})">👁️ Ver nota de ${currentUser.hijo.split(' ')[0]}</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>` : (entCuad ? `<button class="btn btn-ghost" onclick="window.open('${entCuad.driveUrl}','_blank','noopener')">👁️ Ver foto</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>` : `<button class="btn btn-ghost" onclick="toast('Solo lectura: ${currentUser.hijo.split(' ')[0]} la hace desde su usuario de estudiante')">👁️ Ver tarea</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>`)) : `<button class="btn ${(ent||entCuad)?'btn-ghost':'btn-primary'}" onclick="${a.tipo==='interactiva'?`iniciarTarea(${a.id})`:`entregarTradicional(${a.id})`}">${(ent||entCuad)? (a.tipo==='interactiva'?'Ver nota':'👁️ Ver / cambiar foto') : (a.tipo==='interactiva'?'✨ Hacer ahora':'📸 Subir foto')}</button>`)}
         </div>
       </div>`
     }).join('')}
@@ -3349,6 +3352,7 @@ function responderUnir(qid, idx, val){ responderPar(qid, idx, val); }
 
 function verSeguimiento(tareaId, _sinSync){
   const tarea=loadStore('actividades',[]).find(a=>String(a.id)===String(tareaId));
+  if(tarea && tarea.tipo !== 'interactiva') return verSeguimientoTradicional_(tareaId, _sinSync);
   if(!_sinSync && typeof entBajar === 'function'){
     entBajar((ok, det) => {
       if(ok && det && (det.nuevos || det.actualizados)) verSeguimiento(tareaId, true);
@@ -3478,7 +3482,296 @@ function eliminarTareaDirector(id){
 }
 
 function duplicarTarea(id){ const acts=loadStore('actividades',[]); const t=acts.find(a=>a.id===id); const copy={...t, id: Date.now(), titulo: t.titulo + ' (copia)', cursoId: (t&&t.cursoId)||''}; acts.unshift(copy); saveStore('actividades',acts); toast('✅ Duplicada para otro curso'); navigate('actividades'); }
-function entregarTradicional(id){ openModal(`<h3>📤 Entrega tradicional</h3><p style="font-size:13px;color:var(--muted)">Esta tarea sí pide foto (ej: mapa a mano). Las interactivas no.</p><div style="border:2px dashed #CBD5E1;border-radius:12px;padding:16px;text-align:center;margin:10px 0"><div style="font-size:28px">📷</div><b>Sacar foto / elegir archivo</b></div><button class="btn btn-success" style="width:100%;justify-content:center" onclick="toast('✅ Foto enviada');closeModal()">Enviar</button>`); }
+/* ============================================================================
+ * 📸 TAREAS DE CUADERNO (TRADICIONALES) — FOTO A DRIVE + GOOGLE SHEETS
+ * ==========================================================================*/
+function cuadernoUrlDeGrado_(grado){
+  if(typeof tarUrlsDelGrado_ === 'function' && grado){
+    const us = tarUrlsDelGrado_(grado, '', '');
+    if(us && us.length) return us[0];
+  }
+  return (typeof alumnoApiUrl === 'function') ? alumnoApiUrl() : '';
+}
+
+function cuadernoBajar_(grado, tareaId, cedula, cb){
+  cb = cb || function(){};
+  const url = cuadernoUrlDeGrado_(grado);
+  if(!url) return cb(false, []);
+  const params = { cuadernoget: '1' };
+  if(tareaId) params.tareaId = String(tareaId);
+  if(cedula) params.cedula = String(cedula);
+  jsonpCall(url, params, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return cb(false, []);
+    const filas = Array.isArray(r.filas) ? r.filas : [];
+    const local = loadStore('entregasCuaderno', []);
+    filas.forEach(f => {
+      const idx = local.findIndex(x => String(x.tareaId) === String(f.tareaId) && String(x.cedula) === String(f.cedula));
+      if(idx >= 0) local[idx] = f;
+      else local.push(f);
+    });
+    saveStore('entregasCuaderno', local);
+    cb(true, filas);
+  }, { timeout: 25000 });
+}
+
+function openCrearTradicional_(){
+  const mats = currentUser.role === 'docente' ? materiasDelDocente() : MATERIAS_9NO;
+  const gradoIni = (currentUser.role === 'docente' && asisGradoActual()) ? asisGradoActual() : '9no Grado';
+  const delG = materiasDeGrado(gradoIni);
+  let matsOk = mats.filter(m => delG.indexOf(m) >= 0);
+  if(!matsOk.length) matsOk = delG.length ? delG : mats;
+  const venceDef = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  openModal(`<h3 style="margin:0 0 4px">📸 Nueva tarea de cuaderno</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">El alumno resuelve en su cuaderno, saca una foto y se guarda en Google Drive con enlace automático en la planilla.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label style="font-size:12px;font-weight:700">Grado</label>
+        <select id="tTradGrado" class="select" onchange="tradCambioGrado_(this.value)" style="margin:4px 0 10px">${GRADOS.map(g=>`<option ${g===gradoIni?'selected':''}>${g}</option>`).join('')}</select></div>
+      <div><label style="font-size:12px;font-weight:700">Materia</label>
+        <select id="tTradMat" class="select" style="margin:4px 0 10px">${matsOk.map(m=>`<option>${m}</option>`).join('')}</select></div>
+    </div>
+    <label style="font-size:12px;font-weight:700">Título de la tarea</label>
+    <input id="tTradTit" class="input" placeholder="Ej: Ejercicios de análisis sintáctico — Pág. 42" style="margin:4px 0 10px">
+    <label style="font-size:12px;font-weight:700">Consigna / Qué debe hacer en su cuaderno</label>
+    <textarea id="tTradDesc" class="input" rows="3" placeholder="Ej: Resolvé los ejercicios 1 al 5 en tu cuaderno, escribí tu nombre arriba y subí una foto clara." style="margin:4px 0 10px"></textarea>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label style="font-size:12px;font-weight:700">Puntaje máximo</label>
+        <input id="tTradPts" type="number" min="1" max="100" value="5" class="input" style="margin:4px 0 10px"></div>
+      <div><label style="font-size:12px;font-weight:700">Fecha de entrega</label>
+        <input id="tTradVence" type="date" value="${venceDef}" class="input" style="margin:4px 0 10px"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="guardarTradicional_()">☁️ Publicar tarea</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+    </div>`);
+}
+
+function tradCambioGrado_(grado){
+  const sel = document.getElementById('tTradMat');
+  if(!sel) return;
+  const delG = materiasDeGrado(grado);
+  const propias = (currentUser.role === 'docente') ? materiasDelDocente() : [];
+  let mats = propias.filter(m => delG.indexOf(m) >= 0);
+  delG.forEach(m => { if(mats.indexOf(m) < 0) mats.push(m); });
+  if(!mats.length) mats = delG;
+  sel.innerHTML = mats.map(m => `<option>${m}</option>`).join('');
+}
+
+function guardarTradicional_(){
+  const grado = document.getElementById('tTradGrado').value;
+  const materia = document.getElementById('tTradMat').value;
+  const titulo = (document.getElementById('tTradTit').value || '').trim();
+  const desc = (document.getElementById('tTradDesc').value || '').trim();
+  const puntajeMax = Math.max(1, Number(document.getElementById('tTradPts').value || 5));
+  const vence = document.getElementById('tTradVence').value || new Date().toISOString().slice(0,10);
+  if(!titulo) return toast('Falta el título de la tarea');
+  const nueva = {
+    id: Date.now(),
+    titulo,
+    tipo: 'tradicional',
+    materia,
+    grado,
+    cursoId: (typeof cursoActivoId === 'function' ? cursoActivoId() : ''),
+    vence,
+    tiempo: 'Cuaderno',
+    puntajeMax,
+    desc: desc || 'Resolver en el cuaderno y subir foto.',
+    preguntas: [],
+    creador: currentUser.name,
+    estado: 'ACTIVO',
+    app: true
+  };
+  const acts = loadStore('actividades', []);
+  acts.unshift(nueva);
+  saveStore('actividades', acts);
+  closeModal();
+  navigate('actividades');
+  toast('📸 Tarea de cuaderno publicada');
+  try { if(typeof tarSubir === 'function') tarSubir(); } catch(e){}
+}
+
+function entregarTradicional(id){
+  const a = loadStore('actividades', []).find(x => String(x.id) === String(id));
+  if(!a) return toast('Tarea no encontrada');
+  const alumnoId = getAlumnoId();
+  const prev = loadStore('entregasCuaderno', []).find(e => String(e.tareaId) === String(a.id) && String(e.cedula) === String(alumnoId));
+  window.__fotoCuadB64 = '';
+  openModal(`<h3 style="margin:0 0 4px">📸 ${a.titulo}</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">${a.materia} • ${a.grado} • Puntaje máximo: <b>${a.puntajeMax||5} pts</b></p>
+    <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:13px;margin-bottom:10px">${a.desc || 'Resolver en el cuaderno y subir foto.'}</div>
+    ${prev ? `<div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:10px;font-size:12.5px;margin-bottom:10px">✅ Ya subiste una foto (${prev.estado}${prev.puntaje!==''&&prev.puntaje!==undefined?' • Nota: '+prev.puntaje+'/'+(prev.puntajeMax||a.puntajeMax||5):''}). <a href="${prev.driveUrl}" target="_blank" rel="noopener"><b>👁️ Ver foto actual</b></a></div>` : ''}
+    <div style="border:2px dashed #CBD5E1;border-radius:12px;padding:14px;text-align:center;margin:10px 0">
+      <div style="font-size:28px">📷</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px">${prev ? 'Cambiar foto del cuaderno' : 'Sacar foto o elegir imagen'}</div>
+      <input id="inpFotoCuad" type="file" accept="image/*" capture="environment" onchange="cuadernoPrepararFoto_(this)" style="max-width:100%;font-size:12px">
+      <div id="prevFotoCuad" style="margin-top:10px"></div>
+    </div>
+    <div id="estFotoCuad" style="font-size:12px;color:var(--muted);margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px">
+      <button id="btnSubirCuad" class="btn btn-success" style="flex:1;justify-content:center" onclick="cuadernoSubirFoto_(${a.id})">☁️ Subir foto a Google Drive</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cerrar</button>
+    </div>`);
+}
+
+function cuadernoPrepararFoto_(input){
+  const file = input && input.files && input.files[0];
+  const prevDiv = document.getElementById('prevFotoCuad');
+  const estDiv = document.getElementById('estFotoCuad');
+  if(!file){ window.__fotoCuadB64 = ''; if(prevDiv) prevDiv.innerHTML=''; return; }
+  if(estDiv) estDiv.textContent = '⏳ Comprimiendo imagen para que suba rápido...';
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const img = new Image();
+    img.onload = function(){
+      const maxDim = 1280;
+      let w = img.width, h = img.height;
+      if(w > maxDim || h > maxDim){
+        if(w >= h){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      window.__fotoCuadB64 = dataUrl;
+      const kb = Math.round((dataUrl.length * 0.75) / 1024);
+      if(prevDiv) prevDiv.innerHTML = `<img src="${dataUrl}" style="max-width:100%;max-height:200px;border-radius:8px;border:1px solid var(--border)">`;
+      if(estDiv) estDiv.textContent = `✅ Lista para subir (~${kb} KB). No ocupa espacio en la app.`;
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function cuadernoSubirFoto_(tareaId){
+  const a = loadStore('actividades', []).find(x => String(x.id) === String(tareaId));
+  if(!a) return;
+  if(!window.__fotoCuadB64) return toast('Primero sacá o elegí una foto de tu cuaderno');
+  const url = cuadernoUrlDeGrado_(a.grado);
+  if(!url) return toast('Este curso no tiene una planilla conectada');
+  const btn = document.getElementById('btnSubirCuad');
+  const est = document.getElementById('estFotoCuad');
+  if(btn){ btn.disabled = true; btn.textContent = '⏳ Subiendo a Google Drive...'; }
+  if(est) est.textContent = '☁️ Enviando imagen al Drive de la escuela...';
+
+  const alumnoId = getAlumnoId();
+  const uploadId = 'u_' + Date.now();
+  const payload = {
+    accion: 'subir_cuaderno',
+    t: (typeof API_TOKEN !== 'undefined' ? API_TOKEN : '1281katuete'),
+    uploadId,
+    tareaId: String(a.id),
+    grado: a.grado || '',
+    materia: a.materia || '',
+    tituloTarea: a.titulo || '',
+    cedula: String(alumnoId),
+    alumno: currentUser.name || '',
+    puntajeMax: Number(a.puntajeMax || 5),
+    mimeType: 'image/jpeg',
+    base64: window.__fotoCuadB64
+  };
+
+  fetch(url, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    let intentos = 0;
+    const verificar = () => {
+      intentos++;
+      cuadernoBajar_(a.grado, a.id, alumnoId, (ok, filas) => {
+        const enc = filas && filas.find(f => String(f.tareaId) === String(a.id) && String(f.cedula) === String(alumnoId));
+        if(enc && enc.driveUrl){
+          window.__fotoCuadB64 = '';
+          closeModal();
+          refrescar('actividades');
+          toast('✅ Foto guardada en Drive y registrada en la planilla');
+        } else if(intentos < 4){
+          setTimeout(verificar, 1800);
+        } else {
+          if(btn){ btn.disabled = false; btn.textContent = '☁️ Subir foto a Google Drive'; }
+          if(est) est.textContent = '⚠️ Se envió, pero tardó en confirmar. Tocá Sincronizar en unos segundos.';
+        }
+      });
+    };
+    setTimeout(verificar, 1800);
+  }).catch(() => {
+    if(btn){ btn.disabled = false; btn.textContent = '☁️ Subir foto a Google Drive'; }
+    toast('⚠️ Error de conexión al subir la foto');
+  });
+}
+
+function verSeguimientoTradicional_(tareaId, _sinSync){
+  const tarea = loadStore('actividades', []).find(a => String(a.id) === String(tareaId));
+  if(!tarea) return;
+  if(!_sinSync){
+    cuadernoBajar_(tarea.grado, tarea.id, '', (ok, filas) => {
+      if(ok) verSeguimientoTradicional_(tareaId, true);
+    });
+  }
+  const entregas = loadStore('entregasCuaderno', []).filter(e => String(e.tareaId) === String(tareaId));
+  const listaAl = (typeof alumnosCurso === 'function')
+    ? alumnosCurso().map(a => ({ id: String(a.cedula), nombre: a.nombre }))
+    : [];
+  entregas.forEach(e => {
+    if(!listaAl.some(a => String(a.id) === String(e.cedula))){
+      listaAl.unshift({ id: String(e.cedula), nombre: String(e.alumno || e.cedula) });
+    }
+  });
+  const maxP = Number(tarea.puntajeMax || 5);
+  openModal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h3 style="margin:0">📸 Entregas de cuaderno — ${tarea.titulo}</h3>
+      <button class="btn btn-ghost" style="font-size:11.5px;padding:5px 10px" onclick="cuadernoBajar_('${cotejoEsc_(tarea.grado)}','${tarea.id}','',()=>{verSeguimientoTradicional_(${tarea.id},true);toast('🔄 Lista actualizada')})">🔄 Actualizar</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted)">${tarea.grado} • ${tarea.materia} • Puntaje máximo: <b>${maxP} pts</b> • ${entregas.length} foto(s) subida(s)</p>
+    <div style="max-height:300px;overflow:auto;margin:10px 0">
+      ${listaAl.map(a => {
+        const ent = entregas.find(e => String(e.cedula) === String(a.id));
+        const cid = 'c_' + String(a.id).replace(/[^a-zA-Z0-9]/g,'');
+        return `<div class="list-item" style="align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="avatar">${(a.nombre||'A')[0]}</div>
+          <div style="flex:1;min-width:160px">
+            <b style="font-size:13px">${a.nombre}</b>
+            ${ent ? `<span class="pill ${ent.estado==='Corregido'?'pill-green':'pill-blue'}" style="font-size:10px">${ent.estado}</span>` : `<span class="pill pill-amber" style="font-size:10px">Pendiente</span>`}
+            <br><span style="font-size:11px;color:var(--muted)">${ent ? ent.fecha : 'Sin foto aún'}</span>
+          </div>
+          ${ent ? `<button class="btn btn-ghost" style="padding:6px 9px;font-size:11.5px" onclick="window.open('${ent.driveUrl}','_blank','noopener')">👁️ Ver foto</button>
+            <input id="pt_${cid}" type="number" min="0" max="${maxP}" value="${ent.puntaje!==''&&ent.puntaje!==undefined?ent.puntaje:''}" placeholder="Pts" class="input" style="width:62px;padding:5px 6px;font-size:12px">
+            <input id="ob_${cid}" type="text" value="${cotejoEsc_(ent.obs||'')}" placeholder="Obs." class="input" style="width:110px;padding:5px 6px;font-size:12px">
+            <button class="btn btn-primary" style="padding:6px 9px;font-size:11.5px" onclick="cuadernoGuardarNota_(${tarea.id},'${cotejoEsc_(a.id)}','${cid}')">💾</button>` : ''}
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:10px;font-size:12px">
+      <b>📤 Pasar estos puntajes a la planilla oficial</b><br>
+      Una vez corregidas las fotos, enviá directo los puntajes a la casilla ACT o Proyecto del curso:
+      <div style="margin-top:8px">
+        <button class="btn btn-primary" style="font-size:12px;padding:7px 12px" onclick="tareaEnviarPlanillaModal_(${tarea.id})">📤 Enviar directo a la planilla</button>
+      </div>
+    </div>`);
+}
+
+function cuadernoGuardarNota_(tareaId, cedula, cid){
+  const tarea = loadStore('actividades', []).find(a => String(a.id) === String(tareaId));
+  if(!tarea) return;
+  const ptEl = document.getElementById('pt_' + cid);
+  const obEl = document.getElementById('ob_' + cid);
+  const puntaje = ptEl ? ptEl.value : '';
+  const obs = obEl ? obEl.value : '';
+  if(puntaje === '') return toast('Ingresá un puntaje');
+  const url = cuadernoUrlDeGrado_(tarea.grado);
+  if(!url) return toast('Planilla no conectada');
+  jsonpCall(url, { cuadernocalif: '1', tareaId: String(tareaId), cedula: String(cedula), puntaje: String(puntaje), obs: String(obs) }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('⚠️ No se pudo guardar en la planilla');
+    const local = loadStore('entregasCuaderno', []);
+    const ent = local.find(e => String(e.tareaId) === String(tareaId) && String(e.cedula) === String(cedula));
+    if(ent){ ent.puntaje = Number(puntaje); ent.obs = obs; ent.estado = 'Corregido'; saveStore('entregasCuaderno', local); }
+    toast('💾 Nota guardada (' + puntaje + ' pts)');
+  }, { timeout: 20000 });
+}
 
 
 
@@ -13290,8 +13583,10 @@ function tareaPlanillaCargarSlots_(){
 function tareaPlanillaPintarModal_(){
   const tarea = loadStore('actividades', []).find(a => a.id === __tPlan.tareaId);
   if(!tarea) return;
-  const entregas = loadStore('entregasInteractivas', []).filter(e => e.tareaId === tarea.id);
-  const pend = entregas.filter(e => e.pendientesRevision > 0).length;
+  const entregas = (tarea.tipo === 'interactiva')
+    ? loadStore('entregasInteractivas', []).filter(e => e.tareaId === tarea.id)
+    : loadStore('entregasCuaderno', []).filter(e => String(e.tareaId) === String(tarea.id) && e.puntaje !== '' && e.puntaje !== undefined);
+  const pend = (tarea.tipo === 'interactiva') ? entregas.filter(e => e.pendientesRevision > 0).length : 0;
   const cursos = cotejoCursosDisponibles_();
   const curso = cursos[__tPlan.cursoIdx] || cursos[0];
   const mats = cotejoMateriasParaCurso_(curso);
@@ -13304,7 +13599,9 @@ function tareaPlanillaPintarModal_(){
     return `<option value="${cotejoEsc_(s.id)}" ${s.id===__tPlan.slotId?'selected':''}>${cotejoEsc_(s.label)} — ${tag}</option>`;
   }).join('');
 
-  const totPts = (tarea.preguntas || []).reduce((acc, p) => acc + (Number((itemNorm(p)).puntos) || 1), 0) || 5;
+  const totPts = (tarea.tipo === 'interactiva')
+    ? ((tarea.preguntas || []).reduce((acc, p) => acc + (Number((itemNorm(p)).puntos) || 1), 0) || 5)
+    : (Number(tarea.puntajeMax || 5) || 5);
 
   openModal(`
     <h3 style="margin:0 0 6px">📤 Enviar notas a la planilla</h3>
@@ -13344,8 +13641,10 @@ function tareaPlanillaPintarModal_(){
 function tareaEnviarPlanillaConfirmar_(){
   const tarea = loadStore('actividades', []).find(a => String(a.id) === String(__tPlan.tareaId));
   if(!tarea || !__tPlan.url || !__tPlan.slotId) return;
-  const entregas = loadStore('entregasInteractivas', []).filter(e => String(e.tareaId) === String(tarea.id));
-  if(!entregas.length) return toast('No hay entregas para enviar');
+  const entregas = (tarea.tipo === 'interactiva')
+    ? loadStore('entregasInteractivas', []).filter(e => String(e.tareaId) === String(tarea.id))
+    : loadStore('entregasCuaderno', []).filter(e => String(e.tareaId) === String(tarea.id) && e.puntaje !== '' && e.puntaje !== undefined);
+  if(!entregas.length) return toast('No hay entregas corregidas para enviar');
 
   const slot = (__tPlan.slots || []).find(s => s.id === __tPlan.slotId);
   if(slot && slot.conDatos > 0 && __tPlan.vinculadaSlot !== __tPlan.slotId){
@@ -13358,9 +13657,19 @@ function tareaEnviarPlanillaConfirmar_(){
   const normN = (s) => String(s || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   entregas.forEach(e => {
     const ci = String(e.alumnoId || e.cedula || '').replace(/\D/g, '');
-    const nom = normN(e.alumnoNombre || '');
+    const nom = normN(e.alumnoNombre || e.alumno || '');
     let pt = 0;
-    if(__tPlan.modo === 'escala5'){
+    if(tarea.tipo !== 'interactiva'){
+      const pMaxT = Number(tarea.puntajeMax || e.puntajeMax || 5) || 5;
+      const pObt = Number(e.puntaje || 0);
+      if(__tPlan.modo === 'escala5'){
+        maxPt = 5;
+        pt = Math.max(1, Math.min(5, Math.round((pObt / pMaxT) * 5)));
+      } else {
+        maxPt = pMaxT;
+        pt = pObt;
+      }
+    } else if(__tPlan.modo === 'escala5'){
       maxPt = 5;
       pt = Number(e.puntaje || 0);
     } else {
