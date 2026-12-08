@@ -421,11 +421,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3120';
+const APP_VERSION='2.4-v3121';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.120';
+const APP_VERSION_UI='v3.121';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -12255,11 +12255,11 @@ function renderMensajes(){
   const all=loadStore('mensajes',[]);
   if(isDoc){
     const dee=all.filter(m=>m.de==='padre');
-    const porAlumno=[...new Set(dee.map(m=>String(m.alumnoId)))];
+    const porAlumno=[...new Set(all.map(m=>String(m.alumnoId||'')).filter(Boolean))];
     const sel=window.msgSelAlumno||porAlumno[0];
     if(sel) window.msgSelAlumno=sel;
     const hilo=all.filter(m=>String(m.alumnoId)===String(sel));
-    return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">✉️ Mensajes de padres</div><div class="card-sub">Bandeja de la profe — puede responder</div></div><span class="pill pill-blue">${dee.filter(m=>!m.leido).length} sin leer</span></div>
+    return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">✉️ Mensajes con padres</div><div class="card-sub">Podés iniciar un mensaje o responder a las familias</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill pill-blue">${dee.filter(m=>!m.leido).length} sin leer</span><button class="btn btn-primary" style="padding:7px 12px;font-size:12px" onclick="msgNuevoModal_()">✉️ Nuevo mensaje</button></div></div>
       <div class="grid2" style="margin-top:12px"><div>
         ${porAlumno.length? porAlumno.map((al,i)=>{ const h=all.filter(m=>String(m.alumnoId)===String(al)); const last=h[h.length-1]; return `<div class="list-item" style="cursor:pointer;background:${al===sel?'#EFF6FF':'white'}" onclick="window.msgSelAlumno='${al}';navigate('mensajes')"><span style="font-size:20px">👪</span><div style="flex:1"><b style="font-size:13px">${last?last.alumnoNombre:al}</b><br><span style="font-size:11px;color:var(--muted)">${last?last.texto.slice(0,45)+(last.texto.length>45?'…':''):''}</span></div>${last&&last.de==='padre'&&!last.leido?'<span class="badge-count">1</span>':''}</div>`}).join('') : `<p style="font-size:13px;color:var(--muted);padding:12px">Sin mensajes de padres todavía.</p>`}
       </div>
@@ -12274,7 +12274,7 @@ function renderMensajes(){
   const hilo=all.filter(m=>String(m.alumnoId)===String(miId));
   // marcar leídos
   if(hilo.some(m=>m.de==='docente'&&!m.leido)){ const up=all.map(m=>(String(m.alumnoId)===String(miId)&&m.de==='docente')?{...m,leido:true}:m); saveStore('mensajes',up); }
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">✉️ Mensajes con la maestra</div><div class="card-sub">Único lugar donde usted puede escribir • Prof. María González • Matemática</div></div><span class="pill pill-green">✅ Permitido para padres</span></div>
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">✉️ Mensajes con la maestra</div><div class="card-sub">Canal directo con la escuela • ${isPadre ? (currentUser.hijoCurso || currentUser.grado || '') : (currentUser.grado || '')}</div></div><span class="pill pill-green">✅ Permitido para padres</span></div>
     <div style="margin:12px 0;background:#F0FDF4;border:1px solid #BBF7D0;padding:9px 12px;border-radius:10px;font-size:12px">✉️ Puede escribir consultas sobre <b>${isPadre? currentUser.hijo : 'sus tareas'}</b>: justificar una falta, preguntar por una nota o por el uniforme. La maestra responde aquí mismo.</div>
     <div style="border:1px solid var(--border);border-radius:12px;padding:12px;background:#FAFBFC;min-height:240px;max-height:340px;overflow:auto">
       ${hilo.length? hilo.map(m=>`<div style="margin:8px 0;display:flex;justify-content:${m.de==='padre'||m.de==='estudiante'?'flex-end':'flex-start'}"><div style="max-width:80%;background:${m.de==='padre'||m.de==='estudiante'?'#059669':'white'};color:${m.de==='padre'||m.de==='estudiante'?'white':'#0F172A'};border:1px solid ${m.de==='padre'||m.de==='estudiante'?'#059669':'var(--border)'};padding:8px 10px;border-radius:10px;font-size:12px"><b style="font-size:10px;opacity:0.85">${m.autor}</b><br>${m.texto}<br><span style="font-size:9px;opacity:0.7">${m.fecha}</span></div></div>`).join('') : `<p style="font-size:13px;color:var(--muted);text-align:center;padding:24px">Todavía no hay mensajes.<br>Escriba abajo su primera consulta a la maestra. 👇</p>`}
@@ -12299,6 +12299,74 @@ function enviarMensajePadre(){
   const nt=loadStore('notifs',[]); nt.unshift({id:Date.now(), titulo:'✉️ Mensaje de '+currentUser.name, desc:t.trim().slice(0,80), fecha:'Ahora', unread:true, para:'Prof. '+(currentUser.detail?'docente':'María González')}); saveStore('notifs',nt);
   navigate('mensajes'); toast('✅ Mensaje enviado a la maestra');
 }
+
+function msgNuevoModal_(cursoIdxOpt){
+  const cursos = (typeof cotejoCursosDisponibles_ === 'function') ? cotejoCursosDisponibles_() : [];
+  if(!cursos.length) return toast('No hay cursos disponibles');
+  const cIdx = (cursoIdxOpt != null) ? Number(cursoIdxOpt) : 0;
+  const curso = cursos[cIdx] || cursos[0];
+  const normT = (t) => (typeof rosterNormTurno_ === 'function') ? rosterNormTurno_(t) : String(t || '').trim();
+  const als = (typeof alumnosStore === 'function' ? alumnosStore() : []).filter(a => {
+    if(!a || (a.estado && String(a.estado).toUpperCase() !== 'ACTIVO')) return false;
+    if(String(a.grado || '').trim() !== String(curso.grado || '').trim()) return false;
+    if(curso.turno && a.turno && normT(curso.turno) !== normT(a.turno)) return false;
+    if(curso.seccion && a.seccion && String(curso.seccion).toUpperCase() !== String(a.seccion).toUpperCase()) return false;
+    return true;
+  });
+  const optsC = cursos.map((c, i) => `<option value="${i}" ${i===cIdx?'selected':''}>${cotejoEsc_(c.label)}</option>`).join('');
+  const optsA = als.map(a => `<option value="${cotejoEsc_(String(a.cedula||a.id||''))}" data-nom="${cotejoEsc_(a.nombre)}">${cotejoEsc_(a.nombre)} (${cotejoEsc_(String(a.cedula||''))})</option>`).join('');
+  openModal(`
+    <h3 style="margin:0 0 6px">✉️ Nuevo mensaje a padre/madre</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Elegí el curso y el estudiante para iniciar la conversación.</p>
+    <div style="display:grid;gap:8px;margin-bottom:10px">
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Curso</label>
+        <select class="select" onchange="msgNuevoModal_(this.value)">${optsC}</select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Estudiante</label>
+        <select id="msgNuevoAl" class="select">${optsA || '<option value="">Sin alumnos cargados en este curso</option>'}</select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Mensaje</label>
+        <textarea id="msgNuevoTxt" class="textarea" rows="3" placeholder="Escribí el mensaje para la familia..."></textarea>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="msgNuevoEnviar_()" ${!als.length?'disabled':''}>📤 Enviar mensaje</button>
+    </div>
+  `);
+}
+
+function msgNuevoEnviar_(){
+  const selEl = document.getElementById('msgNuevoAl');
+  const txtEl = document.getElementById('msgNuevoTxt');
+  const ci = selEl ? String(selEl.value || '').trim() : '';
+  const nom = (selEl && selEl.selectedOptions && selEl.selectedOptions[0]) ? (selEl.selectedOptions[0].getAttribute('data-nom') || ci) : ci;
+  const t = txtEl ? String(txtEl.value || '').trim() : '';
+  if(!ci) return toast('Elegí un estudiante');
+  if(!t) return toast('Escribí el mensaje');
+  const arr = loadStore('mensajes', []);
+  const m = {
+    id: Date.now(),
+    de: 'docente',
+    autor: currentUser.name,
+    texto: t,
+    fecha: new Date().toLocaleString('es-PY',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),
+    alumnoId: ci,
+    alumnoNombre: nom,
+    leido: false
+  };
+  arr.push(m);
+  saveStore('mensajes', arr);
+  window.msgSelAlumno = ci;
+  try { msgSubir_(m, () => {}); } catch(e) {}
+  closeModal();
+  navigate('mensajes');
+  toast('✅ Mensaje enviado a la familia de ' + nom);
+}
+
 function enviarMensajeDoc(alumnoId){
   const t=(document.getElementById('msgDocTxt')||{}).value;
   if(!t||!t.trim()) return toast('Escriba una respuesta');
