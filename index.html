@@ -413,11 +413,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3123';
+const APP_VERSION='2.4-v3124';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.123';
+const APP_VERSION_UI='v3.124';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -3117,12 +3117,18 @@ function recBajarUI_Cuad(){
     refrescar('cuadernillos');
   });
 }
-function isOffline(id){ return loadStore('offlineCuads',[]).includes(id); }
-function toggleOffline(id){ let a=loadStore('offlineCuads',[]); a=a.includes(id)?a.filter(x=>x!==id):[...a,id]; saveStore('offlineCuads',a); toast(a.includes(id)?'✅ Guardado en favoritos':'Quitado'); refrescar('cuadernillos'); }
+function isOffline(id){ return loadStore('offlineCuads',[]).some(x=>String(x)===String(id)); }
+function toggleOffline(id){ let a=loadStore('offlineCuads',[]); const sid=String(id); const ya=a.some(x=>String(x)===sid); a=ya?a.filter(x=>String(x)!==sid):[...a,sid]; saveStore('offlineCuads',a); toast(!ya?'✅ Guardado en favoritos':'Quitado'); refrescar('cuadernillos'); }
+function abrirCuadernilloPdf_(id){
+  const c=recStore().find(x=>String(x.id)===String(id));
+  if(!c||!c.url) return toast('Este cuadernillo no tiene enlace cargado');
+  window.open(c.url,'_blank','noopener');
+  closeModal();
+}
 function openCuadernillo(id){
   const c=recStore().find(x=>String(x.id)===String(id));
   if(!c) return toast('Cuadernillo no encontrado');
-  openModal(`<div style="text-align:center"><div style="height:100px;background:${cuadColor_(c.materia)};border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;color:white">📄</div><h3 style="margin:12px 0 4px">${c.titulo}</h3><p style="font-size:13px;color:var(--muted)">${c.grado||'Todos'} • ${c.materia||'General'}${c.descripcion?' • '+c.descripcion:''}</p>${c.autor?`<p style="font-size:12px;color:var(--muted)">Subido por: ${c.autor}</p>`:''}<div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-primary" style="flex:1;justify-content:center" onclick="if('${String(c.url||'').replace(/'/g,"\'")}').length){window.open('${String(c.url||'').replace(/'/g,"\'")}','_blank','noopener');}else{toast('Sin enlace');}closeModal()">📖 Abrir PDF</button><button class="btn btn-ghost" onclick="toggleOffline(${c.id});closeModal()">${isOffline(c.id)?'✅ Guardado':'⬇️ Guardar'}</button>${cuadPuedeBorrar_(c)?`<button class="btn btn-ghost" style="color:#B91C1C" onclick="closeModal();eliminarCuadernillo(${c.id})">🗑️</button>`:''}</div></div>`);
+  openModal(`<div style="text-align:center"><div style="height:100px;background:${cuadColor_(c.materia)};border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;color:white">📄</div><h3 style="margin:12px 0 4px">${c.titulo}</h3><p style="font-size:13px;color:var(--muted)">${c.grado||'Todos'} • ${c.materia||'General'}${c.descripcion?' • '+c.descripcion:''}</p>${c.autor?`<p style="font-size:12px;color:var(--muted)">Subido por: ${c.autor}</p>`:''}<div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-primary" style="flex:1;justify-content:center" onclick="abrirCuadernilloPdf_('${String(c.id)}')">📖 Abrir PDF</button><button class="btn btn-ghost" onclick="toggleOffline('${String(c.id)}');closeModal()">${isOffline(c.id)?'✅ Guardado':'⬇️ Guardar'}</button>${cuadPuedeBorrar_(c)?`<button class="btn btn-ghost" style="color:#B91C1C" onclick="closeModal();eliminarCuadernillo('${String(c.id)}')">🗑️</button>`:''}</div></div>`);
 }
 function cuadCambioGrado_(grado){
   const sel=document.getElementById('cMat');
