@@ -421,11 +421,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3111';
+const APP_VERSION='2.4-v3112';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.111';
+const APP_VERSION_UI='v3.112';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -3076,7 +3076,7 @@ function renderActividades(){
 
   const isDoc=currentUser.role==='docente'||currentUser.role==='director';
   const isPadre=currentUser.role==='padre';
-  let acts=loadStore('actividades',[]).filter(a=>String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO');
+  const _borr = (typeof tarBorradasList_==='function') ? tarBorradasList_() : []; let acts=loadStore('actividades',[]).filter(a=>String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO' && _borr.indexOf(String(a.id))<0);
   if(!isDoc) acts=acts.filter(a=>a.grado===(currentUser.grado||currentUser.hijoGrado));
   // 👩‍🏫 el docente ve y crea SOLO en sus materias
   if(currentUser.role==='docente') acts=acts.filter(a=>docenteDicta(a.materia));
@@ -3281,6 +3281,14 @@ function descargarNotasPlanilla(tareaId){
   toast('⬇️ CSV descargado — abrilo en Excel y pegá en la planilla');
 }
 
+function tarBorradasList_(){
+  try { const a = loadStore('tar_borradas', []); return Array.isArray(a) ? a.map(String) : []; } catch(e){ return []; }
+}
+function tarBorradaAdd_(id){
+  const a = tarBorradasList_();
+  if(a.indexOf(String(id)) < 0){ a.push(String(id)); saveStore('tar_borradas', a); }
+}
+
 function eliminarTareaDirector(id){
   if(!esDirector()) return toast('🔒 Solo Dirección puede eliminar tareas');
   const acts = loadStore('actividades', []);
@@ -3288,26 +3296,35 @@ function eliminarTareaDirector(id){
   if(!t) return;
   if(!confirm('🗑️ ¿Eliminar definitivamente "' + t.titulo + '"?\n\nSe borrará para Dirección, docentes y alumnos.')) return;
 
-  // 1) Marcar BORRADO en este equipo (así nunca vuelve a mostrarse ni a subirse)
+  // 1) Registrar como borrada y marcar BORRADO localmente
+  tarBorradaAdd_(id);
   t.estado = 'BORRADO';
   saveStore('actividades', acts);
   const ents = loadStore('entregasInteractivas', []);
   saveStore('entregasInteractivas', ents.filter(e => String(e.tareaId) !== String(id)));
 
-  // 2) Marcar BORRADO en las planillas del grado (y respaldo)
+  // 2) Pausar sync unos segundos mientras se marca BORRADO en las planillas
+  window.__tarSync = true;
+  window.__tarSyncTs = Date.now() + 8000;
   const urls = (typeof tarUrlsDelGrado_ === 'function')
     ? tarUrlsDelGrado_(t.grado || '', '', '')
     : [];
   const fb = (typeof alumnoApiUrl === 'function') ? alumnoApiUrl() : '';
   if(fb && urls.indexOf(fb) < 0) urls.push(fb);
-  let okCont = 0;
+  let pend = urls.length, okCont = 0;
+  if(!pend){ window.__tarSync = false; navigate('actividades'); return toast('🗑️ Tarea eliminada'); }
   urls.forEach(u => {
     try {
       jsonpCall(u, { tardel: '1', id: String(id) }, (err, res) => {
         const r = (err && !res) ? null : (res || err);
-        if(r && r.ok && !okCont){ okCont++; toast('🗑️ Tarea eliminada en la planilla'); }
-      });
-    } catch(e) {}
+        if(r && r.ok) okCont++;
+        pend--;
+        if(pend <= 0){
+          window.__tarSync = false;
+          toast(okCont ? '🗑️ Tarea eliminada definitivamente' : '⚠️ Se eliminó aquí, pero la planilla no respondió');
+        }
+      }, { timeout: 20000 });
+    } catch(e) { pend--; }
   });
   toast('🗑️ Eliminando tarea...');
   navigate('actividades');
@@ -8839,7 +8856,7 @@ function tarBajar(cb, _reintento) {
         if (!obj || !obj.id) return;
         const ya = local.findIndex(x => String(x.id) === String(obj.id));
         const estadoServidor = String(f[11] || 'ACTIVO').toUpperCase();
-        if (estadoServidor === 'ARCHIVADO' || estadoServidor === 'BORRADO') {
+        if (estadoServidor === 'ARCHIVADO' || estadoServidor === 'BORRADO' || tarBorradasList_().indexOf(String(obj.id)) >= 0) {
           if (ya >= 0 && String(local[ya].estado || '').toUpperCase() !== estadoServidor) { local[ya].estado = estadoServidor; actualizados++; }
           return;
         }
