@@ -413,11 +413,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3126';
+const APP_VERSION='2.4-v3127';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.126';
+const APP_VERSION_UI='v3.127';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -3748,7 +3748,7 @@ function verSeguimientoTradicional_(tareaId, _sinSync){
       <b>📤 Pasar estos puntajes a la planilla oficial</b><br>
       Una vez corregidas las fotos, enviá directo los puntajes a la casilla ACT o Proyecto del curso:
       <div style="margin-top:8px">
-        <button class="btn btn-primary" style="font-size:12px;padding:7px 12px" onclick="tareaEnviarPlanillaModal_(${tarea.id})">📤 Enviar directo a la planilla</button>
+        <button class="btn btn-primary" style="font-size:12px;padding:7px 12px" onclick="cuadernoPrepararYEnviarPlanilla_(${tarea.id})">📤 Enviar directo a la planilla</button>
       </div>
     </div>`);
 }
@@ -3771,6 +3771,34 @@ function cuadernoGuardarNota_(tareaId, cedula, cid){
     if(ent){ ent.puntaje = Number(puntaje); ent.obs = obs; ent.estado = 'Corregido'; saveStore('entregasCuaderno', local); }
     toast('💾 Nota guardada (' + puntaje + ' pts)');
   }, { timeout: 20000 });
+}
+
+function cuadernoPrepararYEnviarPlanilla_(tareaId){
+  const tarea = loadStore('actividades', []).find(a => String(a.id) === String(tareaId));
+  if(!tarea) return;
+  const local = loadStore('entregasCuaderno', []);
+  const url = cuadernoUrlDeGrado_(tarea.grado);
+  let cambios = 0;
+  local.filter(e => String(e.tareaId) === String(tareaId)).forEach(ent => {
+    const cid = 'c_' + String(ent.cedula).replace(/[^a-zA-Z0-9]/g,'');
+    const ptEl = document.getElementById('pt_' + cid);
+    const obEl = document.getElementById('ob_' + cid);
+    if(ptEl && ptEl.value !== ''){
+      const nuevoPt = Number(ptEl.value);
+      const nuevaObs = obEl ? obEl.value : (ent.obs || '');
+      if(ent.puntaje !== nuevoPt || String(ent.obs||'') !== String(nuevaObs)){
+        ent.puntaje = nuevoPt;
+        ent.obs = nuevaObs;
+        ent.estado = 'Corregido';
+        cambios++;
+        if(url){
+          try { jsonpCall(url, { cuadernocalif: '1', tareaId: String(tareaId), cedula: String(ent.cedula), puntaje: String(nuevoPt), obs: String(nuevaObs) }, ()=>{}, { timeout: 15000 }); } catch(e){}
+        }
+      }
+    }
+  });
+  if(cambios > 0) saveStore('entregasCuaderno', local);
+  tareaEnviarPlanillaModal_(tareaId);
 }
 
 
@@ -13606,6 +13634,7 @@ function tareaPlanillaPintarModal_(){
   openModal(`
     <h3 style="margin:0 0 6px">📤 Enviar notas a la planilla</h3>
     <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px"><b>${cotejoEsc_(tarea.titulo)}</b> · ${entregas.length} entrega(s) registrada(s)</p>
+    ${!entregas.length ? `<div class="mini-alert" style="margin-bottom:10px;background:#FFFBEB;border-color:#FDE68A;color:#92400E">⚠️ Todavía no hay entregas calificadas. Poné el puntaje a los alumnos en <b>Seguimiento</b> antes de enviar a la planilla.</div>` : ''}
     ${pend ? `<div class="mini-alert" style="margin-bottom:10px;background:#FFFBEB;border-color:#FDE68A;color:#92400E">⚠️ Hay ${pend} entrega(s) con preguntas pendientes de revisión manual.</div>` : ''}
     ${__tPlan.vinculadaSlot ? `<div class="mini-alert-green mini-alert" style="margin-bottom:10px">🔗 Tarea vinculada a <b>${cotejoEsc_(__tPlan.vinculadaSlot.replace('_',' '))}</b> (código <code>tar_${cotejoEsc_(String(__tPlan.tareaId))}</code>). Los nuevos puntajes se sumarán en esa misma columna.</div>` : ''}
     <div style="display:grid;gap:8px;margin-bottom:10px">
