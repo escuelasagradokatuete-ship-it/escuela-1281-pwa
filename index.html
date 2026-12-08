@@ -413,11 +413,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3125';
+const APP_VERSION='2.4-v3126';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.125';
+const APP_VERSION_UI='v3.126';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -3225,7 +3225,7 @@ function renderActividades(){
   const _borr = (typeof tarBorradasList_==='function') ? tarBorradasList_() : []; let acts=loadStore('actividades',[]).filter(a=>String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO' && _borr.indexOf(String(a.id))<0);
   if(!isDoc) acts=acts.filter(a=>a.grado===(currentUser.grado||currentUser.hijoGrado));
   // 👩‍🏫 el docente ve y crea SOLO en sus materias
-  if(currentUser.role==='docente') acts=acts.filter(a=>docenteDicta(a.materia));
+  if(currentUser.role==='docente') acts=acts.filter(a=>docenteDicta(a.materia) || String(a.creador||'')===String(currentUser.name||''));
   const actsBase_ = acts.slice();
   if(filtroActTipo!=='Todas') acts=acts.filter(a=> (filtroActTipo==='Interactivas'? a.tipo==='interactiva' : a.tipo!=='interactiva'));
   const entregas=loadStore('entregasInteractivas',[]);
@@ -3520,7 +3520,7 @@ function openCrearTradicional_(){
   const gradoIni = (currentUser.role === 'docente' && asisGradoActual()) ? asisGradoActual() : '9no Grado';
   const delG = materiasDeGrado(gradoIni);
   let matsOk = mats.filter(m => delG.indexOf(m) >= 0);
-  if(!matsOk.length) matsOk = delG.length ? delG : mats;
+  if(!matsOk.length) matsOk = (currentUser.role === 'docente' && mats.length) ? mats : (delG.length ? delG : mats);
   const venceDef = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
   openModal(`<h3 style="margin:0 0 4px">📸 Nueva tarea de cuaderno</h3>
     <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">El alumno resuelve en su cuaderno, saca una foto y se guarda en Google Drive con enlace automático en la planilla.</p>
@@ -9224,7 +9224,7 @@ function tareaRegistro(t) {
   const json = encodeURIComponent(JSON.stringify({
     id: t.id, titulo: t.titulo, materia: t.materia, grado: t.grado, vence: t.vence,
     intentos: t.intentos, tiempo: t.tiempo, desc: t.desc, tipo: t.tipo,
-    creador: t.creador, puntos: t.puntos, preguntas: t.preguntas || [],
+    creador: t.creador, puntos: t.puntos, puntajeMax: t.puntajeMax || t.puntos || 5, preguntas: t.preguntas || [],
     materialTexto: t.materialTexto || '', materialUrl: t.materialUrl || ''
   }));
   const sep = v => String(v == null ? '' : v).replace(/[|;]/g, ' ');
@@ -9238,8 +9238,8 @@ function tareaRegistro(t) {
 function tarSubir(cb) {
   cb = cb || function () { };
   // solo las creadas en la app por un docente (las de ejemplo NO se comparten)
-  const acts = loadStore('actividades', []).filter(a => a.app === true && a.tipo === 'interactiva' && (a.preguntas || []).length && String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO');
-  if (!acts.length) return cb(false, 'Todavía no hay tareas interactivas');
+  const acts = loadStore('actividades', []).filter(a => a.app === true && ((a.tipo === 'interactiva' && (a.preguntas || []).length) || a.tipo === 'tradicional') && String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO');
+  if (!acts.length) return cb(false, 'Todavía no hay tareas para subir');
   const regs = acts.map(tareaRegistro);
   if (regs.some(r => r.length > 12000)) {
     toast('⚠️ Esa tarea es muy larga para compartir. Queda en este equipo.');
@@ -9329,8 +9329,8 @@ function tarBajar(cb, _reintento) {
         const tarea = {
           id: obj.id, titulo: obj.titulo || f[1], materia: obj.materia || f[2], grado: obj.grado || f[3],
           vence: fechaLimpia(obj.vence || f[4]), intentos: Number(obj.intentos || f[5] || 1), tiempo: obj.tiempo || f[6],
-          desc: obj.desc || '', tipo: 'interactiva', creador: obj.creador || f[8],
-          puntos: Number(obj.puntos || f[7] || 0), preguntas: obj.preguntas || [],
+          desc: obj.desc || '', tipo: obj.tipo || 'interactiva', creador: obj.creador || f[8],
+          puntos: Number(obj.puntos || f[7] || 0), puntajeMax: Number(obj.puntajeMax || obj.puntos || f[7] || 5), preguntas: obj.preguntas || [],
           materialTexto: obj.materialTexto || '', materialUrl: obj.materialUrl || '',
           estado: 'pendiente', fecha: fechaLimpia(f[9]), cursoId: obj.cursoId || f[3] || obj.grado || '9A', app: false, remota: true
         };
