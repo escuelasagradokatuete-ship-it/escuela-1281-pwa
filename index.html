@@ -395,16 +395,8 @@ function cursosDesdeAlumnos_(){
 }
 cursosDesdeAlumnos_();
 
-const CUADERNILLOS_SEED = [
-  {id:1, grado:'6to Grado', materia:'Matemática', unidad:'Unidad 3 - Fracciones y decimales', titulo:'Cuadernillo MEC 6to - Matemática U3', pag:42, color:'#0F2A54'},
-  {id:2, grado:'6to Grado', materia:'Comunicación', unidad:'Unidad 2 - Lectura comprensiva', titulo:'Cuadernillo Lectura 6to - Textos narrativos', pag:36, color:'#1D4ED8'},
-  {id:3, grado:'3er Grado', materia:'Matemática', unidad:'Unidad 2 - Sumas y restas', titulo:'Cuadernillo 3er Grado - Números hasta 1000', pag:28, color:'#059669'},
-  {id:4, grado:'3er Grado', materia:'Ciencias Naturales', unidad:'Unidad 1 - Seres vivos', titulo:'Cuadernillo Ciencias 3ro - Plantas y animales', pag:30, color:'#0891B2'},
-  {id:5, grado:'1er Grado', materia:'Comunicación', unidad:'Unidad 1 - Vocales', titulo:'Cuadernillo 1er Grado - Lectoescritura inicial', pag:24, color:'#F59E0B'},
-  {id:6, grado:'5to Grado', materia:'Vida Social', unidad:'Unidad 2 - Historia del Paraguay', titulo:'Cuadernillo 5to - Historia y geografía', pag:38, color:'#7C3AED'},
-  {id:7, grado:'6to Grado', materia:'Guaraní', unidad:'Unidad 1 - Ñe\'ẽ', titulo:'Cuadernillo Guaraní 6to - Ñe\'ẽ guarani', pag:26, color:'#DB2777'},
-  {id:8, grado:'6to Grado', materia:'Ciencias Naturales', unidad:'Unidad 3 - Ecosistemas', titulo:'Cuadernillo 6to Ciencias - Ecosistemas del Paraguay', pag:40, color:'#0EA5E9'},
-];
+/* 🧹 v3.123: sin cuadernillos de ejemplo; se cargan por docentes/dirección en la nube. */
+const CUADERNILLOS_SEED = [];
 
 // ACTIVIDADES INTERACTIVAS - todo queda en la app
 /* 🧹 v3.56: fuera las tareas de EJEMPLO (Fracciones, El karai y el pombero, etc.).
@@ -421,11 +413,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3121';
+const APP_VERSION='2.4-v3123';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.121';
+const APP_VERSION_UI='v3.123';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -2858,7 +2850,7 @@ function navigate(v){
   const c=document.getElementById('appContent');
   if(v==='dashboard') c.innerHTML=renderDashboard();
   if(v==='asistencia') c.innerHTML=renderAsistencia();
-  if(v==='cuadernillos') c.innerHTML=renderCuadernillos();
+  if(v==='cuadernillos'){ c.innerHTML=renderCuadernillos(); try{ recAutoBajar(); }catch(e){} }
   if(v==='actividades') c.innerHTML=renderActividades();
   if(v==='cotejo'){ c.innerHTML=renderCotejo(); setTimeout(cotejoAutoCargar_, 50); }
   if(v==='notifs'){ c.innerHTML=renderNotifs(); try{ notifBajar_((ok,det)=>{if(ok&&currentView==='notifs')document.getElementById('appContent').innerHTML=renderNotifs();}); }catch(e){} }
@@ -2985,10 +2977,12 @@ function renderDashboard(){
         }).join('')}
       </div>
       <div>
-        <div class="card"><div class="card-title">📚 Mis cuadernillos</div><div class="card-sub">${currentUser.grado} — referencia directa en cada tarea</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-            ${CUADERNILLOS_SEED.filter(c=>c.grado===currentUser.grado).slice(0,4).map(c=>`<div class="cuad-card"><div class="cuad-cover" style="background:${c.color}">📄<span>${c.pag} pág</span></div><div class="cuad-body"><b>${c.titulo}</b><p>${c.unidad}</p><div class="cuad-actions"><button class="btn btn-primary" onclick="openCuadernillo(${c.id})">Abrir</button><button class="btn btn-ghost" onclick="toggleOffline(${c.id})">${isOffline(c.id)?'✅':'⬇️'}</button></div></div></div>`).join('')}
-          </div>
+        <div class="card"><div class="card-title">📚 Mis cuadernillos</div><div class="card-sub">${currentUser.grado} — material por materia</div>
+          ${(()=>{
+            const cs = cuadernillosLista_(currentUser.grado).slice(0,4);
+            if(!cs.length) return `<div style="padding:14px;text-align:center;font-size:12.5px;color:var(--muted);background:#F8FAFC;border-radius:10px">Todavía no hay cuadernillos cargados para ${currentUser.grado}.</div>`;
+            return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${cs.map(c=>`<div class="cuad-card"><div class="cuad-cover" style="background:${cuadColor_(c.materia)}">📄<span>PDF</span></div><div class="cuad-body"><b>${c.titulo}</b><p>${c.materia}${c.descripcion?' • '+c.descripcion:''}</p><div class="cuad-actions"><button class="btn btn-primary" onclick="openCuadernillo(${c.id})">Abrir</button><button class="btn btn-ghost" onclick="toggleOffline(${c.id})">${isOffline(c.id)?'✅':'⬇️'}</button></div></div></div>`).join('')}</div>`;
+          })()}
         </div>
         <div class="card" style="margin-top:14px"><div class="card-title">🏆 Mi progreso</div>
           <div style="display:flex;justify-content:space-between;margin:8px 0"><span style="font-size:13px">Tareas completadas</span><b>${entregas.length}/${acts.length}</b></div><div class="progress"><i style="width:${acts.length? (entregas.length/acts.length*100):0}%"></i></div>
@@ -3066,27 +3060,145 @@ function renderDashboard(){
   }
 }
 
-// CUADERNILLOS
+// CUADERNILLOS (v3.123: reales, sincronizados en la nube por grado y materia)
+function cuadColor_(materia){
+  const m=String(materia||'').toLowerCase();
+  if(m.includes('matem')) return '#0F2A54';
+  if(m.includes('lengua')||m.includes('castell')||m.includes('comunic')) return '#1D4ED8';
+  if(m.includes('guaran')) return '#DB2777';
+  if(m.includes('natur')||m.includes('biolog')) return '#059669';
+  if(m.includes('social')||m.includes('histor')||m.includes('geograf')) return '#7C3AED';
+  if(m.includes('físic')||m.includes('quím')) return '#0891B2';
+  return '#0EA5E9';
+}
+function cuadernillosLista_(gradoOpt){
+  const all = recStore().filter(r => r && r.estado !== 'borrado' && r.tipo === 'cuadernillo');
+  if(gradoOpt && gradoOpt !== 'Todos'){
+    return all.filter(r => !r.grado || r.grado === 'Todos' || r.grado === gradoOpt);
+  }
+  return all;
+}
+function cuadPuedeBorrar_(c){
+  if(!currentUser) return false;
+  if(currentUser.role === 'director') return true;
+  if(currentUser.role === 'docente') return String(c.autor||'') === String(currentUser.name||'');
+  return false;
+}
 function renderCuadernillos(){
   const isDoc=currentUser.role==='docente'||currentUser.role==='director';
+  const isDir=currentUser.role==='director';
   const gradoFiltro=(currentUser.role==='padre')? (currentUser.hijoGrado||filtroCuadGrado) : (currentUser.role==='estudiante'?currentUser.grado:filtroCuadGrado);
-  const list=CUADERNILLOS_SEED.filter(c=>{
-    const gOk=gradoFiltro==='Todos'?true:c.grado===gradoFiltro;
+  const todos = cuadernillosLista_();
+  const matsDisp = Array.from(new Set([].concat(
+    (typeof MATERIAS!=='undefined'?MATERIAS:[]),
+    todos.map(x=>x.materia).filter(Boolean)
+  ))).sort();
+  const list=todos.filter(c=>{
+    const gOk=gradoFiltro==='Todos'?true:(!c.grado||c.grado==='Todos'||c.grado===gradoFiltro);
     const mOk=filtroCuadMateria==='Todas'?true:c.materia===filtroCuadMateria;
-    const sOk=!filtroCuadSearch||c.titulo.toLowerCase().includes(filtroCuadSearch.toLowerCase())||c.unidad.toLowerCase().includes(filtroCuadSearch.toLowerCase());
+    const q=String(filtroCuadSearch||'').toLowerCase();
+    const sOk=!q||String(c.titulo||'').toLowerCase().includes(q)||String(c.descripcion||'').toLowerCase().includes(q)||String(c.materia||'').toLowerCase().includes(q);
     return gOk&&mOk&&sOk;
   });
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">📚 Cuadernillos MEC</div><div class="card-sub" style="margin:0">Referencia para crear tareas interactivas. Se vincula automáticamente.</div></div>${isDoc?`<button class="btn btn-primary" onclick="openUploadCuad()">⬆️ Subir PDF</button>`:''}</div>
-    <div class="filters" style="margin-top:14px"><div class="search"><span>🔍</span><input class="input" placeholder="Buscar unidad..." value="${filtroCuadSearch}" oninput="filtroCuadSearch=this.value; navigate('cuadernillos')"></div>
-      <select class="select" style="width:auto" onchange="filtroCuadGrado=this.value; navigate('cuadernillos')" ${currentUser.role==='estudiante'||currentUser.role==='padre'?'disabled':''}><option ${filtroCuadGrado==='Todos'?'selected':''}>Todos</option>${GRADOS.map(g=>`<option ${filtroCuadGrado===g?'selected':''}>${g}</option>`).join('')}</select>
-      <select class="select" style="width:auto" onchange="filtroCuadMateria=this.value; navigate('cuadernillos')"><option>Todas</option>${MATERIAS.map(m=>`<option ${filtroCuadMateria===m?'selected':''}>${m}</option>`).join('')}</select>
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">📚 Cuadernillos por materia</div><div class="card-sub" style="margin:0">${isDoc?'Subí el enlace del cuadernillo PDF para que los alumnos y padres lo abran desde cualquier celular.':'Cuadernillos digitales cargados por tus docentes y Dirección.'}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap">${isDoc?`<button class="btn btn-primary" onclick="openUploadCuad()">➕ Subir cuadernillo</button>`:''}${isDir?`<button class="btn btn-ghost" onclick="recBajarUI_Cuad()">⬇️ Traer</button>`:''}</div></div>
+    <div class="filters" style="margin-top:14px"><div class="search"><span>🔍</span><input class="input" placeholder="Buscar cuadernillo o materia..." value="${filtroCuadSearch}" oninput="filtroCuadSearch=this.value; refrescar('cuadernillos')"></div>
+      <select class="select" style="width:auto" onchange="filtroCuadGrado=this.value; refrescar('cuadernillos')" ${currentUser.role==='estudiante'||currentUser.role==='padre'?'disabled':''}><option ${filtroCuadGrado==='Todos'?'selected':''}>Todos</option>${GRADOS.map(g=>`<option ${filtroCuadGrado===g?'selected':''}>${g}</option>`).join('')}</select>
+      <select class="select" style="width:auto" onchange="filtroCuadMateria=this.value; refrescar('cuadernillos')"><option>Todas</option>${matsDisp.map(m=>`<option ${filtroCuadMateria===m?'selected':''}>${m}</option>`).join('')}</select>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px">${list.map(c=>`<div class="cuad-card"><div class="cuad-cover" style="background:${c.color}">📖<span>${c.pag} pág • PDF</span></div><div class="cuad-body"><span class="pill pill-blue" style="font-size:10px">${c.grado}</span> <span class="pill pill-gray" style="font-size:10px">${c.materia}</span><b style="margin-top:6px">${c.titulo}</b><p>${c.unidad}</p><div class="cuad-actions"><button class="btn btn-primary" onclick="openCuadernillo(${c.id})">👁️ Ver</button><button class="btn ${isOffline(c.id)?'btn-success':'btn-ghost'}" onclick="toggleOffline(${c.id})">${isOffline(c.id)?'✅ Offline':'⬇️ Guardar'}</button></div></div></div>`).join('')}</div></div>`;
+    ${list.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px;margin-top:12px">${list.map(c=>`<div class="cuad-card"><div class="cuad-cover" style="background:${cuadColor_(c.materia)}">📖<span>PDF</span></div><div class="cuad-body"><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="pill pill-blue" style="font-size:10px">${c.grado||'Todos'}</span><span class="pill pill-gray" style="font-size:10px">${c.materia||'General'}</span></div><b style="margin-top:6px">${c.titulo}</b><p>${c.descripcion||'Material de apoyo'}${c.autor?` • 👩‍🏫 ${c.autor}`:''}</p><div class="cuad-actions" style="flex-wrap:wrap"><button class="btn btn-primary" onclick="openCuadernillo(${c.id})">👁️ Ver</button><button class="btn ${isOffline(c.id)?'btn-success':'btn-ghost'}" onclick="toggleOffline(${c.id})">${isOffline(c.id)?'✅ Guardado':'⬇️ Guardar'}</button>${cuadPuedeBorrar_(c)?`<button class="btn btn-ghost" style="color:#B91C1C" title="Eliminar cuadernillo" onclick="eliminarCuadernillo(${c.id})">🗑️</button>`:''}</div></div></div>`).join('')}</div>`
+    :`<div style="text-align:center;padding:34px 12px;color:var(--muted)"><div style="font-size:42px;margin-bottom:8px">📚</div><b>${todos.length?'Ningún cuadernillo coincide con el filtro':'Todavía no hay cuadernillos cargados'}</b><div style="font-size:13px;margin-top:6px">${isDoc?'Tocá <b>➕ Subir cuadernillo</b> y pegá el enlace del PDF (Google Drive).':'Cuando tu docente o Dirección suba un cuadernillo, aparecerá acá.'}</div></div>`}
+  </div>`;
+}
+function recBajarUI_Cuad(){
+  toast('⬇️ Trayendo cuadernillos…');
+  recBajar((ok, det) => {
+    if (!ok) return toast('⚠️ ' + det);
+    toast(`⬇️ ${det.nuevos} nuevo(s) · ${det.actualizados} actualizado(s)`);
+    refrescar('cuadernillos');
+  });
 }
 function isOffline(id){ return loadStore('offlineCuads',[]).includes(id); }
-function toggleOffline(id){ let a=loadStore('offlineCuads',[]); a=a.includes(id)?a.filter(x=>x!==id):[...a,id]; saveStore('offlineCuads',a); toast(a.includes(id)?'✅ Guardado offline':'Quitada'); navigate('cuadernillos'); }
-function openCuadernillo(id){ const c=CUADERNILLOS_SEED.find(x=>x.id===id); openModal(`<div style="text-align:center"><div style="height:110px;background:${c.color};border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;color:white">📄</div><h3 style="margin:12px 0 4px">${c.titulo}</h3><p style="font-size:13px;color:var(--muted)">${c.grado} • ${c.materia} • ${c.unidad}</p><div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:10px;margin:10px 0;text-align:left;font-size:13px">📂 OneDrive /Cuadernillos/${c.grado}/${c.materia}/<br>✨ Vincule este cuadernillo al crear una tarea interactiva.</div><div style="display:flex;gap:8px"><button class="btn btn-primary" style="flex:1;justify-content:center" onclick="toast('Abriendo PDF...');closeModal()">Abrir PDF</button><button class="btn btn-ghost" onclick="toggleOffline(${c.id});closeModal()">Offline</button></div></div>`); }
-function openUploadCuad(){ openModal(`<h3>⬆️ Subir cuadernillo</h3><p style="font-size:13px;color:var(--muted)">Se guarda en OneDrive 1TB gratis.</p><label style="font-size:12px;font-weight:700">Grado</label><select class="select" style="margin:6px 0">${GRADOS.map(g=>`<option>${g}</option>`).join('')}</select><label style="font-size:12px;font-weight:700">Materia</label><select class="select" style="margin:6px 0">${MATERIAS.map(m=>`<option>${m}</option>`).join('')}</select><input class="input" placeholder="Título Unidad" style="margin:6px 0"><input type="file" class="input" style="margin:6px 0" accept=".pdf"><button class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center" onclick="toast('✅ Subido a SharePoint');closeModal()">Subir</button>`); }
+function toggleOffline(id){ let a=loadStore('offlineCuads',[]); a=a.includes(id)?a.filter(x=>x!==id):[...a,id]; saveStore('offlineCuads',a); toast(a.includes(id)?'✅ Guardado en favoritos':'Quitado'); refrescar('cuadernillos'); }
+function openCuadernillo(id){
+  const c=recStore().find(x=>String(x.id)===String(id));
+  if(!c) return toast('Cuadernillo no encontrado');
+  openModal(`<div style="text-align:center"><div style="height:100px;background:${cuadColor_(c.materia)};border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;color:white">📄</div><h3 style="margin:12px 0 4px">${c.titulo}</h3><p style="font-size:13px;color:var(--muted)">${c.grado||'Todos'} • ${c.materia||'General'}${c.descripcion?' • '+c.descripcion:''}</p>${c.autor?`<p style="font-size:12px;color:var(--muted)">Subido por: ${c.autor}</p>`:''}<div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-primary" style="flex:1;justify-content:center" onclick="if('${String(c.url||'').replace(/'/g,"\'")}').length){window.open('${String(c.url||'').replace(/'/g,"\'")}','_blank','noopener');}else{toast('Sin enlace');}closeModal()">📖 Abrir PDF</button><button class="btn btn-ghost" onclick="toggleOffline(${c.id});closeModal()">${isOffline(c.id)?'✅ Guardado':'⬇️ Guardar'}</button>${cuadPuedeBorrar_(c)?`<button class="btn btn-ghost" style="color:#B91C1C" onclick="closeModal();eliminarCuadernillo(${c.id})">🗑️</button>`:''}</div></div>`);
+}
+function cuadCambioGrado_(grado){
+  const sel=document.getElementById('cMat');
+  if(!sel) return;
+  const delG=(grado==='Todos')?MATERIAS_9NO:materiasDeGrado(grado);
+  const propias=(currentUser.role==='docente')?materiasDelDocente():[];
+  let mats=propias.filter(m=>delG.indexOf(m)>=0);
+  delG.forEach(m=>{if(mats.indexOf(m)<0)mats.push(m);});
+  if(!mats.length) mats=delG;
+  const act=sel.value;
+  sel.innerHTML=mats.map(m=>`<option ${m===act?'selected':''}>${m}</option>`).join('');
+}
+function openUploadCuad(){
+  const gradoDef=(currentUser.role==='docente'?asisGradoActual():(filtroCuadGrado!=='Todos'?filtroCuadGrado:'9no Grado'));
+  const delG=materiasDeGrado(gradoDef);
+  const propias=(currentUser.role==='docente')?materiasDelDocente():[];
+  let mats=propias.filter(m=>delG.indexOf(m)>=0);
+  delG.forEach(m=>{if(mats.indexOf(m)<0)mats.push(m);});
+  if(!mats.length) mats=delG.length?delG:MATERIAS_9NO.slice();
+  const gradosOpc=(currentUser.role==='docente' && Array.isArray(currentUser.docente&&currentUser.docente.grados) && currentUser.docente.grados.length)
+    ? currentUser.docente.grados : GRADOS.concat(['Todos']);
+  openModal(`<h3 style="margin:0 0 4px">➕ Subir cuadernillo</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Subí el PDF a Google Drive → <i>Compartir → Cualquiera con el enlace (lector)</i> → pegá el enlace acá.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label style="font-size:12px;font-weight:700">Grado</label>
+        <select id="cGrado" class="select" onchange="cuadCambioGrado_(this.value)" style="margin:4px 0 10px">${gradosOpc.map(g=>`<option ${g===gradoDef?'selected':''}>${g}</option>`).join('')}</select></div>
+      <div><label style="font-size:12px;font-weight:700">Materia</label>
+        <select id="cMat" class="select" style="margin:4px 0 10px">${mats.map(m=>`<option>${m}</option>`).join('')}</select></div>
+    </div>
+    <label style="font-size:12px;font-weight:700">Título del cuadernillo</label>
+    <input id="cTit" class="input" placeholder="Ej: Cuadernillo de Lengua — Unidad 1" style="margin:4px 0 10px">
+    <label style="font-size:12px;font-weight:700">Unidad o tema (opcional)</label>
+    <input id="cDesc" class="input" placeholder="Ej: Comprensión lectora y gramática" style="margin:4px 0 10px">
+    <label style="font-size:12px;font-weight:700">Enlace del PDF (Google Drive / URL)</label>
+    <input id="cUrl" class="input" placeholder="https://drive.google.com/file/d/..." inputmode="url" style="margin:4px 0 12px">
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="guardarCuadernillo_()">💾 Guardar y publicar</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+    </div>`);
+}
+function guardarCuadernillo_(){
+  const grado=document.getElementById('cGrado').value;
+  const materia=document.getElementById('cMat').value;
+  const titulo=(document.getElementById('cTit').value||'').trim();
+  const descripcion=(document.getElementById('cDesc').value||'').trim();
+  let url=(document.getElementById('cUrl').value||'').trim();
+  if(!titulo) return toast('Falta el título del cuadernillo');
+  if(!url) return toast('Falta el enlace del PDF');
+  if(!/^https?:\/\//i.test(url)) url='https://'+url;
+  const arr=recStore();
+  arr.unshift({
+    id: Date.now(), titulo, tipo: 'cuadernillo', materia, grado, url, descripcion,
+    autor: currentUser.name, fecha: new Date().toISOString().slice(0,10),
+    estado: 'activo', actualizado: new Date().toISOString()
+  });
+  guardarRecursos(arr);
+  recPendSet(true);
+  closeModal();
+  refrescar('cuadernillos');
+  toast('📚 Cuadernillo publicado');
+  if(navigator.onLine!==false) setTimeout(()=>{ recSubir(()=>{}, grado); }, 300);
+}
+function eliminarCuadernillo(id){
+  const arr=recStore();
+  const c=arr.find(x=>String(x.id)===String(id));
+  if(!c) return;
+  if(!cuadPuedeBorrar_(c)) return toast('🔒 Solo Dirección o quien lo subió puede eliminarlo');
+  if(!confirm('¿Eliminar el cuadernillo «'+c.titulo+'»?\n\nSe quitará para todos los usuarios.')) return;
+  c.estado='borrado';
+  c.actualizado=new Date().toISOString();
+  guardarRecursos(arr);
+  recPendSet(true);
+  refrescar('cuadernillos');
+  toast('🗑️ Cuadernillo eliminado');
+  if(navigator.onLine!==false) setTimeout(()=>{ recSubir(()=>{}, c.grado); }, 300);
+}
 
 // ACTIVIDADES - CORE INTERACTIVO
 function getAlumnoId(){ // unifica estudiante vs padre (padre actúa como hijo)
@@ -6221,10 +6333,10 @@ function padronCursoPull_(cursoObj,cb){
         ci=soloDig(f.cedula||f.ci||f.codigo); nom=String(f.nombre||''); cel=String(f.celPadre||f.cel||''); pin=String(f.pin||''); est=String(f.estado||'activo');
       }
       if(!ci) return;
+      const old=local.find(x=>soloDig(x.cedula)===ci);
       const reg={codigo:ci,cedula:ci,nombre:nom,grado:cursoObj.grado,turno:cursoObj.turno,seccion:cursoObj.seccion,
         curso:cursoObj.curso,pin:pinBonito(pin||ci.slice(-4)),estado:est.toLowerCase(),
-        celPadre:cel,verif:'',roster2027:usaAlum?'ALUMNOS':'COMUNICACION'};
-      const old=local.find(x=>soloDig(x.cedula)===ci);
+        celPadre:cel||(old&&old.celPadre)||'',verif:'',roster2027:usaAlum?'ALUMNOS':'COMUNICACION'};
       if(old){
         Object.assign(old,reg);
         actualizados++;
@@ -8053,7 +8165,7 @@ function puedeEditarRecurso(r) {
 
 /** Lo que ve cada rol. */
 function recursosVisibles() {
-  let arr = recStore().filter(r => r.estado !== 'borrado');
+  let arr = recStore().filter(r => r.estado !== 'borrado' && r.tipo !== 'cuadernillo');
   if (currentUser.role === 'docente') {
     // el docente ve todo el material de su grado, no solo el suyo
     const g = currentUser.grado || '9no Grado';
@@ -8619,9 +8731,13 @@ function recRegistro(r) {
     sep(r.url), sep(r.descripcion), sep(r.autor), sep(r.fecha), sep(r.estado || 'activo')].join('|');
 }
 
-function recSubir(cb) {
+function recSubir(cb, targetGrado) {
   cb = cb || function () { };
-  const url = alumnoApiUrl();
+  let url = alumnoApiUrl();
+  if (targetGrado && targetGrado !== 'Todos' && typeof tarUrlsDelGrado_ === 'function') {
+    const us = tarUrlsDelGrado_(targetGrado, '', '');
+    if (us && us.length) url = us[0];
+  }
   if (!url) return cb(false, 'La PWA no tiene configurado el enlace de la planilla');
   const arr = recStore();   // incluye los 'borrado': así la baja también llega a la planilla
   if (!arr.length) return cb(false, 'No hay recursos cargados');
@@ -8703,7 +8819,7 @@ function recAutoBajar() {
   if (navigator.onLine === false) return;
   if (window.__recBajando) return;
   window.__recBajando = true;
-  recBajar((ok) => { if (ok) { try { refrescar('recursos'); } catch (e) { } } });
+  recBajar((ok) => { if (ok) { try { refrescar('recursos'); refrescar('cuadernillos'); } catch (e) { } } });
 }
 
 /* ============================================================================
