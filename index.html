@@ -33,7 +33,7 @@ a{color:var(--blue);text-decoration:none}
 .chip{font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);color:white}
 .btn-install{background:#F59E0B;color:#0F2A54;border:none;padding:8px 14px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer}
 .shell{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:260px 1fr;gap:20px;padding:20px 16px}
-@media(max-width:960px){.shell{grid-template-columns:1fr;padding:12px}.sidebar{display:none}.mobile-nav{display:flex!important}}
+@media(max-width:960px){.shell{grid-template-columns:1fr;padding:12px 12px 104px!important}.sidebar{display:none}.mobile-nav{display:flex!important}}
 .sidebar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;position:sticky;top:76px;height:fit-content}
 .menu-label{font-size:11px;font-weight:700;letter-spacing:0.8px;color:var(--muted);margin:14px 0 8px;text-transform:uppercase}
 .menu-btn{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid transparent;background:transparent;text-align:left;font-size:14px;font-weight:600;color:#334155;cursor:pointer;transition:0.15s}
@@ -413,11 +413,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3127';
+const APP_VERSION='2.4-v3129';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.127';
+const APP_VERSION_UI='v3.129';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3128' && _prevVer !== '2.4-v3127' && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -13108,6 +13108,47 @@ function cotejoCambiarMateria_(mat){
   cotejoAutoCargar_();
 }
 
+const COTEJO_INSTITUCIONAL_10 = [
+  'Asiste regularmente a clases y respeta los horarios establecidos por la institución.',
+  'Se presenta con el uniforme reglamentario y en adecuadas condiciones de higiene personal.',
+  'Cumple oportunamente con las tareas, trabajos prácticos y demás responsabilidades académicas.',
+  'Participa activamente en las actividades académicas, culturales, deportivas y formativas de la institución.',
+  'Demuestra respeto hacia directivos, docentes, funcionarios y compañeros.',
+  'Cumple las normas de convivencia institucional y las disposiciones de directivos y docentes.',
+  'Cuida y conserva la infraestructura, el mobiliario, los materiales didácticos y demás bienes institucionales.',
+  'Utiliza responsablemente los dispositivos tecnológicos y los recursos digitales con fines educativos.',
+  'Mantiene una convivencia pacífica, evitando actos de violencia, discriminación, acoso escolar y ciberacoso.',
+  'Contribuye al mantenimiento del orden, el respeto y la inclusión dentro de la comunidad educativa.'
+];
+
+function cotejoInstitucional_(){
+  if(!__cot.slots.length){
+    return toast('⚠️ Primero conectá una planilla con actividades disponibles');
+  }
+  const existente = (__cot.listas || []).find(l =>
+    String(l.id || '').indexOf('cot_institucional_') === 0 ||
+    String(l.titulo || '').toLowerCase().indexOf('lista de cotejo institucional') >= 0
+  );
+  if(existente){
+    return cotejoAbrirLista_(existente.id);
+  }
+  const libre = __cot.slots.find(s => !s.conDatos && !s.maxPt) || __cot.slots[0];
+  const hoy = new Date().toISOString().slice(0, 10);
+  const matSlug = String(__cot.materia || 'general').toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 24);
+  __cot.editando = {
+    id: 'cot_institucional_' + matSlug,
+    esNueva: true,
+    esInstitucional: true,
+    titulo: 'Lista de Cotejo Institucional',
+    fecha: hoy,
+    slotId: libre ? libre.id : '',
+    indicadores: COTEJO_INSTITUCIONAL_10.slice(),
+    resultados: {},
+    filtro: ''
+  };
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
 function cotejoNuevaLista_(){
   if(!__cot.slots.length){
     return toast('⚠️ Primero conectá una planilla con actividades disponibles');
@@ -13381,7 +13422,7 @@ function renderCotejo(){
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-ghost" onclick="cotejoAutoCargar_(true)" ${__cot.cargando?'disabled':''}>🔄 Actualizar</button>
-          ${!__cot.editando ? `<button class="btn btn-primary" onclick="cotejoNuevaLista_()" ${(!__cot.url||__cot.cargando)?'disabled':''}>➕ Nueva Lista de Cotejo</button>` : ''}
+          ${!__cot.editando ? `<button class="btn btn-success" onclick="cotejoInstitucional_()" ${(!__cot.url||__cot.cargando)?'disabled':''}>🏫 Lista Institucional (10 pts)</button><button class="btn btn-primary" onclick="cotejoNuevaLista_()" ${(!__cot.url||__cot.cargando)?'disabled':''}>➕ Nueva Lista de Cotejo</button>` : ''}
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px">
@@ -13449,8 +13490,9 @@ function renderCotejo(){
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
           <h3 style="margin:0">${ed.esNueva ? '➕ Nueva Lista de Cotejo' : '✏️ Editando Lista de Cotejo'} · ${cotejoEsc_(__cot.hoja || __cot.materia)}</h3>
-          <div style="display:flex;gap:8px">
-            <button class="btn btn-ghost" onclick="cotejoImprimir_()">🖨️ Imprimir / PDF</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="cotejoGuardarYEnviar_()" ${__cot.guardando?'disabled':''}>${__cot.guardando ? '⏳ Guardando...' : '💾 Guardar y sumar'}</button>
+            <button class="btn btn-ghost" onclick="cotejoImprimir_()">🖨️ PDF</button>
             <button class="btn btn-ghost" onclick="cotejoCerrarEditor_()">← Volver</button>
           </div>
         </div>
@@ -13492,7 +13534,7 @@ function renderCotejo(){
           ${filasAl || '<div style="padding:18px;text-align:center;color:var(--muted)">No hay estudiantes para mostrar.</div>'}
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;margin-bottom:18px;flex-wrap:wrap">
           <button class="btn btn-ghost" onclick="cotejoCerrarEditor_()">Cancelar</button>
           <button class="btn btn-primary" onclick="cotejoGuardarYEnviar_()" ${__cot.guardando?'disabled':''}>
             ${__cot.guardando ? '⏳ Guardando en planilla...' : '💾 Guardar y sumar en la planilla'}
