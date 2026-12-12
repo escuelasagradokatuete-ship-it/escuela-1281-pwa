@@ -413,11 +413,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v3129';
+const APP_VERSION='2.4-v3130';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.129';
+const APP_VERSION_UI='v3.130';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3128' && _prevVer !== '2.4-v3127' && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3129' && _prevVer !== '2.4-v3128' && _prevVer !== '2.4-v3127' && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -13009,15 +13009,21 @@ function cotejoCursosDisponibles_(){
 }
 
 function cotejoMateriasParaCurso_(curso){
+  const g = (curso && curso.grado) || '7mo Grado';
+  const delGrado = (typeof materiasDeGrado === 'function') ? (materiasDeGrado(g) || []) : [];
   if(currentUser && currentUser.role === 'docente'){
     const mias = (typeof materiasDelDocente === 'function') ? materiasDelDocente() : [];
+    if(delGrado.length){
+      const coinc = mias.filter(m => delGrado.indexOf(m) >= 0);
+      if(coinc.length){
+        const resto = delGrado.filter(m => coinc.indexOf(m) < 0);
+        return coinc.concat(resto);
+      }
+      return delGrado;
+    }
     if(mias && mias.length) return mias;
   }
-  const g = (curso && curso.grado) || '7mo Grado';
-  if(typeof materiasDeGrado === 'function'){
-    const m = materiasDeGrado(g);
-    if(m && m.length) return m;
-  }
+  if(delGrado.length) return delGrado;
   return ['LENGUA Y LITERATURA CASTELLANA'];
 }
 
