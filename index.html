@@ -415,7 +415,7 @@ function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
 const APP_VERSION='2.4-v3130';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.132';
+const APP_VERSION_UI='v3.133';
 const _prevVer = localStorage.getItem('app_version') || '';
 if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3129' && _prevVer !== '2.4-v3128' && _prevVer !== '2.4-v3127' && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
@@ -2935,7 +2935,7 @@ function renderDashboard(){
     return `<div class="kpis"><div class="kpi blue"><span>${__esSoloDoc ? 'Mis alumnos' : 'Alumnos en el padrón'}</span><b>${__al}</b><small>${__esSoloDoc ? 'en tus cursos asignados' : 'datos reales, no de ejemplo'}</small></div><div class="kpi green"><span>${__esSoloDoc ? 'Mis cursos' : 'Cursos activos'}</span><b>${__cursosVis.length}</b><small>${__cursosTxt}</small></div><div class="kpi amber"><span>Tareas publicadas</span><b>${__acts.length}</b><small>${__acts.filter(a=>a.tipo==='interactiva').length} interactivas</small></div><div class="kpi navy"><span>Entregas recibidas</span><b>${__entr.length}</b><small>con corrección automática</small></div></div>
     <div class="grid2">
       <div class="card"><div class="card-title">✨ Tareas interactivas activas</div><div class="card-sub">Todo se hace dentro de la app — cero papeles</div>
-        ${__acts.slice(0,4).map(a=>`<div class="list-item" style="cursor:pointer" onclick="navigate('actividades')"><span style="font-size:22px">${a.tipo==='interactiva'?'✨':'📝'}</span><div style="flex:1"><b style="font-size:13px">${a.titulo}</b><br><span style="font-size:11px" class="pill ${a.tipo==='interactiva'?'pill-green':'pill-gray'}">${a.tipo==='interactiva'?'INTERACTIVA':'TRADICIONAL'}</span> <span style="font-size:11px;color:var(--muted)">${a.grado} • ${a.materia} • vence ${a.vence}</span><div class="progress" style="margin-top:6px"><i style="width:${(()=>{const tot=ALUMNOS_SEED.filter(x=>x.cursoId===a.cursoId).length||1;return Math.min(100,Math.round(loadStore('entregasInteractivas',[]).filter(e=>e.tareaId===a.id).length/tot*100));})()}%"></i></div></div><span class="pill pill-blue">${(function(){const tot=ALUMNOS_SEED.filter(x=>x.cursoId===a.cursoId).length;return loadStore('entregasInteractivas',[]).filter(e=>e.tareaId===a.id).length+'/'+(tot||'—');})()}</span></div>`).join('')}
+        ${__acts.slice(0,4).map(a=>`<div class="list-item" style="cursor:pointer" onclick="navigate('actividades')"><span style="font-size:22px">${a.tipo==='interactiva'?'✨':'📝'}</span><div style="flex:1"><b style="font-size:13px">${a.titulo}</b><br><span style="font-size:11px" class="pill ${a.tipo==='interactiva'?'pill-green':'pill-gray'}">${a.tipo==='interactiva'?'INTERACTIVA':'TRADICIONAL'}</span> <span style="font-size:11px;color:var(--muted)">${a.grado}${a.turno?' ('+(String(a.turno).indexOf('Tarde')>=0?'Tarde':'Mañana')+')':''} • ${a.materia} • vence ${a.vence}</span><div class="progress" style="margin-top:6px"><i style="width:${(()=>{const tot=ALUMNOS_SEED.filter(x=>x.cursoId===a.cursoId).length||1;return Math.min(100,Math.round(loadStore('entregasInteractivas',[]).filter(e=>e.tareaId===a.id).length/tot*100));})()}%"></i></div></div><span class="pill pill-blue">${(function(){const tot=ALUMNOS_SEED.filter(x=>x.cursoId===a.cursoId).length;return loadStore('entregasInteractivas',[]).filter(e=>e.tareaId===a.id).length+'/'+(tot||'—');})()}</span></div>`).join('')}
         <button class="btn btn-primary" style="width:100%;margin-top:8px;justify-content:center" onclick="navigate('actividades')">＋ Crear tarea interactiva</button>
       </div>
       <div>
@@ -3223,7 +3223,7 @@ function renderActividades(){
   const isDoc=currentUser.role==='docente'||currentUser.role==='director';
   const isPadre=currentUser.role==='padre';
   const _borr = (typeof tarBorradasList_==='function') ? tarBorradasList_() : []; let acts=loadStore('actividades',[]).filter(a=>String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO' && _borr.indexOf(String(a.id))<0);
-  if(!isDoc) acts=acts.filter(a=>a.grado===(currentUser.grado||currentUser.hijoGrado));
+  if(!isDoc) acts=acts.filter(a=>a.grado===(currentUser.grado||currentUser.hijoGrado) && (!a.turno || !(currentUser.turno||currentUser.hijoTurno) || String(a.turno)===String(currentUser.turno||currentUser.hijoTurno)));
   // 👩‍🏫 el docente ve y crea SOLO en sus materias
   if(currentUser.role==='docente') acts=acts.filter(a=>docenteDicta(a.materia) || String(a.creador||'')===String(currentUser.name||''));
   const actsBase_ = acts.slice();
@@ -3527,9 +3527,13 @@ function openCrearTradicional_(){
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
       <div><label style="font-size:12px;font-weight:700">Grado</label>
         <select id="tTradGrado" class="select" onchange="tradCambioGrado_(this.value)" style="margin:4px 0 10px">${GRADOS.map(g=>`<option ${g===gradoIni?'selected':''}>${g}</option>`).join('')}</select></div>
-      <div><label style="font-size:12px;font-weight:700">Materia</label>
-        <select id="tTradMat" class="select" style="margin:4px 0 10px">${matsOk.map(m=>`<option>${m}</option>`).join('')}</select></div>
+      <div><label style="font-size:12px;font-weight:700">Turno</label>
+        <select id="tTradTurno" class="select" style="margin:4px 0 10px">
+          ${((tIni)=>[['Mañana (TM)','Solo Mañana'],['Tarde (TT)','Solo Tarde'],['','Ambos turnos']].map(o=>`<option value="${o[0]}" ${o[0]===tIni?'selected':''}>${o[1]}</option>`).join(''))((currentUser.role==='docente' && typeof asisTurnoActual==='function') ? (asisTurnoActual()||'') : '')}
+        </select></div>
     </div>
+    <div><label style="font-size:12px;font-weight:700">Materia</label>
+      <select id="tTradMat" class="select" style="margin:4px 0 10px">${matsOk.map(m=>`<option>${m}</option>`).join('')}</select></div>
     <label style="font-size:12px;font-weight:700">Título de la tarea</label>
     <input id="tTradTit" class="input" placeholder="Ej: Ejercicios de análisis sintáctico — Pág. 42" style="margin:4px 0 10px">
     <label style="font-size:12px;font-weight:700">Consigna / Qué debe hacer en su cuaderno</label>
@@ -3559,6 +3563,7 @@ function tradCambioGrado_(grado){
 
 function guardarTradicional_(){
   const grado = document.getElementById('tTradGrado').value;
+  const turno = (document.getElementById('tTradTurno') || {}).value || '';
   const materia = document.getElementById('tTradMat').value;
   const titulo = (document.getElementById('tTradTit').value || '').trim();
   const desc = (document.getElementById('tTradDesc').value || '').trim();
@@ -3571,6 +3576,7 @@ function guardarTradicional_(){
     tipo: 'tradicional',
     materia,
     grado,
+    turno,
     cursoId: (typeof cursoActivoId === 'function' ? cursoActivoId() : ''),
     vence,
     tiempo: 'Cuaderno',
@@ -4309,8 +4315,9 @@ function marcarBreve(tareaId, alumnoId, preguntaId, valor) {
 function openCrearInteractiva() {
   const mats = currentUser.role === 'docente' ? materiasDelDocente() : MATERIAS_9NO;
   const gradoIni = (currentUser.role === 'docente' && asisGradoActual()) ? asisGradoActual() : '9no Grado';
+  const turnoIni = (currentUser.role === 'docente' && typeof asisTurnoActual === 'function') ? (asisTurnoActual() || '') : '';
   window.__b = {
-    titulo: '', materia: mats[0] || 'MATEMATICA', grado: gradoIni,
+    titulo: '', materia: mats[0] || 'MATEMATICA', grado: gradoIni, turno: turnoIni,
     tiempo: '20 min', intentos: 2, desc: '', materialTexto: '', materialUrl: '', items: [],
     vence: new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
   };
@@ -4367,6 +4374,9 @@ function renderBuilder() {
         <select class="select" onchange="setBGrado(this.value)" style="margin:4px 0 10px">
           ${GRADOS.map(g => `<option ${g === b.grado ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
     </div>
+    <div><label style="font-size:12px;font-weight:700">Turno</label>
+      <select class="select" onchange="setB('turno',this.value)" style="margin:4px 0 10px">
+        ${[['Mañana (TM)','Solo Mañana'],['Tarde (TT)','Solo Tarde'],['','Ambos turnos']].map(o => `<option value="${o[0]}" ${o[0] === (b.turno || '') ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
       <div><label style="font-size:12px;font-weight:700">Tiempo</label>
@@ -4542,7 +4552,7 @@ function publicarTarea() {
   const acts = loadStore('actividades', []);
   const totalPts = items.reduce((s, x) => s + x.puntos, 0);
   acts.unshift({
-    id: Date.now(), titulo: b.titulo.trim(), materia: b.materia, grado: b.grado,
+    id: Date.now(), titulo: b.titulo.trim(), materia: b.materia, grado: b.grado, turno: b.turno || '',
     cursoId: (typeof asisEtiquetaActual === 'function' ? asisEtiquetaActual() : b.grado) || '9A', vence: b.vence, estado: 'pendiente', creador: currentUser.name,
     desc: b.desc || `Tarea interactiva de ${b.materia}. ${items.length} ítems. Corrección automática.`,
     tipo: 'interactiva', intentos: b.intentos, tiempo: b.tiempo, preguntas: items, puntos: totalPts,
@@ -9257,7 +9267,7 @@ function tarPendSet(v) { saveStore('tar_pend', !!v); }
 
 function tareaRegistro(t) {
   const json = encodeURIComponent(JSON.stringify({
-    id: t.id, titulo: t.titulo, materia: t.materia, grado: t.grado, vence: t.vence,
+    id: t.id, titulo: t.titulo, materia: t.materia, grado: t.grado, turno: t.turno || '', vence: t.vence,
     intentos: t.intentos, tiempo: t.tiempo, desc: t.desc, tipo: t.tipo,
     creador: t.creador, puntos: t.puntos, puntajeMax: t.puntajeMax || t.puntos || 5, preguntas: t.preguntas || [],
     materialTexto: t.materialTexto || '', materialUrl: t.materialUrl || ''
@@ -9284,10 +9294,12 @@ function tarSubir(cb) {
   const porUrl = {};
   acts.forEach((a, idx) => {
     let urls = [];
-    if (a.grado && a.grado === asisGradoActual()) {
+    if (a.turno && a.grado) {
+      urls = tarUrlsDelGrado_(a.grado, a.turno, '');
+    } else if (a.grado && a.grado === asisGradoActual() && asisTurnoActual()) {
       urls = tarUrlsDelGrado_(a.grado, asisTurnoActual(), asisSeccionActual());
     }
-    if (!urls.length && a.grado) urls = tarUrlsDelGrado_(a.grado, '', '');
+    if (!urls.length && a.grado) urls = tarUrlsDelGrado_(a.grado, a.turno || '', '');
     if (!urls.length) urls = tarUrlsDelGrado_(asisGradoActual(), asisTurnoActual(), asisSeccionActual());
     urls.forEach(u => {
       if (!u) return;
