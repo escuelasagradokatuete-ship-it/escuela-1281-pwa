@@ -33,7 +33,7 @@ a{color:var(--blue);text-decoration:none}
 .chip{font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);color:white}
 .btn-install{background:#F59E0B;color:#0F2A54;border:none;padding:8px 14px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer}
 .shell{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:260px 1fr;gap:20px;padding:20px 16px}
-@media(max-width:960px){.shell{grid-template-columns:1fr;padding:12px}.sidebar{display:none}.mobile-nav{display:flex!important}}
+@media(max-width:960px){.shell{grid-template-columns:1fr;padding:12px 12px 104px!important}.sidebar{display:none}.mobile-nav{display:flex!important}}
 .sidebar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;position:sticky;top:76px;height:fit-content}
 .menu-label{font-size:11px;font-weight:700;letter-spacing:0.8px;color:var(--muted);margin:14px 0 8px;text-transform:uppercase}
 .menu-btn{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid transparent;background:transparent;text-align:left;font-size:14px;font-weight:600;color:#334155;cursor:pointer;transition:0.15s}
@@ -395,16 +395,8 @@ function cursosDesdeAlumnos_(){
 }
 cursosDesdeAlumnos_();
 
-const CUADERNILLOS_SEED = [
-  {id:1, grado:'6to Grado', materia:'Matemática', unidad:'Unidad 3 - Fracciones y decimales', titulo:'Cuadernillo MEC 6to - Matemática U3', pag:42, color:'#0F2A54'},
-  {id:2, grado:'6to Grado', materia:'Comunicación', unidad:'Unidad 2 - Lectura comprensiva', titulo:'Cuadernillo Lectura 6to - Textos narrativos', pag:36, color:'#1D4ED8'},
-  {id:3, grado:'3er Grado', materia:'Matemática', unidad:'Unidad 2 - Sumas y restas', titulo:'Cuadernillo 3er Grado - Números hasta 1000', pag:28, color:'#059669'},
-  {id:4, grado:'3er Grado', materia:'Ciencias Naturales', unidad:'Unidad 1 - Seres vivos', titulo:'Cuadernillo Ciencias 3ro - Plantas y animales', pag:30, color:'#0891B2'},
-  {id:5, grado:'1er Grado', materia:'Comunicación', unidad:'Unidad 1 - Vocales', titulo:'Cuadernillo 1er Grado - Lectoescritura inicial', pag:24, color:'#F59E0B'},
-  {id:6, grado:'5to Grado', materia:'Vida Social', unidad:'Unidad 2 - Historia del Paraguay', titulo:'Cuadernillo 5to - Historia y geografía', pag:38, color:'#7C3AED'},
-  {id:7, grado:'6to Grado', materia:'Guaraní', unidad:'Unidad 1 - Ñe\'ẽ', titulo:'Cuadernillo Guaraní 6to - Ñe\'ẽ guarani', pag:26, color:'#DB2777'},
-  {id:8, grado:'6to Grado', materia:'Ciencias Naturales', unidad:'Unidad 3 - Ecosistemas', titulo:'Cuadernillo 6to Ciencias - Ecosistemas del Paraguay', pag:40, color:'#0EA5E9'},
-];
+/* 🧹 v3.123: sin cuadernillos de ejemplo; se cargan por docentes/dirección en la nube. */
+const CUADERNILLOS_SEED = [];
 
 // ACTIVIDADES INTERACTIVAS - todo queda en la app
 /* 🧹 v3.56: fuera las tareas de EJEMPLO (Fracciones, El karai y el pombero, etc.).
@@ -421,11 +413,11 @@ window.__setTask=function(t,a){doingTask=t;answers=a||{};};window.__getAnswers=f
 function saveStore(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb }catch{return fb} }
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
-const APP_VERSION='2.4-v397';
+const APP_VERSION='2.4-v3129';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.97';
+const APP_VERSION_UI='v3.129';
 const _prevVer = localStorage.getItem('app_version') || '';
-if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
+if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3128' && _prevVer !== '2.4-v3127' && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
   try{
     const _al = JSON.parse(localStorage.getItem('adm_alumnos') || '[]');
@@ -440,6 +432,15 @@ if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395
     localStorage.setItem('adm_movimientos', JSON.stringify([]));
     localStorage.removeItem('asis9_v1');
   }catch(e){}
+  if(_prevVer && _prevVer !== APP_VERSION){
+    try{
+      localStorage.setItem('tar_pend', 'true');
+      const _ents = JSON.parse(localStorage.getItem('entregasInteractivas') || '[]');
+      if(Array.isArray(_ents) && _ents.length){
+        localStorage.setItem('ent_pend', JSON.stringify(_ents.map(e => String(e.tareaId)+'|'+String(e.alumnoId))));
+      }
+    }catch(e){}
+  }
   localStorage.setItem('app_version', APP_VERSION);
   console.log('Actualizado a',APP_VERSION);
 }
@@ -1118,6 +1119,7 @@ function logout(){
   try { toast('👋 Sesión cerrada'); } catch (e) { }
 }
 function startApp(){
+  try{ if(navigator.onLine!==false && typeof cursosCentralPull_==='function'){ setTimeout(()=>cursosCentralPull_(()=>{ try{ if(typeof tareasAutoSync==='function') tareasAutoSync(); }catch(e){} }), 800); } }catch(e){}
   window.__jusSync = null;
   try { guardarSesion(); } catch (e) { }
   try { pushReintentarPendiente(); } catch (e) { }
@@ -1131,7 +1133,7 @@ function startApp(){
   if(chip) chip.textContent=(currentUser.role==='docente'?'👩‍🏫 ':currentUser.role==='director'?'🏫 ':(currentUser.role==='estudiante'?'🎒 ':'👪 '))+currentUser.name.split(' ')[0];
   try{ buildSidebar(); navigate('dashboard'); }catch(e){ console.error('buildSidebar error',e); alert(e.message); }
   // 📢 docente: avisos de Dirección + notificaciones en el celular
-  try{ if(currentUser && (currentUser.role==='docente'||currentUser.role==='director')){ pushIniciar(); } }catch(e){}
+  try{ if(currentUser){ pushIniciar(); accRegistrarIngreso_(); } }catch(e){}
   try{ if(currentUser && currentUser.role==='docente'){ comAutoSync(); } }catch(e){}
   // 🌐 v3.97: sincronizar lista central de cursos para todos los usuarios
   try{
@@ -1911,17 +1913,164 @@ function mostrarAlertaComunicado(c, cantidad) {
 }
 
 /* ---------------- 🔔 NOTIFICACIONES EN EL CELULAR (OneSignal) -------- */
-function pushIniciar() {
-  const url = comUrl();
-  if (!url) return;
-  if (!currentUser || (currentUser.role !== 'docente' && currentUser.role !== 'director')) return;
-  jsonpCall(url, { pushinfo: '1' }, (res) => {
-    if (!res || !res.ok || !res.appid) {
-      window.__pushListo = false;
+function pushIdentidad_() {
+  if (!currentUser) return { extId: '', tags: {} };
+  const rol = currentUser.role || '';
+  if (rol === 'docente' || rol === 'director') {
+    return { extId: comMiCorreo(), tags: { rol: rol, escuela: '1281' } };
+  }
+  const ci = String(currentUser.hijoCi || currentUser.ci || currentUser.codigo || '').replace(/\D/g, '');
+  const g = String(currentUser.hijoGrado || currentUser.grado || '').trim();
+  const t = String(currentUser.hijoTurno || currentUser.turno || '').trim();
+  const s = String(currentUser.hijoSeccion || currentUser.seccion || 'A').trim().toUpperCase();
+  const cKey = (typeof notasApiKey_ === 'function' && g) ? notasApiKey_(g, t, s) : g;
+  return {
+    extId: ci ? ('fam_' + ci) : '',
+    tags: { rol: 'familia', rol_detalle: rol, curso: cKey || '', escuela: '1281' }
+  };
+}
+
+function pushAnotarFamilia_() {
+  try {
+    if (!currentUser || (currentUser.role !== 'padre' && currentUser.role !== 'estudiante')) return;
+    const url = (typeof cursosApiUrl_ === 'function' ? cursosApiUrl_() : '');
+    if (!url) return;
+    const ced = String(currentUser.hijoCi || currentUser.ci || currentUser.codigo || '').replace(/\D/g, '');
+    if (!ced) return;
+    const nom = currentUser.role === 'padre'
+      ? ((currentUser.hijo || '') + ' (Padre/Madre: ' + (currentUser.name || '') + ')')
+      : String(currentUser.name || '');
+    const g = String(currentUser.hijoGrado || currentUser.grado || '').trim();
+    const t = String(currentUser.hijoTurno || currentUser.turno || '').trim();
+    const s = String(currentUser.hijoSeccion || currentUser.seccion || 'A').trim().toUpperCase();
+    const cKey = (typeof notasApiKey_ === 'function' && g) ? notasApiKey_(g, t, s) : g;
+    jsonpCall(url, {
+      pushfamsub: '1',
+      cedula: ced,
+      rol: currentUser.role,
+      nombre: nom,
+      curso: cKey || '',
+      disp: (navigator.userAgent || '').slice(0, 80)
+    }, () => {}, { timeout: 20000 });
+  } catch (e) {}
+}
+
+function pushCargarFamilias_() {
+  const caja = document.getElementById('pushFamiliasLista');
+  if (!caja) return;
+  const url = (typeof cursosApiUrl_ === 'function' ? cursosApiUrl_() : '');
+  if (!url) { caja.innerHTML = ''; return; }
+  jsonpCall(url, { pushfamlist: '1' }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if (!r || !r.ok) {
+      caja.innerHTML = '<span style="color:#64748B;font-size:11.5px">👪 Familias y alumnos suscriptos: no se pudo leer (actualizá CURSOS_1281).</span>';
       return;
     }
-    window.__onesignalAppId = res.appid;
-    pushCargarSDK(res.appid);
+    const filas = r.filas || [];
+    if (!filas.length) {
+      caja.innerHTML = '<div style="font-size:12px;color:#64748B;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:9px">👪 <b>Familias y alumnos suscriptos: 0</b> — todavía ninguna familia tocó «🔔 Activar avisos».</div>';
+      return;
+    }
+    caja.innerHTML = '<div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:10px;max-height:200px;overflow:auto">' +
+      '<b style="color:#166534;font-size:12px">👪 Familias y alumnos suscriptos: ' + filas.length + '</b>' +
+      filas.map(f => `<div style="padding:5px 0;border-top:1px solid #DCFCE7;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <b style="color:#0F172A;font-size:12px">${f.nombre || ('CI ' + f.cedula)}</b>
+        <span style="color:#475569;font-size:11px">${f.rol === 'estudiante' ? '🎒 Alumno' : '👪 Padre/Madre'} · CI ${f.cedula} · ${f.curso || '—'} · ${f.actualizado || ''}</span>
+      </div>`).join('') + '</div>';
+  }, { timeout: 20000 });
+}
+
+function accRegistrarIngreso_() {
+  try {
+    if (!currentUser || (currentUser.role !== 'padre' && currentUser.role !== 'estudiante')) return;
+    const url = (typeof cursosApiUrl_ === 'function' ? cursosApiUrl_() : '');
+    if (!url || navigator.onLine === false) return;
+    const ced = String(currentUser.hijoCi || currentUser.ci || currentUser.codigo || '').replace(/\D/g, '');
+    if (!ced) return;
+    const k = 'acc_ts_' + currentUser.role + '_' + ced;
+    const prev = parseInt(sessionStorage.getItem(k) || '0', 10);
+    if (prev && (Date.now() - prev) < 600000) return;
+    sessionStorage.setItem(k, String(Date.now()));
+    const nom = currentUser.role === 'padre'
+      ? ((currentUser.hijo || '') + ' (Padre/Madre: ' + (currentUser.name || '') + ')')
+      : String(currentUser.name || '');
+    const g = String(currentUser.hijoGrado || currentUser.grado || '').trim();
+    const t = String(currentUser.hijoTurno || currentUser.turno || '').trim();
+    const s = String(currentUser.hijoSeccion || currentUser.seccion || 'A').trim().toUpperCase();
+    const cKey = (typeof notasApiKey_ === 'function' && g) ? notasApiKey_(g, t, s) : g;
+    jsonpCall(url, {
+      acclog: '1',
+      cedula: ced,
+      rol: currentUser.role,
+      nombre: nom,
+      curso: cKey || '',
+      disp: (navigator.userAgent || '').slice(0, 80)
+    }, () => {}, { timeout: 20000 });
+  } catch (e) {}
+}
+
+function accCargarIngresos_() {
+  const caja = document.getElementById('accFamiliasLista');
+  if (!caja) return;
+  const url = (typeof cursosApiUrl_ === 'function' ? cursosApiUrl_() : '');
+  if (!url) { caja.innerHTML = ''; return; }
+  jsonpCall(url, { acclist: '1' }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if (!r || !r.ok) {
+      caja.innerHTML = '<span style="color:#64748B;font-size:11.5px">📊 Ingresos a la app: no se pudo leer (actualizá CURSOS_1281).</span>';
+      return;
+    }
+    const filas = r.filas || [];
+    if (!filas.length) {
+      caja.innerHTML = '<div style="font-size:12px;color:#64748B;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:9px">📊 <b>Ingresos registrados (padres/alumnos): 0</b> — aparecerán apenas entren con su cédula y PIN.</div>';
+      return;
+    }
+    caja.innerHTML = '<div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:10px;max-height:200px;overflow:auto">' +
+      '<b style="color:#1E3A8A;font-size:12px">📊 Padres y alumnos que ingresaron a la app: ' + filas.length + '</b>' +
+      filas.map(f => `<div style="padding:5px 0;border-top:1px solid #DBEAFE;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <b style="color:#0F172A;font-size:12px">${f.nombre || ('CI ' + f.cedula)}</b>
+        <span style="color:#475569;font-size:11px">${f.rol === 'estudiante' ? '🎒 Alumno' : '👪 Padre/Madre'} · CI ${f.cedula} · ${f.curso || '—'} · ${f.ingresos || 1} vez/veces · ${f.ultimo || ''}</span>
+      </div>`).join('') + '</div>';
+  }, { timeout: 20000 });
+}
+
+function pushEnviarFamilia_(opts) {
+  try {
+    const url = (typeof cursosApiUrl_ === 'function' ? cursosApiUrl_() : '');
+    if (!url || !opts) return;
+    jsonpCall(url, {
+      pushfam: '1',
+      titulo: String(opts.titulo || 'Escuela 1281').slice(0, 120),
+      mensaje: String(opts.mensaje || 'Tenés un nuevo aviso en la app.').slice(0, 240),
+      curso: String(opts.curso || ''),
+      cedula: String(opts.cedula || '')
+    }, () => {}, { timeout: 20000 });
+  } catch (e) {}
+}
+
+function pushIniciar() {
+  if (!currentUser) return;
+  const cUrl = (typeof cursosApiUrl_ === 'function' ? cursosApiUrl_() : '');
+  const mUrl = comUrl();
+  const esFam = (currentUser.role === 'padre' || currentUser.role === 'estudiante');
+  const firstUrl = (esFam && cUrl) ? cUrl : (mUrl || cUrl);
+  if (!firstUrl) return;
+  jsonpCall(firstUrl, { pushinfo: '1' }, (res) => {
+    if (res && res.ok && res.appid) {
+      window.__onesignalAppId = res.appid;
+      pushCargarSDK(res.appid);
+      return;
+    }
+    if (esFam && mUrl && firstUrl !== mUrl) {
+      jsonpCall(mUrl, { pushinfo: '1' }, (r2) => {
+        if (r2 && r2.ok && r2.appid) {
+          window.__onesignalAppId = r2.appid;
+          pushCargarSDK(r2.appid);
+        } else { window.__pushListo = false; }
+      }, { timeout: 20000 });
+    } else {
+      window.__pushListo = false;
+    }
   }, { timeout: 30000 });
 }
 
@@ -1930,7 +2079,9 @@ function pushCargarSDK(appId) {
   window.__oneSignalCargado = true;
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   window.OneSignalDeferred.push(function (OneSignal) {
-    const _swScope = new URL('.', location.href).pathname;
+    const _pSw = location.pathname || '/';
+    const _baseSw = (!/\/$/.test(_pSw) && !/\.html?$/i.test(_pSw)) ? (location.origin + _pSw + '/') : location.href;
+    const _swScope = new URL('.', _baseSw).pathname;
     return OneSignal.init({
       appId: appId,
       allowLocalhostAsSecureOrigin: true,
@@ -1938,27 +2089,36 @@ function pushCargarSDK(appId) {
       serviceWorkerPath: _swScope + 'OneSignalSDKWorker.js',
       serviceWorkerParam: { scope: _swScope }
     }).then(function () {
-      const correo = comMiCorreo();
+      const ident = pushIdentidad_();
       window.__pushError = '';
-      // si el permiso ya estaba concedido, se fuerza la suscripción del celular
       try {
         const yaPermitido = (typeof Notification !== 'undefined' && Notification.permission === 'granted');
         const sub = OneSignal.User && OneSignal.User.PushSubscription;
         if (yaPermitido && sub && typeof sub.optIn === 'function') sub.optIn();
       } catch (e) { }
-      if (!correo) return;
       try {
-        if (OneSignal.login) return OneSignal.login(correo);
+        if (OneSignal.User && typeof OneSignal.User.addTags === 'function' && ident.tags) {
+          OneSignal.User.addTags(ident.tags);
+        }
+      } catch (e) { }
+      if (!ident.extId) return;
+      try {
+        if (OneSignal.login) return OneSignal.login(ident.extId);
       } catch (e) { }
     }).catch(function (err) {
-      // ⚠️ antes esto fallaba en SILENCIO: el docente tocaba «Activar» y no pasaba nada
       window.__pushError = String((err && (err.message || err)) || err);
       window.__pushListo = false;
       try { toast('⚠️ No se pudo iniciar OneSignal: ' + window.__pushError); } catch (e) { }
     }).then(function () {
-      const url = comUrl();
-      if (url) jsonpCall(url, { pushsub: '1', correo: comMiCorreo(), nombre: comMiNombre(),
-        sub: 'onesignal', disp: (navigator.userAgent || '').slice(0, 80) }, () => { });
+      if (currentUser && (currentUser.role === 'docente' || currentUser.role === 'director')) {
+        const url = comUrl();
+        if (url) jsonpCall(url, { pushsub: '1', correo: comMiCorreo(), nombre: comMiNombre(),
+          sub: 'onesignal', disp: (navigator.userAgent || '').slice(0, 80) }, () => { });
+      } else if (currentUser && (currentUser.role === 'padre' || currentUser.role === 'estudiante')) {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          pushAnotarFamilia_();
+        }
+      }
       window.__pushListo = true;
     });
   });
@@ -2063,9 +2223,14 @@ function pushActivarOneSignal() {
       try { pedido = OneSignal.Notifications.requestPermission(); } catch (e) { pedido = true; }
       return Promise.resolve(pedido).then(function (ok) {
         // queda asociado el correo y se anota el celular en la planilla YA MISMO
+        const ident = pushIdentidad_();
         let login;
-        try { login = (OneSignal.login && comMiCorreo()) ? OneSignal.login(comMiCorreo()) : null; } catch (e) { login = null; }
-        // se guardan los identificadores reales para poder revisarlos si algo falla
+        try {
+          if (OneSignal.User && typeof OneSignal.User.addTags === 'function' && ident.tags) {
+            OneSignal.User.addTags(ident.tags);
+          }
+          login = (OneSignal.login && ident.extId) ? OneSignal.login(ident.extId) : null;
+        } catch (e) { login = null; }
         Promise.resolve(login).then(function () {
           try {
             const U = OneSignal.User || {};
@@ -2073,13 +2238,18 @@ function pushActivarOneSignal() {
             window.__pushSubId = String((U.PushSubscription && U.PushSubscription.id) || '');
           } catch (e) { }
         }).catch(function (err) {
-          window.__pushError = 'No se pudo asociar el correo en OneSignal: ' + String((err && (err.message || err)) || err);
+          window.__pushError = 'No se pudo asociar el usuario en OneSignal: ' + String((err && (err.message || err)) || err);
           toast('⚠️ ' + window.__pushError);
         });
         return Promise.resolve(login).then(function () {
-          // el celular tarda unos segundos en quedar suscripto: se espera un poco
           return new Promise(function (res) { setTimeout(res, 2500); });
         }).then(function () {
+          if (currentUser && (currentUser.role === 'padre' || currentUser.role === 'estudiante')) {
+            pushAnotarFamilia_();
+            window.__pushListo = true;
+            toast('✅ Notificaciones activadas en este celular');
+            return true;
+          }
           const url = comUrl();
           if (!url) { toast('✅ Activado (falta el enlace del módulo para anotarlo)'); return true; }
           pushAnotarCelular(url, 0);
@@ -2215,6 +2385,8 @@ function pushAbrirConfig() {
     '<div class="card-sub" style="margin-bottom:10px">Para que el aviso suene con la app cerrada. Es gratis (OneSignal).</div>' +
     '<div id="pushEstadoCaja" style="' + estilo + ';border-radius:10px;padding:10px;font-size:12px;margin-bottom:10px">' + cajaEstado + '</div>' +
     '<div id="pushCelulares" style="font-size:12px;color:#475569;margin-bottom:10px">⏳ Buscando celulares…</div>' +
+    (esDoc ? '' : '<div id="pushFamiliasLista" style="font-size:12px;color:#475569;margin-bottom:10px">⏳ Buscando familias y alumnos suscriptos…</div>') +
+    (esDoc ? '' : '<div id="accFamiliasLista" style="font-size:12px;color:#475569;margin-bottom:10px">⏳ Buscando ingresos a la app…</div>') +
     '<div id="pushRevisarCaja" style="display:none;margin-bottom:10px"></div>' +
     (esDoc ? parteDocente : parteDireccion) +
     '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
@@ -2225,6 +2397,7 @@ function pushAbrirConfig() {
     '</div>'
   );
   pushCargarCelulares();
+  if (!esDoc) { pushCargarFamilias_(); accCargarIngresos_(); }
   pushRefrescarEstado();
   try { pushRevisarArchivos(() => { try { pushRevisarCelular(); } catch (e) { } }); } catch (e) { }
 }
@@ -2471,6 +2644,10 @@ function pushGuardarConfig() {
   if (!appid) return toast('Pegá el App ID');
   const url = comUrl();
   if (!url) return toast('Falta el enlace de la planilla');
+  try {
+    const cUrl = (typeof cursosApiUrl_ === 'function' ? cursosApiUrl_() : '');
+    if (cUrl) jsonpCall(cUrl, { pushcfg: '1', appid: appid, key: key }, () => {}, { timeout: 20000 });
+  } catch (e) {}
   jsonpCall(url, { pushcfg: '1', appid: appid, key: key }, (res) => {
     closeModal();
     if (!res || !res.ok) return toast('⚠️ No se pudo guardar');
@@ -2493,6 +2670,7 @@ function buildSidebar(){
       {id:'uniforme', ic:'👕', label:'Uniforme', sub:'Completo / incompleto'},
       {id:'familias', ic:'📢', label:'Aviso a familias', sub:'Por WhatsApp'},
       {id:'actividades', ic:'✨', label:'Tareas', sub:'Mis materias'},
+      {id:'cotejo', ic:'☑️', label:'Lista de cotejo', sub:'Evaluar y sumar'},
       {id:'avisos', ic:'📢', label:'Avisos de Dirección', sub:'Con acuse de lectura'},
       {id:'calificaciones', ic:'📊', label:'Calificaciones', sub:'Resultado PWA'},
       {id:'informes', ic:'📄', label:'Informes', sub:'Mis alumnos'},
@@ -2502,7 +2680,7 @@ function buildSidebar(){
       {id:'plataformas', ic:'🔗', label:'Plataformas', sub:'Observación y más'}
     ];
   } else if(isDoc){
-    items=[{id:'dashboard',ic:'📊',label:'Panel',sub:'Resumen del día'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Pasar lista'},{id:'familias',ic:'📢',label:'Aviso a familias',sub:'Por WhatsApp'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Crear y seguir'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Cargar notas'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Completo / incompleto'},{id:'aporte',ic:'🤝',label:'Aporte voluntario',sub:'Total / parcial / pendiente'},{id:'informes',ic:'📄',label:'Informes',sub:'Trimestrales'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'De padres'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'MEC por grado'},{id:'recursos',ic:'📂',label:'Recursos',sub:'PDF y videos'},{id:'plataformas',ic:'🔗',label:'Plataformas',sub:'Observación y más'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'A padres'},{id:'reportes',ic:'📈',label:'Reportes',sub:'Excel MEC'}];
+    items=[{id:'dashboard',ic:'📊',label:'Panel',sub:'Resumen del día'},{id:'asistencia',ic:'✅',label:'Asistencia',sub:'Pasar lista'},{id:'familias',ic:'📢',label:'Aviso a familias',sub:'Por WhatsApp'},{id:'actividades',ic:'✨',label:'Tareas',sub:'Crear y seguir'},{id:'cotejo',ic:'☑️',label:'Lista de cotejo',sub:'Evaluar y sumar'},{id:'calificaciones',ic:'📊',label:'Calificaciones',sub:'Cargar notas'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Completo / incompleto'},{id:'aporte',ic:'🤝',label:'Aporte voluntario',sub:'Total / parcial / pendiente'},{id:'informes',ic:'📄',label:'Informes',sub:'Trimestrales'},{id:'mensajes',ic:'✉️',label:'Mensajes',sub:'De padres'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:'MEC por grado'},{id:'recursos',ic:'📂',label:'Recursos',sub:'PDF y videos'},{id:'plataformas',ic:'🔗',label:'Plataformas',sub:'Observación y más'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'A padres'},{id:'reportes',ic:'📈',label:'Reportes',sub:'Excel MEC'}];
   } else if(isEst){
     items=[{id:'dashboard',ic:'🏠',label:'Inicio',sub:'Mi progreso'},{id:'avisosfam',ic:'📢',label:'Avisos',sub:'De la maestra'},{id:'actividades',ic:'✨',label:'Mis tareas',sub:'¡Hazlas aquí!'},{id:'calificaciones',ic:'📊',label:'Mis notas',sub:'Boletín'},{id:'asistencia',ic:'✅',label:'Mi asistencia',sub:'Mes'},{id:'uniforme',ic:'👕',label:'Uniforme',sub:'Mi kit'},{id:'cuadernillos',ic:'📚',label:'Cuadernillos',sub:currentUser.grado},{id:'recursos',ic:'📂',label:'Recursos',sub:'Material'},{id:'notifs',ic:'🔔',label:'Avisos',sub:'Profes'}];
   } else {
@@ -2672,8 +2850,9 @@ function navigate(v){
   const c=document.getElementById('appContent');
   if(v==='dashboard') c.innerHTML=renderDashboard();
   if(v==='asistencia') c.innerHTML=renderAsistencia();
-  if(v==='cuadernillos') c.innerHTML=renderCuadernillos();
+  if(v==='cuadernillos'){ c.innerHTML=renderCuadernillos(); try{ recAutoBajar(); }catch(e){} }
   if(v==='actividades') c.innerHTML=renderActividades();
+  if(v==='cotejo'){ c.innerHTML=renderCotejo(); setTimeout(cotejoAutoCargar_, 50); }
   if(v==='notifs'){ c.innerHTML=renderNotifs(); try{ notifBajar_((ok,det)=>{if(ok&&currentView==='notifs')document.getElementById('appContent').innerHTML=renderNotifs();}); }catch(e){} }
   if(v==='reportes') c.innerHTML=renderReportes();
   if(v==='alumnos') c.innerHTML=renderAlumnos();
@@ -2709,7 +2888,7 @@ function navigate(v){
   }
   if(v==='plataformas'){ c.innerHTML=renderPlataformas(); try{ platBajar(); }catch(e){} }
   // 🔒 al repintar la misma pantalla (pasar lista, marcar) NO se salta arriba
-  if (!(window.__asisSinScroll && v === 'asistencia')) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!window.__sinScrollTemp && !(window.__asisSinScroll && v === 'asistencia')) window.scrollTo({ top: 0, behavior: 'smooth' });
   window.__asisSinScroll = false;
 }
 
@@ -2721,19 +2900,47 @@ function renderDashboard(){
 
   const isDoc=currentUser.role==='docente'||currentUser.role==='director', isEst=currentUser.role==='estudiante', isPadre=currentUser.role==='padre';
   if(isDoc){
-    const __al = (typeof alumnosStore==='function'? alumnosStore().filter(a=>a.estado==='activo'||!a.estado).length : ALUMNOS_SEED.length);
-    const __acts = loadStore('actividades',[]).filter(a=>String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO');
-    const __entr = loadStore('entregasInteractivas',[]);
-    const __cursosTxt = cursos.map(c=>c.nombre).join(' · ') || 'sin cursos cargados';
-    return `<div class="kpis"><div class="kpi blue"><span>Alumnos en el padrón</span><b>${__al}</b><small>datos reales, no de ejemplo</small></div><div class="kpi green"><span>Cursos activos</span><b>${cursos.length}</b><small>${__cursosTxt}</small></div><div class="kpi amber"><span>Tareas publicadas</span><b>${__acts.length}</b><small>${__acts.filter(a=>a.tipo==='interactiva').length} interactivas</small></div><div class="kpi navy"><span>Entregas recibidas</span><b>${__entr.length}</b><small>con corrección automática</small></div></div>
+    const __esSoloDoc = (currentUser && currentUser.role === 'docente');
+    const __misCursosDoc = (__esSoloDoc && typeof docenteCursos === 'function') ? docenteCursos(currentUser.docente) : [];
+    const __normT = (t) => (typeof rosterNormTurno_ === 'function') ? rosterNormTurno_(t) : String(t || '').trim();
+    const __cursoEsMio = (c) => {
+      if(!__esSoloDoc || !__misCursosDoc.length) return true;
+      return __misCursosDoc.some(mc => {
+        if(String(mc.grado || '').trim() !== String(c.grado || '').trim()) return false;
+        if(mc.turno && c.turno && __normT(mc.turno) !== __normT(c.turno)) return false;
+        if(mc.seccion && c.seccion && String(mc.seccion).toUpperCase() !== String(c.seccion).toUpperCase()) return false;
+        return true;
+      });
+    };
+    const __cursosVis = __esSoloDoc ? cursos.filter(__cursoEsMio) : cursos;
+    const __alTodos = (typeof alumnosStore === 'function') ? alumnosStore().filter(a => a.estado === 'activo' || !a.estado) : [];
+    const __alVis = __esSoloDoc && __misCursosDoc.length
+      ? __alTodos.filter(a => __misCursosDoc.some(mc =>
+          String(mc.grado || '').trim() === String(a.grado || '').trim() &&
+          (!mc.turno || !a.turno || __normT(mc.turno) === __normT(a.turno)) &&
+          (!mc.seccion || !a.seccion || String(mc.seccion).toUpperCase() === String(a.seccion).toUpperCase())
+        ))
+      : __alTodos;
+    const __al = __alVis.length;
+    const __borrDoc = (typeof tarBorradasList_==='function') ? tarBorradasList_() : [];
+    const __acts = loadStore('actividades',[]).filter(a =>
+      String(a.estado||'').toUpperCase()!=='ARCHIVADO' &&
+      String(a.estado||'').toUpperCase()!=='BORRADO' &&
+      __borrDoc.indexOf(String(a.id))<0 &&
+      (!__esSoloDoc || typeof docenteDicta !== 'function' || docenteDicta(a.materia)) &&
+      (!__esSoloDoc || !__misCursosDoc.length || __misCursosDoc.some(mc => String(mc.grado||'').trim() === String(a.grado||'').trim()))
+    );
+    const __entr = loadStore('entregasInteractivas',[]).filter(e=>__acts.some(a=>String(a.id)===String(e.tareaId)));
+    const __cursosTxt = __cursosVis.map(c => c.nombre + (c.turno ? ' (' + (String(c.turno).indexOf('Tarde')>=0 ? 'TT' : 'TM') + ')' : '')).join(' · ') || 'sin cursos asignados';
+    return `<div class="kpis"><div class="kpi blue"><span>${__esSoloDoc ? 'Mis alumnos' : 'Alumnos en el padrón'}</span><b>${__al}</b><small>${__esSoloDoc ? 'en tus cursos asignados' : 'datos reales, no de ejemplo'}</small></div><div class="kpi green"><span>${__esSoloDoc ? 'Mis cursos' : 'Cursos activos'}</span><b>${__cursosVis.length}</b><small>${__cursosTxt}</small></div><div class="kpi amber"><span>Tareas publicadas</span><b>${__acts.length}</b><small>${__acts.filter(a=>a.tipo==='interactiva').length} interactivas</small></div><div class="kpi navy"><span>Entregas recibidas</span><b>${__entr.length}</b><small>con corrección automática</small></div></div>
     <div class="grid2">
       <div class="card"><div class="card-title">✨ Tareas interactivas activas</div><div class="card-sub">Todo se hace dentro de la app — cero papeles</div>
-        ${loadStore('actividades',[]).filter(a=>String(a.estado||'').toUpperCase()!=='ARCHIVADO'&&String(a.estado||'').toUpperCase()!=='BORRADO').slice(0,4).map(a=>`<div class="list-item" style="cursor:pointer" onclick="navigate('actividades')"><span style="font-size:22px">${a.tipo==='interactiva'?'✨':'📝'}</span><div style="flex:1"><b style="font-size:13px">${a.titulo}</b><br><span style="font-size:11px" class="pill ${a.tipo==='interactiva'?'pill-green':'pill-gray'}">${a.tipo==='interactiva'?'INTERACTIVA':'TRADICIONAL'}</span> <span style="font-size:11px;color:var(--muted)">${a.grado} • ${a.materia} • vence ${a.vence}</span><div class="progress" style="margin-top:6px"><i style="width:${(()=>{const tot=ALUMNOS_SEED.filter(x=>x.cursoId===a.cursoId).length||1;return Math.min(100,Math.round(loadStore('entregasInteractivas',[]).filter(e=>e.tareaId===a.id).length/tot*100));})()}%"></i></div></div><span class="pill pill-blue">${(function(){const tot=ALUMNOS_SEED.filter(x=>x.cursoId===a.cursoId).length;return loadStore('entregasInteractivas',[]).filter(e=>e.tareaId===a.id).length+'/'+(tot||'—');})()}</span></div>`).join('')}
+        ${__acts.slice(0,4).map(a=>`<div class="list-item" style="cursor:pointer" onclick="navigate('actividades')"><span style="font-size:22px">${a.tipo==='interactiva'?'✨':'📝'}</span><div style="flex:1"><b style="font-size:13px">${a.titulo}</b><br><span style="font-size:11px" class="pill ${a.tipo==='interactiva'?'pill-green':'pill-gray'}">${a.tipo==='interactiva'?'INTERACTIVA':'TRADICIONAL'}</span> <span style="font-size:11px;color:var(--muted)">${a.grado} • ${a.materia} • vence ${a.vence}</span><div class="progress" style="margin-top:6px"><i style="width:${(()=>{const tot=ALUMNOS_SEED.filter(x=>x.cursoId===a.cursoId).length||1;return Math.min(100,Math.round(loadStore('entregasInteractivas',[]).filter(e=>e.tareaId===a.id).length/tot*100));})()}%"></i></div></div><span class="pill pill-blue">${(function(){const tot=ALUMNOS_SEED.filter(x=>x.cursoId===a.cursoId).length;return loadStore('entregasInteractivas',[]).filter(e=>e.tareaId===a.id).length+'/'+(tot||'—');})()}</span></div>`).join('')}
         <button class="btn btn-primary" style="width:100%;margin-top:8px;justify-content:center" onclick="navigate('actividades')">＋ Crear tarea interactiva</button>
       </div>
       <div>
         <div class="card" style="margin-bottom:14px"><div class="card-title">📊 Seguimiento por curso — Hoy</div>
-          ${cursos.map(c=>{const tot=c.alumnos||0;const ent=loadStore('entregasInteractivas',[]).filter(e=>{const al=ALUMNOS_SEED.find(x=>x.id===e.alumnoId);return al && al.cursoId===c.id;}).length;const pct=tot?Math.min(100,Math.round(ent/tot*100)):0; return `<div class="list-item" onclick="navigate('actividades')" style="cursor:pointer"><div class="avatar">${c.nombre}</div><div style="flex:1"><b>${c.nombre} — ${c.grado}</b><br><span style="font-size:12px;color:var(--muted)">${tot} alumnos</span><div class="progress" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div style="text-align:right"><b style="font-size:16px;color:${pct>85?'var(--green)':'var(--amber)'}">${ent}</b><br><span style="font-size:11px;color:var(--muted)">entregas</span></div></div>`}).join('')}
+          ${__cursosVis.map(c=>{const tot=c.alumnos||0;const ent=__entr.filter(e=>__alVis.some(a=>String(a.cedula)===String(e.alumnoId) && String(a.grado||'')===String(c.grado||''))).length;const pct=tot?Math.min(100,Math.round(ent/tot*100)):0; const tLbl=c.turno?(String(c.turno).indexOf('Tarde')>=0?' · Tarde':' · Mañana'):''; return `<div class="list-item" onclick="navigate('actividades')" style="cursor:pointer"><div class="avatar">${c.nombre}</div><div style="flex:1"><b>${c.nombre} — ${c.grado}${tLbl}</b><br><span style="font-size:12px;color:var(--muted)">${tot} alumnos</span><div class="progress" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div style="text-align:right"><b style="font-size:16px;color:${pct>85?'var(--green)':'var(--amber)'}">${ent}</b><br><span style="font-size:11px;color:var(--muted)">entregas</span></div></div>`}).join('')}
         </div>
         <div class="card"><div class="card-title">⚡ Ventajas PWA Interactiva</div><div style="font-size:13px;line-height:1.6;color:#334155">
           ✅ <b>Tarea queda en la app</b> — no se pierde en WhatsApp<br>
@@ -2746,7 +2953,7 @@ function renderDashboard(){
     </div>`;
   }
   if(isEst){
-    const acts=loadStore('actividades',[]).filter(a=>a.grado===currentUser.grado&&String(a.estado||'').toUpperCase()!=='ARCHIVADO'&&String(a.estado||'').toUpperCase()!=='BORRADO');
+    const _borrEst=(typeof tarBorradasList_==='function')?tarBorradasList_():[]; const acts=loadStore('actividades',[]).filter(a=>a.grado===currentUser.grado&&String(a.estado||'').toUpperCase()!=='ARCHIVADO'&&String(a.estado||'').toUpperCase()!=='BORRADO'&&_borrEst.indexOf(String(a.id))<0);
     const entregas=loadStore('entregasInteractivas',[]).filter(e=>e.alumnoId===currentUser.codigo);
     const pend=acts.filter(a=>!entregas.find(e=>e.tareaId===a.id)).length;
     const promedio = entregas.length? (entregas.reduce((s,e)=>s+e.puntaje,0)/entregas.length).toFixed(1) : '-';
@@ -2765,15 +2972,17 @@ function renderDashboard(){
             <div style="flex:1"><b style="font-size:13px">${a.titulo}</b> <span class="pill ${a.tipo==='interactiva'?'pill-green':'pill-gray'}" style="font-size:10px">${a.tipo==='interactiva'?`✨ INTERACTIVA • ${a.tiempo}`:'TRADICIONAL'}</span><br><span style="font-size:11px;color:var(--muted)">${a.materia} • vence ${a.vence} • ${a.preguntas?a.preguntas.length+' preguntas':''}</span><p style="font-size:12px;color:var(--muted);margin-top:4px">${a.desc}</p>
             ${isDone?`<div style="margin-top:6px;background:#ECFDF5;border:1px solid #A7F3D0;padding:8px;border-radius:8px;font-size:12px"><b>✅ Completada — Nota: ${ent.puntaje}/5</b> • ${ent.correctas}/${ent.total} correctas • <a href="#" onclick="verResultado(${a.id});return false">Ver corrección</a></div>`:''}
             </div>
-            <button class="btn ${isDone?'btn-ghost':'btn-primary'}" onclick="${a.tipo==='interactiva'?`iniciarTarea(${a.id})`:`toast('Tarea tradicional: Subir foto')`}">${isDone?'Ver':'✨ Hacer ahora'}</button>
+            <button class="btn ${isDone?'btn-ghost':'btn-primary'}" onclick="${a.tipo==='interactiva'?`iniciarTarea(${a.id})`:`entregarTradicional(${a.id})`}">${isDone?'Ver':(a.tipo==='interactiva'?'✨ Hacer ahora':'📸 Subir foto')}</button>
           </div>`
         }).join('')}
       </div>
       <div>
-        <div class="card"><div class="card-title">📚 Mis cuadernillos</div><div class="card-sub">${currentUser.grado} — referencia directa en cada tarea</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-            ${CUADERNILLOS_SEED.filter(c=>c.grado===currentUser.grado).slice(0,4).map(c=>`<div class="cuad-card"><div class="cuad-cover" style="background:${c.color}">📄<span>${c.pag} pág</span></div><div class="cuad-body"><b>${c.titulo}</b><p>${c.unidad}</p><div class="cuad-actions"><button class="btn btn-primary" onclick="openCuadernillo(${c.id})">Abrir</button><button class="btn btn-ghost" onclick="toggleOffline(${c.id})">${isOffline(c.id)?'✅':'⬇️'}</button></div></div></div>`).join('')}
-          </div>
+        <div class="card"><div class="card-title">📚 Mis cuadernillos</div><div class="card-sub">${currentUser.grado} — material por materia</div>
+          ${(()=>{
+            const cs = cuadernillosLista_(currentUser.grado).slice(0,4);
+            if(!cs.length) return `<div style="padding:14px;text-align:center;font-size:12.5px;color:var(--muted);background:#F8FAFC;border-radius:10px">Todavía no hay cuadernillos cargados para ${currentUser.grado}.</div>`;
+            return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${cs.map(c=>`<div class="cuad-card"><div class="cuad-cover" style="background:${cuadColor_(c.materia)}">📄<span>PDF</span></div><div class="cuad-body"><b>${c.titulo}</b><p>${c.materia}${c.descripcion?' • '+c.descripcion:''}</p><div class="cuad-actions"><button class="btn btn-primary" onclick="openCuadernillo(${c.id})">Abrir</button><button class="btn btn-ghost" onclick="toggleOffline(${c.id})">${isOffline(c.id)?'✅':'⬇️'}</button></div></div></div>`).join('')}</div>`;
+          })()}
         </div>
         <div class="card" style="margin-top:14px"><div class="card-title">🏆 Mi progreso</div>
           <div style="display:flex;justify-content:space-between;margin:8px 0"><span style="font-size:13px">Tareas completadas</span><b>${entregas.length}/${acts.length}</b></div><div class="progress"><i style="width:${acts.length? (entregas.length/acts.length*100):0}%"></i></div>
@@ -2805,7 +3014,7 @@ function renderDashboard(){
       <div style="flex:1;min-width:200px"><b style="font-size:17px">${currentUser.hijo}</b><br><span style="opacity:0.92;font-size:13px">${currentUser.hijoCursoNombre||currentUser.hijoGrado||''} • CI ${currentUser.ci||'—'} • Ingresó: <b>${currentUser.name}</b></span>
         <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill" style="background:white;color:#166534">Promedio ${prom}/5</span><span class="pill" style="background:rgba(255,255,255,0.18);color:white;border:1px solid rgba(255,255,255,0.25)">👁️ Solo lectura</span><span class="pill" style="background:rgba(255,255,255,0.18);color:white;border:1px solid rgba(255,255,255,0.25)">✉️ Puede escribir a la maestra</span></div>
       </div>
-      <button class="btn" style="background:white;color:#166534;font-weight:700" onclick="navigate('mensajes')">✉️ Mensaje a la maestra</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" style="background:rgba(255,255,255,0.18);color:white;border:1px solid rgba(255,255,255,0.35);font-weight:700" onclick="pushActivarUI()">🔔 Activar avisos</button><button class="btn" style="background:white;color:#166534;font-weight:700" onclick="navigate('mensajes')">✉️ Mensaje a la maestra</button></div>
     </div>
     <div style="margin-top:12px;background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #059669;padding:10px 12px;border-radius:10px;font-size:12px">
       👪 <b>Cuenta de Padre/Madre/Tutor — solo lectura.</b> Usted puede <b>VER</b> tareas, asistencias, uniforme, calificaciones e informes de ${nombreHijo}, y <b>escribir mensajes a la maestra</b>. Las tareas, notas, asistencia y avisos los registra la escuela.
@@ -2851,27 +3060,151 @@ function renderDashboard(){
   }
 }
 
-// CUADERNILLOS
+// CUADERNILLOS (v3.123: reales, sincronizados en la nube por grado y materia)
+function cuadColor_(materia){
+  const m=String(materia||'').toLowerCase();
+  if(m.includes('matem')) return '#0F2A54';
+  if(m.includes('lengua')||m.includes('castell')||m.includes('comunic')) return '#1D4ED8';
+  if(m.includes('guaran')) return '#DB2777';
+  if(m.includes('natur')||m.includes('biolog')) return '#059669';
+  if(m.includes('social')||m.includes('histor')||m.includes('geograf')) return '#7C3AED';
+  if(m.includes('físic')||m.includes('quím')) return '#0891B2';
+  return '#0EA5E9';
+}
+function cuadernillosLista_(gradoOpt){
+  const all = recStore().filter(r => r && r.estado !== 'borrado' && r.tipo === 'cuadernillo');
+  if(gradoOpt && gradoOpt !== 'Todos'){
+    return all.filter(r => !r.grado || r.grado === 'Todos' || r.grado === gradoOpt);
+  }
+  return all;
+}
+function cuadPuedeBorrar_(c){
+  if(!currentUser) return false;
+  if(currentUser.role === 'director') return true;
+  if(currentUser.role === 'docente') return String(c.autor||'') === String(currentUser.name||'');
+  return false;
+}
 function renderCuadernillos(){
   const isDoc=currentUser.role==='docente'||currentUser.role==='director';
+  const isDir=currentUser.role==='director';
   const gradoFiltro=(currentUser.role==='padre')? (currentUser.hijoGrado||filtroCuadGrado) : (currentUser.role==='estudiante'?currentUser.grado:filtroCuadGrado);
-  const list=CUADERNILLOS_SEED.filter(c=>{
-    const gOk=gradoFiltro==='Todos'?true:c.grado===gradoFiltro;
+  const todos = cuadernillosLista_();
+  const matsDisp = Array.from(new Set([].concat(
+    (typeof MATERIAS!=='undefined'?MATERIAS:[]),
+    todos.map(x=>x.materia).filter(Boolean)
+  ))).sort();
+  const list=todos.filter(c=>{
+    const gOk=gradoFiltro==='Todos'?true:(!c.grado||c.grado==='Todos'||c.grado===gradoFiltro);
     const mOk=filtroCuadMateria==='Todas'?true:c.materia===filtroCuadMateria;
-    const sOk=!filtroCuadSearch||c.titulo.toLowerCase().includes(filtroCuadSearch.toLowerCase())||c.unidad.toLowerCase().includes(filtroCuadSearch.toLowerCase());
+    const q=String(filtroCuadSearch||'').toLowerCase();
+    const sOk=!q||String(c.titulo||'').toLowerCase().includes(q)||String(c.descripcion||'').toLowerCase().includes(q)||String(c.materia||'').toLowerCase().includes(q);
     return gOk&&mOk&&sOk;
   });
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">📚 Cuadernillos MEC</div><div class="card-sub" style="margin:0">Referencia para crear tareas interactivas. Se vincula automáticamente.</div></div>${isDoc?`<button class="btn btn-primary" onclick="openUploadCuad()">⬆️ Subir PDF</button>`:''}</div>
-    <div class="filters" style="margin-top:14px"><div class="search"><span>🔍</span><input class="input" placeholder="Buscar unidad..." value="${filtroCuadSearch}" oninput="filtroCuadSearch=this.value; navigate('cuadernillos')"></div>
-      <select class="select" style="width:auto" onchange="filtroCuadGrado=this.value; navigate('cuadernillos')" ${currentUser.role==='estudiante'||currentUser.role==='padre'?'disabled':''}><option ${filtroCuadGrado==='Todos'?'selected':''}>Todos</option>${GRADOS.map(g=>`<option ${filtroCuadGrado===g?'selected':''}>${g}</option>`).join('')}</select>
-      <select class="select" style="width:auto" onchange="filtroCuadMateria=this.value; navigate('cuadernillos')"><option>Todas</option>${MATERIAS.map(m=>`<option ${filtroCuadMateria===m?'selected':''}>${m}</option>`).join('')}</select>
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">📚 Cuadernillos por materia</div><div class="card-sub" style="margin:0">${isDoc?'Subí el enlace del cuadernillo PDF para que los alumnos y padres lo abran desde cualquier celular.':'Cuadernillos digitales cargados por tus docentes y Dirección.'}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap">${isDoc?`<button class="btn btn-primary" onclick="openUploadCuad()">➕ Subir cuadernillo</button>`:''}${isDir?`<button class="btn btn-ghost" onclick="recBajarUI_Cuad()">⬇️ Traer</button>`:''}</div></div>
+    <div class="filters" style="margin-top:14px"><div class="search"><span>🔍</span><input class="input" placeholder="Buscar cuadernillo o materia..." value="${filtroCuadSearch}" oninput="filtroCuadSearch=this.value; refrescar('cuadernillos')"></div>
+      <select class="select" style="width:auto" onchange="filtroCuadGrado=this.value; refrescar('cuadernillos')" ${currentUser.role==='estudiante'||currentUser.role==='padre'?'disabled':''}><option ${filtroCuadGrado==='Todos'?'selected':''}>Todos</option>${GRADOS.map(g=>`<option ${filtroCuadGrado===g?'selected':''}>${g}</option>`).join('')}</select>
+      <select class="select" style="width:auto" onchange="filtroCuadMateria=this.value; refrescar('cuadernillos')"><option>Todas</option>${matsDisp.map(m=>`<option ${filtroCuadMateria===m?'selected':''}>${m}</option>`).join('')}</select>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px">${list.map(c=>`<div class="cuad-card"><div class="cuad-cover" style="background:${c.color}">📖<span>${c.pag} pág • PDF</span></div><div class="cuad-body"><span class="pill pill-blue" style="font-size:10px">${c.grado}</span> <span class="pill pill-gray" style="font-size:10px">${c.materia}</span><b style="margin-top:6px">${c.titulo}</b><p>${c.unidad}</p><div class="cuad-actions"><button class="btn btn-primary" onclick="openCuadernillo(${c.id})">👁️ Ver</button><button class="btn ${isOffline(c.id)?'btn-success':'btn-ghost'}" onclick="toggleOffline(${c.id})">${isOffline(c.id)?'✅ Offline':'⬇️ Guardar'}</button></div></div></div>`).join('')}</div></div>`;
+    ${list.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px;margin-top:12px">${list.map(c=>`<div class="cuad-card"><div class="cuad-cover" style="background:${cuadColor_(c.materia)}">📖<span>PDF</span></div><div class="cuad-body"><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="pill pill-blue" style="font-size:10px">${c.grado||'Todos'}</span><span class="pill pill-gray" style="font-size:10px">${c.materia||'General'}</span></div><b style="margin-top:6px">${c.titulo}</b><p>${c.descripcion||'Material de apoyo'}${c.autor?` • 👩‍🏫 ${c.autor}`:''}</p><div class="cuad-actions" style="flex-wrap:wrap"><button class="btn btn-primary" onclick="openCuadernillo(${c.id})">👁️ Ver</button><button class="btn ${isOffline(c.id)?'btn-success':'btn-ghost'}" onclick="toggleOffline(${c.id})">${isOffline(c.id)?'✅ Guardado':'⬇️ Guardar'}</button>${cuadPuedeBorrar_(c)?`<button class="btn btn-ghost" style="color:#B91C1C" title="Eliminar cuadernillo" onclick="eliminarCuadernillo(${c.id})">🗑️</button>`:''}</div></div></div>`).join('')}</div>`
+    :`<div style="text-align:center;padding:34px 12px;color:var(--muted)"><div style="font-size:42px;margin-bottom:8px">📚</div><b>${todos.length?'Ningún cuadernillo coincide con el filtro':'Todavía no hay cuadernillos cargados'}</b><div style="font-size:13px;margin-top:6px">${isDoc?'Tocá <b>➕ Subir cuadernillo</b> y pegá el enlace del PDF (Google Drive).':'Cuando tu docente o Dirección suba un cuadernillo, aparecerá acá.'}</div></div>`}
+  </div>`;
 }
-function isOffline(id){ return loadStore('offlineCuads',[]).includes(id); }
-function toggleOffline(id){ let a=loadStore('offlineCuads',[]); a=a.includes(id)?a.filter(x=>x!==id):[...a,id]; saveStore('offlineCuads',a); toast(a.includes(id)?'✅ Guardado offline':'Quitada'); navigate('cuadernillos'); }
-function openCuadernillo(id){ const c=CUADERNILLOS_SEED.find(x=>x.id===id); openModal(`<div style="text-align:center"><div style="height:110px;background:${c.color};border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;color:white">📄</div><h3 style="margin:12px 0 4px">${c.titulo}</h3><p style="font-size:13px;color:var(--muted)">${c.grado} • ${c.materia} • ${c.unidad}</p><div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:10px;margin:10px 0;text-align:left;font-size:13px">📂 OneDrive /Cuadernillos/${c.grado}/${c.materia}/<br>✨ Vincule este cuadernillo al crear una tarea interactiva.</div><div style="display:flex;gap:8px"><button class="btn btn-primary" style="flex:1;justify-content:center" onclick="toast('Abriendo PDF...');closeModal()">Abrir PDF</button><button class="btn btn-ghost" onclick="toggleOffline(${c.id});closeModal()">Offline</button></div></div>`); }
-function openUploadCuad(){ openModal(`<h3>⬆️ Subir cuadernillo</h3><p style="font-size:13px;color:var(--muted)">Se guarda en OneDrive 1TB gratis.</p><label style="font-size:12px;font-weight:700">Grado</label><select class="select" style="margin:6px 0">${GRADOS.map(g=>`<option>${g}</option>`).join('')}</select><label style="font-size:12px;font-weight:700">Materia</label><select class="select" style="margin:6px 0">${MATERIAS.map(m=>`<option>${m}</option>`).join('')}</select><input class="input" placeholder="Título Unidad" style="margin:6px 0"><input type="file" class="input" style="margin:6px 0" accept=".pdf"><button class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center" onclick="toast('✅ Subido a SharePoint');closeModal()">Subir</button>`); }
+function recBajarUI_Cuad(){
+  toast('⬇️ Trayendo cuadernillos…');
+  recBajar((ok, det) => {
+    if (!ok) return toast('⚠️ ' + det);
+    toast(`⬇️ ${det.nuevos} nuevo(s) · ${det.actualizados} actualizado(s)`);
+    refrescar('cuadernillos');
+  });
+}
+function isOffline(id){ return loadStore('offlineCuads',[]).some(x=>String(x)===String(id)); }
+function toggleOffline(id){ let a=loadStore('offlineCuads',[]); const sid=String(id); const ya=a.some(x=>String(x)===sid); a=ya?a.filter(x=>String(x)!==sid):[...a,sid]; saveStore('offlineCuads',a); toast(!ya?'✅ Guardado en favoritos':'Quitado'); refrescar('cuadernillos'); }
+function abrirCuadernilloPdf_(id){
+  const c=recStore().find(x=>String(x.id)===String(id));
+  if(!c||!c.url) return toast('Este cuadernillo no tiene enlace cargado');
+  window.open(c.url,'_blank','noopener');
+  closeModal();
+}
+function openCuadernillo(id){
+  const c=recStore().find(x=>String(x.id)===String(id));
+  if(!c) return toast('Cuadernillo no encontrado');
+  openModal(`<div style="text-align:center"><div style="height:100px;background:${cuadColor_(c.materia)};border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;color:white">📄</div><h3 style="margin:12px 0 4px">${c.titulo}</h3><p style="font-size:13px;color:var(--muted)">${c.grado||'Todos'} • ${c.materia||'General'}${c.descripcion?' • '+c.descripcion:''}</p>${c.autor?`<p style="font-size:12px;color:var(--muted)">Subido por: ${c.autor}</p>`:''}<div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-primary" style="flex:1;justify-content:center" onclick="abrirCuadernilloPdf_('${String(c.id)}')">📖 Abrir PDF</button><button class="btn btn-ghost" onclick="toggleOffline('${String(c.id)}');closeModal()">${isOffline(c.id)?'✅ Guardado':'⬇️ Guardar'}</button>${cuadPuedeBorrar_(c)?`<button class="btn btn-ghost" style="color:#B91C1C" onclick="closeModal();eliminarCuadernillo('${String(c.id)}')">🗑️</button>`:''}</div></div>`);
+}
+function cuadCambioGrado_(grado){
+  const sel=document.getElementById('cMat');
+  if(!sel) return;
+  const delG=(grado==='Todos')?MATERIAS_9NO:materiasDeGrado(grado);
+  const propias=(currentUser.role==='docente')?materiasDelDocente():[];
+  let mats=propias.filter(m=>delG.indexOf(m)>=0);
+  delG.forEach(m=>{if(mats.indexOf(m)<0)mats.push(m);});
+  if(!mats.length) mats=delG;
+  const act=sel.value;
+  sel.innerHTML=mats.map(m=>`<option ${m===act?'selected':''}>${m}</option>`).join('');
+}
+function openUploadCuad(){
+  const gradoDef=(currentUser.role==='docente'?asisGradoActual():(filtroCuadGrado!=='Todos'?filtroCuadGrado:'9no Grado'));
+  const delG=materiasDeGrado(gradoDef);
+  const propias=(currentUser.role==='docente')?materiasDelDocente():[];
+  let mats=propias.filter(m=>delG.indexOf(m)>=0);
+  delG.forEach(m=>{if(mats.indexOf(m)<0)mats.push(m);});
+  if(!mats.length) mats=delG.length?delG:MATERIAS_9NO.slice();
+  const gradosOpc=(currentUser.role==='docente' && Array.isArray(currentUser.docente&&currentUser.docente.grados) && currentUser.docente.grados.length)
+    ? currentUser.docente.grados : GRADOS.concat(['Todos']);
+  openModal(`<h3 style="margin:0 0 4px">➕ Subir cuadernillo</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Subí el PDF a Google Drive → <i>Compartir → Cualquiera con el enlace (lector)</i> → pegá el enlace acá.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label style="font-size:12px;font-weight:700">Grado</label>
+        <select id="cGrado" class="select" onchange="cuadCambioGrado_(this.value)" style="margin:4px 0 10px">${gradosOpc.map(g=>`<option ${g===gradoDef?'selected':''}>${g}</option>`).join('')}</select></div>
+      <div><label style="font-size:12px;font-weight:700">Materia</label>
+        <select id="cMat" class="select" style="margin:4px 0 10px">${mats.map(m=>`<option>${m}</option>`).join('')}</select></div>
+    </div>
+    <label style="font-size:12px;font-weight:700">Título del cuadernillo</label>
+    <input id="cTit" class="input" placeholder="Ej: Cuadernillo de Lengua — Unidad 1" style="margin:4px 0 10px">
+    <label style="font-size:12px;font-weight:700">Unidad o tema (opcional)</label>
+    <input id="cDesc" class="input" placeholder="Ej: Comprensión lectora y gramática" style="margin:4px 0 10px">
+    <label style="font-size:12px;font-weight:700">Enlace del PDF (Google Drive / URL)</label>
+    <input id="cUrl" class="input" placeholder="https://drive.google.com/file/d/..." inputmode="url" style="margin:4px 0 12px">
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="guardarCuadernillo_()">💾 Guardar y publicar</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+    </div>`);
+}
+function guardarCuadernillo_(){
+  const grado=document.getElementById('cGrado').value;
+  const materia=document.getElementById('cMat').value;
+  const titulo=(document.getElementById('cTit').value||'').trim();
+  const descripcion=(document.getElementById('cDesc').value||'').trim();
+  let url=(document.getElementById('cUrl').value||'').trim();
+  if(!titulo) return toast('Falta el título del cuadernillo');
+  if(!url) return toast('Falta el enlace del PDF');
+  if(!/^https?:\/\//i.test(url)) url='https://'+url;
+  const arr=recStore();
+  arr.unshift({
+    id: Date.now(), titulo, tipo: 'cuadernillo', materia, grado, url, descripcion,
+    autor: currentUser.name, fecha: new Date().toISOString().slice(0,10),
+    estado: 'activo', actualizado: new Date().toISOString()
+  });
+  guardarRecursos(arr);
+  recPendSet(true);
+  closeModal();
+  refrescar('cuadernillos');
+  toast('📚 Cuadernillo publicado');
+  if(navigator.onLine!==false) setTimeout(()=>{ recSubir(()=>{}, grado); }, 300);
+}
+function eliminarCuadernillo(id){
+  const arr=recStore();
+  const c=arr.find(x=>String(x.id)===String(id));
+  if(!c) return;
+  if(!cuadPuedeBorrar_(c)) return toast('🔒 Solo Dirección o quien lo subió puede eliminarlo');
+  if(!confirm('¿Eliminar el cuadernillo «'+c.titulo+'»?\n\nSe quitará para todos los usuarios.')) return;
+  c.estado='borrado';
+  c.actualizado=new Date().toISOString();
+  guardarRecursos(arr);
+  recPendSet(true);
+  refrescar('cuadernillos');
+  toast('🗑️ Cuadernillo eliminado');
+  if(navigator.onLine!==false) setTimeout(()=>{ recSubir(()=>{}, c.grado); }, 300);
+}
 
 // ACTIVIDADES - CORE INTERACTIVO
 function getAlumnoId(){ // unifica estudiante vs padre (padre actúa como hijo)
@@ -2885,33 +3218,36 @@ function renderActividades(){
   // Si está haciendo una tarea, mostrar el quiz
   if(doingTask) return renderDoingTask();
   // ☁️ al abrir la lista: trae tareas de otros equipos y comparte lo pendiente
-  if(!window.__tarSync){ setTimeout(()=>{ try{ tareasAutoSync(); }catch(e){} }, 900); }
+  if(!window.__tarSync || (Date.now() - (window.__tarSyncTs || 0) > 10000)){ window.__tarSync = false; setTimeout(()=>{ try{ tareasAutoSync(); if(typeof cuadernoBajar_==='function') cuadernoBajar_(currentUser.grado||currentUser.hijoGrado||'', '', (!isDoc?getAlumnoId():''), (ok)=>{if(ok) refrescar('actividades');}); }catch(e){} }, 400); }
 
   const isDoc=currentUser.role==='docente'||currentUser.role==='director';
   const isPadre=currentUser.role==='padre';
-  let acts=loadStore('actividades',[]).filter(a=>String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO');
+  const _borr = (typeof tarBorradasList_==='function') ? tarBorradasList_() : []; let acts=loadStore('actividades',[]).filter(a=>String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO' && _borr.indexOf(String(a.id))<0);
   if(!isDoc) acts=acts.filter(a=>a.grado===(currentUser.grado||currentUser.hijoGrado));
   // 👩‍🏫 el docente ve y crea SOLO en sus materias
-  if(currentUser.role==='docente') acts=acts.filter(a=>docenteDicta(a.materia));
+  if(currentUser.role==='docente') acts=acts.filter(a=>docenteDicta(a.materia) || String(a.creador||'')===String(currentUser.name||''));
+  const actsBase_ = acts.slice();
   if(filtroActTipo!=='Todas') acts=acts.filter(a=> (filtroActTipo==='Interactivas'? a.tipo==='interactiva' : a.tipo!=='interactiva'));
   const entregas=loadStore('entregasInteractivas',[]);
 
   return `<div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div><div class="card-title">✨ Tareas ${isPadre? 'de '+currentUser.hijo.split(' ')[0] : ''}</div><div class="card-sub" style="margin:0">${isDoc?'Cree tareas que se hacen y corrigen dentro de la app. Seguimiento automático por alumno.':(isPadre?`👁️ Solo lectura — tareas de ${currentUser.hijo}. Las realiza el estudiante desde su cuenta.`:'Todas tus tareas se hacen aquí dentro — sin salir de la app.')}</div></div>
-      ${isDoc?`<button class="btn btn-primary" onclick="openCrearInteractiva()">✨ ＋ Crear interactiva</button>`:''}
+      ${isDoc?`<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-ghost" onclick="tarSubir()">☁️ Reenviar al curso</button><button class="btn btn-ghost" onclick="openCrearTradicional_()">📸 ＋ Crear de cuaderno</button><button class="btn btn-primary" onclick="openCrearInteractiva()">✨ ＋ Crear interactiva</button></div>`:`<button class="btn btn-ghost" onclick="entSubir(()=>{});tarBajar((ok)=>{if(ok)navigate('actividades');else toast('No se encontraron tareas nuevas')})">🔄 Sincronizar tareas</button>`}
     </div>
     <div class="filters" style="margin-top:12px">
-      <button class="filter ${filtroActTipo==='Todas'?'active':''}" onclick="filtroActTipo='Todas';navigate('actividades')">Todas (${loadStore('actividades',[]).filter(a=>String(a.estado||'').toUpperCase()!=='ARCHIVADO'&&String(a.estado||'').toUpperCase()!=='BORRADO'&&(!isDoc? a.grado===(currentUser.grado||currentUser.hijoGrado):true)).length})</button>
-      <button class="filter ${filtroActTipo==='Interactivas'?'active':''}" onclick="filtroActTipo='Interactivas';navigate('actividades')">✨ Interactivas (${loadStore('actividades',[]).filter(a=>a.tipo==='interactiva'&&String(a.estado||'').toUpperCase()!=='ARCHIVADO'&&String(a.estado||'').toUpperCase()!=='BORRADO').length})</button>
+      <button class="filter ${filtroActTipo==='Todas'?'active':''}" onclick="filtroActTipo='Todas';navigate('actividades')">Todas (${actsBase_.length})</button>
+      <button class="filter ${filtroActTipo==='Interactivas'?'active':''}" onclick="filtroActTipo='Interactivas';navigate('actividades')">✨ Interactivas (${actsBase_.filter(a=>a.tipo==='interactiva').length})</button>
       <button class="filter ${filtroActTipo==='Tradicionales'?'active':''}" onclick="filtroActTipo='Tradicionales';navigate('actividades')">📷 Tradicionales</button>
       <span style="margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px">💡 Las interactivas quedan en la app y se corrigen solas</span>
     </div>
     ${acts.map(a=>{
       const alumnoId = getAlumnoId();
+      const entCuadAll = loadStore('entregasCuaderno', []);
+      const entCuad = (!isDoc && a.tipo!=='interactiva') ? entCuadAll.find(e=>String(e.tareaId)===String(a.id) && String(e.cedula)===String(alumnoId)) : null;
       const ent = !isDoc ? entregas.find(e=>e.tareaId===a.id && e.alumnoId===alumnoId) : null;
       // 📊 números REALES (antes eran inventados)
-      const misEnt = entregas.filter(e=>e.tareaId===a.id);
+      const misEnt = a.tipo==='interactiva' ? entregas.filter(e=>e.tareaId===a.id) : entCuadAll.filter(e=>String(e.tareaId)===String(a.id));
       const stats = isDoc ? {
         entregas: misEnt.length,
         total: (typeof alumnosCurso==='function' ? alumnosCurso().length : 0),
@@ -2929,9 +3265,10 @@ function renderActividades(){
           ${isPadre? `<div style="margin-top:6px;background:#EFF6FF;border:1px solid #BFDBFE;padding:6px 8px;border-radius:8px;font-size:11px">👁️ <b>Solo lectura</b> — tarea de <b>${currentUser.hijo}</b> (${alumnoId}). Las tareas las realiza el estudiante desde su cuenta; para consultas use <a href="#" onclick="navigate('mensajes');return false"><b>Mensajes</b></a>.</div>`:''}
           ${isDoc?`<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill pill-blue">📊 ${stats.entregas}/${stats.total} entregas</span><span class="pill pill-green">⭐ Promedio ${stats.promedio}</span><span class="pill pill-amber">⏱️ ${a.tiempo||'-'}</span></div>`:''}
           ${ent?`<div style="margin-top:8px;background:#FFFBEB;border:1px solid #FDE68A;padding:8px;border-radius:8px;font-size:12px">${isPadre?`Puntaje de la PWA de <b>${currentUser.hijo}</b> (no oficial): `:`Tu puntaje en la PWA (no oficial): `}<b>${ent.correctas}/${ent.total} correctas — ${ent.puntaje}/5</b> • <a href="#" onclick="verResultado(${a.id});return false">Ver corrección detallada</a></div>`:''}
+          ${entCuad?`<div style="margin-top:8px;background:${entCuad.estado==='Corregido'?'#ECFDF5':'#EFF6FF'};border:1px solid ${entCuad.estado==='Corregido'?'#A7F3D0':'#BFDBFE'};padding:8px;border-radius:8px;font-size:12px">📸 <b>${entCuad.estado==='Corregido' ? 'Corregida — Nota: '+entCuad.puntaje+'/'+(entCuad.puntajeMax||a.puntajeMax||5) : 'Foto subida a Google Drive'}</b>${entCuad.obs ? ' • ' + entCuad.obs : ''} • <a href="${entCuad.driveUrl}" target="_blank" rel="noopener"><b>👁️ Ver foto</b></a></div>`:''}
         </div>
         <div style="display:flex;flex-direction:column;gap:6px">
-          ${isDoc?`<button class="btn btn-primary" onclick="verSeguimiento(${a.id})">📊 Seguimiento</button><button class="btn btn-ghost" onclick="duplicarTarea(${a.id})">📋 Duplicar</button>` : (isPadre? (ent? `<button class="btn btn-ghost" onclick="verResultado(${a.id})">👁️ Ver nota de ${currentUser.hijo.split(' ')[0]}</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>` : `<button class="btn btn-ghost" onclick="toast('Solo lectura: ${currentUser.hijo.split(' ')[0]} la hace desde su usuario de estudiante')">👁️ Ver tarea</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>`) : `<button class="btn ${ent?'btn-ghost':'btn-primary'}" onclick="${a.tipo==='interactiva'?`iniciarTarea(${a.id})`:`entregarTradicional(${a.id})`}">${ent? (a.tipo==='interactiva'?'Ver nota':'Ver') : (a.tipo==='interactiva'?'✨ Hacer ahora':'📤 Entregar')}</button>`)}
+          ${isDoc?`<button class="btn btn-primary" onclick="verSeguimiento(${a.id})">📊 Seguimiento</button><button class="btn btn-ghost" onclick="duplicarTarea(${a.id})">📋 Duplicar</button>${esDirector()?`<button class="btn btn-ghost" style="color:#B91C1C;border-color:#FECACA" onclick="eliminarTareaDirector(${a.id})">🗑️ Eliminar</button>`:''}` : (isPadre? (ent? `<button class="btn btn-ghost" onclick="verResultado(${a.id})">👁️ Ver nota de ${currentUser.hijo.split(' ')[0]}</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>` : (entCuad ? `<button class="btn btn-ghost" onclick="window.open('${entCuad.driveUrl}','_blank','noopener')">👁️ Ver foto</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>` : `<button class="btn btn-ghost" onclick="toast('Solo lectura: ${currentUser.hijo.split(' ')[0]} la hace desde su usuario de estudiante')">👁️ Ver tarea</button><button class="btn btn-ghost" style="font-size:11px" onclick="navigate('mensajes')">✉️ Consultar</button>`)) : `<button class="btn ${(ent||entCuad)?'btn-ghost':'btn-primary'}" onclick="${a.tipo==='interactiva'?`iniciarTarea(${a.id})`:`entregarTradicional(${a.id})`}">${(ent||entCuad)? (a.tipo==='interactiva'?'Ver nota':'👁️ Ver / cambiar foto') : (a.tipo==='interactiva'?'✨ Hacer ahora':'📸 Subir foto')}</button>`)}
         </div>
       </div>`
     }).join('')}
@@ -3013,16 +3350,27 @@ function responderUnir(qid, idx, val){ responderPar(qid, idx, val); }
 
 
 
-function verSeguimiento(tareaId){
-  const tarea=loadStore('actividades',[]).find(a=>a.id===tareaId);
-  const entregas=loadStore('entregasInteractivas',[]).filter(e=>e.tareaId===tareaId);
+function verSeguimiento(tareaId, _sinSync){
+  const tarea=loadStore('actividades',[]).find(a=>String(a.id)===String(tareaId));
+  if(tarea && tarea.tipo !== 'interactiva') return verSeguimientoTradicional_(tareaId, _sinSync);
+  if(!_sinSync && typeof entBajar === 'function'){
+    entBajar((ok, det) => {
+      if(ok && det && (det.nuevos || det.actualizados)) verSeguimiento(tareaId, true);
+    }, false, tarea && tarea.grado);
+  }
+  const entregas=loadStore('entregasInteractivas',[]).filter(e=>String(e.tareaId)===String(tareaId));
   // alumnos reales del curso (los del padrón), no los de ejemplo
   const listaAl = (typeof alumnosCurso==='function')
     ? alumnosCurso().map(a=>({id:String(a.cedula), nombre:a.nombre}))
     : ALUMNOS_SEED.filter(a=>a.cursoId===tarea.cursoId).slice(0,12);
+  entregas.forEach(e => {
+    if(!listaAl.some(a => String(a.id) === String(e.alumnoId))){
+      listaAl.unshift({ id: String(e.alumnoId), nombre: String(e.alumnoNombre || e.alumnoId) });
+    }
+  });
   const brevesPend = entregas.reduce((s,e)=>s+(e.pendientesRevision||0),0);
   const totalPts = (tarea.preguntas||[]).reduce((s,p)=>s+(Number(p.puntos)||1),0);
-  openModal(`<h3>📊 Seguimiento — ${tarea.titulo}</h3><p style="font-size:12px;color:var(--muted)">${tarea.grado} • ${tarea.materia} • ${tarea.preguntas.length} ítems • ${totalPts} puntos${brevesPend?` · <b style="color:#92400E">${brevesPend} respuesta(s) breve(s) por revisar</b>`:''}</p>
+  openModal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">📊 Seguimiento — ${tarea.titulo}</h3><button class="btn btn-ghost" style="font-size:11.5px;padding:5px 10px" onclick="entBajar((ok,det)=>{verSeguimiento(${tareaId},true);toast(ok?'🔄 Entregas actualizadas ('+((det&&det.total)||0)+')':'⚠️ No se pudo actualizar')}, false, '${cotejoEsc_(tarea && tarea.grado || '')}')">🔄 Actualizar entregas</button></div><p style="font-size:12px;color:var(--muted)">${tarea.grado} • ${tarea.materia} • ${tarea.preguntas.length} ítems • ${totalPts} puntos${brevesPend?` · <b style="color:#92400E">${brevesPend} respuesta(s) breve(s) por revisar</b>`:''}</p>
     ${brevesPend?`<button class="btn btn-primary" style="width:100%;margin-top:8px;justify-content:center" onclick="corregirBreves(${tareaId})">✍️ Corregir respuestas breves</button>`:''}
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0"><div style="background:#ECFDF5;padding:10px;border-radius:10px;text-align:center"><b style="font-size:18px">${entregas.length}</b><br><span style="font-size:10px">ENTREGAS</span></div><div style="background:#EFF6FF;padding:10px;border-radius:10px;text-align:center"><b style="font-size:18px">${entregas.length? (entregas.reduce((s,e)=>s+e.puntaje,0)/entregas.length).toFixed(1) : '-'}</b><br><span style="font-size:10px">PROMEDIO</span></div><div style="background:#FFFBEB;padding:10px;border-radius:10px;text-align:center"><b style="font-size:18px">${Math.max(0,listaAl.length-entregas.length)}</b><br><span style="font-size:10px">PENDIENTES</span></div></div>
     <div style="max-height:260px;overflow:auto">
@@ -3032,14 +3380,14 @@ function verSeguimiento(tareaId){
         return `<div class="list-item"><div class="avatar">${a.nombre[0]}</div><div style="flex:1"><b style="font-size:13px">${a.nombre}</b> ${ent?`<span class="pill pill-green">${ent.puntaje}/5</span>${pend}`: `<span class="pill pill-amber">Pendiente</span>`}<br><span style="font-size:11px;color:var(--muted)">${ent? ent.correctas+'/'+ent.total+' perfectos · '+ent.porcentaje+'% · ' + new Date(ent.fecha).toLocaleDateString() : 'No entregó'}</span></div>${ent?`<button class="btn btn-primary" style="padding:6px 10px;font-size:11px" onclick="verEntregaAlumno(${tarea.id},'${a.id}')">👁️ Ver tarea</button>`:`<button class="btn btn-whatsapp" style="padding:6px 10px;font-size:11px" onclick="toast('WhatsApp recordatorio enviado')">💬 Recordar</button>`}</div>`
       }).join('')}
     </div>
-    <div style="margin-top:10px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:10px;font-size:12px">
-      <b>📋 ¿Querés que este puntaje cuente?</b><br>
-      La PWA <b>no carga nada automáticamente</b> en la planilla oficial. Si decidís que esta actividad cuente, pasá las notas a mano:
+    <div style="margin-top:10px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:10px;font-size:12px">
+      <b>📤 Pasar estos puntajes a la planilla oficial</b><br>
+      Elegí la casilla (ACT 1..12 o Proyecto) y enviá directo los puntajes ya corregidos a la planilla del curso:
       <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
-        <button class="btn btn-primary" style="font-size:12px;padding:7px 11px" onclick="copiarNotasPlanilla(${tareaId})">📋 Copiar lista de notas</button>
-        <button class="btn btn-ghost" style="font-size:12px;padding:7px 11px" onclick="descargarNotasPlanilla(${tareaId})">⬇️ Descargar CSV</button>
+        <button class="btn btn-primary" style="font-size:12px;padding:7px 11px" onclick="tareaEnviarPlanillaModal_(${tareaId})">📤 Enviar directo a la planilla</button>
+        <button class="btn btn-ghost" style="font-size:12px;padding:7px 11px" onclick="copiarNotasPlanilla(${tareaId})">📋 Copiar lista</button>
+        <button class="btn btn-ghost" style="font-size:12px;padding:7px 11px" onclick="descargarNotasPlanilla(${tareaId})">⬇️ CSV</button>
       </div>
-      <div style="font-size:11px;color:#92400E;margin-top:6px">Formato: <b>Alumno · Cédula · Nota (1-5)</b> — listo para pegar en la planilla.</div>
     </div>
     <div style="margin-top:10px;background:#F8FAFC;padding:10px;border-radius:10px;font-size:12px"><b>🔍 Análisis por pregunta:</b><br>${tarea.preguntas.map((p,i)=>{
         const correctas = entregas.filter(e=> e.detalle[i]?.esCorrecta).length;
@@ -3083,8 +3431,375 @@ function descargarNotasPlanilla(tareaId){
   a.click(); URL.revokeObjectURL(a.href);
   toast('⬇️ CSV descargado — abrilo en Excel y pegá en la planilla');
 }
+
+function tarBorradasList_(){
+  try { const a = loadStore('tar_borradas', []); return Array.isArray(a) ? a.map(String) : []; } catch(e){ return []; }
+}
+function tarBorradaAdd_(id){
+  const a = tarBorradasList_();
+  if(a.indexOf(String(id)) < 0){ a.push(String(id)); saveStore('tar_borradas', a); }
+}
+
+function eliminarTareaDirector(id){
+  if(!esDirector()) return toast('🔒 Solo Dirección puede eliminar tareas');
+  const acts = loadStore('actividades', []);
+  const t = acts.find(a => String(a.id) === String(id));
+  if(!t) return;
+  if(!confirm('🗑️ ¿Eliminar definitivamente "' + t.titulo + '"?\n\nSe borrará para Dirección, docentes y alumnos.')) return;
+
+  // 1) Registrar como borrada y marcar BORRADO localmente
+  tarBorradaAdd_(id);
+  t.estado = 'BORRADO';
+  saveStore('actividades', acts);
+  const ents = loadStore('entregasInteractivas', []);
+  saveStore('entregasInteractivas', ents.filter(e => String(e.tareaId) !== String(id)));
+
+  // 2) Pausar sync unos segundos mientras se marca BORRADO en las planillas
+  window.__tarSync = true;
+  window.__tarSyncTs = Date.now() + 8000;
+  const urls = (typeof tarUrlsDelGrado_ === 'function')
+    ? tarUrlsDelGrado_(t.grado || '', '', '')
+    : [];
+  const fb = (typeof alumnoApiUrl === 'function') ? alumnoApiUrl() : '';
+  if(fb && urls.indexOf(fb) < 0) urls.push(fb);
+  let pend = urls.length, okCont = 0;
+  if(!pend){ window.__tarSync = false; navigate('actividades'); return toast('🗑️ Tarea eliminada'); }
+  urls.forEach(u => {
+    try {
+      jsonpCall(u, { tardel: '1', id: String(id) }, (err, res) => {
+        const r = (err && !res) ? null : (res || err);
+        if(r && r.ok) okCont++;
+        pend--;
+        if(pend <= 0){
+          window.__tarSync = false;
+          toast(okCont ? '🗑️ Tarea eliminada definitivamente' : '⚠️ Se eliminó aquí, pero la planilla no respondió');
+        }
+      }, { timeout: 20000 });
+    } catch(e) { pend--; }
+  });
+  toast('🗑️ Eliminando tarea...');
+  navigate('actividades');
+}
+
 function duplicarTarea(id){ const acts=loadStore('actividades',[]); const t=acts.find(a=>a.id===id); const copy={...t, id: Date.now(), titulo: t.titulo + ' (copia)', cursoId: (t&&t.cursoId)||''}; acts.unshift(copy); saveStore('actividades',acts); toast('✅ Duplicada para otro curso'); navigate('actividades'); }
-function entregarTradicional(id){ openModal(`<h3>📤 Entrega tradicional</h3><p style="font-size:13px;color:var(--muted)">Esta tarea sí pide foto (ej: mapa a mano). Las interactivas no.</p><div style="border:2px dashed #CBD5E1;border-radius:12px;padding:16px;text-align:center;margin:10px 0"><div style="font-size:28px">📷</div><b>Sacar foto / elegir archivo</b></div><button class="btn btn-success" style="width:100%;justify-content:center" onclick="toast('✅ Foto enviada');closeModal()">Enviar</button>`); }
+/* ============================================================================
+ * 📸 TAREAS DE CUADERNO (TRADICIONALES) — FOTO A DRIVE + GOOGLE SHEETS
+ * ==========================================================================*/
+function cuadernoUrlDeGrado_(grado){
+  if(typeof tarUrlsDelGrado_ === 'function' && grado){
+    const us = tarUrlsDelGrado_(grado, '', '');
+    if(us && us.length) return us[0];
+  }
+  return (typeof alumnoApiUrl === 'function') ? alumnoApiUrl() : '';
+}
+
+function cuadernoBajar_(grado, tareaId, cedula, cb){
+  cb = cb || function(){};
+  const url = cuadernoUrlDeGrado_(grado);
+  if(!url) return cb(false, []);
+  const params = { cuadernoget: '1' };
+  if(tareaId) params.tareaId = String(tareaId);
+  if(cedula) params.cedula = String(cedula);
+  jsonpCall(url, params, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return cb(false, []);
+    const filas = Array.isArray(r.filas) ? r.filas : [];
+    const local = loadStore('entregasCuaderno', []);
+    filas.forEach(f => {
+      const idx = local.findIndex(x => String(x.tareaId) === String(f.tareaId) && String(x.cedula) === String(f.cedula));
+      if(idx >= 0) local[idx] = f;
+      else local.push(f);
+    });
+    saveStore('entregasCuaderno', local);
+    cb(true, filas);
+  }, { timeout: 25000 });
+}
+
+function openCrearTradicional_(){
+  const mats = currentUser.role === 'docente' ? materiasDelDocente() : MATERIAS_9NO;
+  const gradoIni = (currentUser.role === 'docente' && asisGradoActual()) ? asisGradoActual() : '9no Grado';
+  const delG = materiasDeGrado(gradoIni);
+  let matsOk = mats.filter(m => delG.indexOf(m) >= 0);
+  if(!matsOk.length) matsOk = (currentUser.role === 'docente' && mats.length) ? mats : (delG.length ? delG : mats);
+  const venceDef = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  openModal(`<h3 style="margin:0 0 4px">📸 Nueva tarea de cuaderno</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">El alumno resuelve en su cuaderno, saca una foto y se guarda en Google Drive con enlace automático en la planilla.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label style="font-size:12px;font-weight:700">Grado</label>
+        <select id="tTradGrado" class="select" onchange="tradCambioGrado_(this.value)" style="margin:4px 0 10px">${GRADOS.map(g=>`<option ${g===gradoIni?'selected':''}>${g}</option>`).join('')}</select></div>
+      <div><label style="font-size:12px;font-weight:700">Materia</label>
+        <select id="tTradMat" class="select" style="margin:4px 0 10px">${matsOk.map(m=>`<option>${m}</option>`).join('')}</select></div>
+    </div>
+    <label style="font-size:12px;font-weight:700">Título de la tarea</label>
+    <input id="tTradTit" class="input" placeholder="Ej: Ejercicios de análisis sintáctico — Pág. 42" style="margin:4px 0 10px">
+    <label style="font-size:12px;font-weight:700">Consigna / Qué debe hacer en su cuaderno</label>
+    <textarea id="tTradDesc" class="input" rows="3" placeholder="Ej: Resolvé los ejercicios 1 al 5 en tu cuaderno, escribí tu nombre arriba y subí una foto clara." style="margin:4px 0 10px"></textarea>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label style="font-size:12px;font-weight:700">Puntaje máximo</label>
+        <input id="tTradPts" type="number" min="1" max="100" value="5" class="input" style="margin:4px 0 10px"></div>
+      <div><label style="font-size:12px;font-weight:700">Fecha de entrega</label>
+        <input id="tTradVence" type="date" value="${venceDef}" class="input" style="margin:4px 0 10px"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="guardarTradicional_()">☁️ Publicar tarea</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+    </div>`);
+}
+
+function tradCambioGrado_(grado){
+  const sel = document.getElementById('tTradMat');
+  if(!sel) return;
+  const delG = materiasDeGrado(grado);
+  const propias = (currentUser.role === 'docente') ? materiasDelDocente() : [];
+  let mats = propias.filter(m => delG.indexOf(m) >= 0);
+  delG.forEach(m => { if(mats.indexOf(m) < 0) mats.push(m); });
+  if(!mats.length) mats = delG;
+  sel.innerHTML = mats.map(m => `<option>${m}</option>`).join('');
+}
+
+function guardarTradicional_(){
+  const grado = document.getElementById('tTradGrado').value;
+  const materia = document.getElementById('tTradMat').value;
+  const titulo = (document.getElementById('tTradTit').value || '').trim();
+  const desc = (document.getElementById('tTradDesc').value || '').trim();
+  const puntajeMax = Math.max(1, Number(document.getElementById('tTradPts').value || 5));
+  const vence = document.getElementById('tTradVence').value || new Date().toISOString().slice(0,10);
+  if(!titulo) return toast('Falta el título de la tarea');
+  const nueva = {
+    id: Date.now(),
+    titulo,
+    tipo: 'tradicional',
+    materia,
+    grado,
+    cursoId: (typeof cursoActivoId === 'function' ? cursoActivoId() : ''),
+    vence,
+    tiempo: 'Cuaderno',
+    puntajeMax,
+    desc: desc || 'Resolver en el cuaderno y subir foto.',
+    preguntas: [],
+    creador: currentUser.name,
+    estado: 'ACTIVO',
+    app: true
+  };
+  const acts = loadStore('actividades', []);
+  acts.unshift(nueva);
+  saveStore('actividades', acts);
+  closeModal();
+  navigate('actividades');
+  toast('📸 Tarea de cuaderno publicada');
+  try { if(typeof tarSubir === 'function') tarSubir(); } catch(e){}
+}
+
+function entregarTradicional(id){
+  const a = loadStore('actividades', []).find(x => String(x.id) === String(id));
+  if(!a) return toast('Tarea no encontrada');
+  const alumnoId = getAlumnoId();
+  const prev = loadStore('entregasCuaderno', []).find(e => String(e.tareaId) === String(a.id) && String(e.cedula) === String(alumnoId));
+  window.__fotoCuadB64 = '';
+  openModal(`<h3 style="margin:0 0 4px">📸 ${a.titulo}</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">${a.materia} • ${a.grado} • Puntaje máximo: <b>${a.puntajeMax||5} pts</b></p>
+    <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:13px;margin-bottom:10px">${a.desc || 'Resolver en el cuaderno y subir foto.'}</div>
+    ${prev ? `<div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:10px;font-size:12.5px;margin-bottom:10px">✅ Ya subiste una foto (${prev.estado}${prev.puntaje!==''&&prev.puntaje!==undefined?' • Nota: '+prev.puntaje+'/'+(prev.puntajeMax||a.puntajeMax||5):''}). <a href="${prev.driveUrl}" target="_blank" rel="noopener"><b>👁️ Ver foto actual</b></a></div>` : ''}
+    <div style="border:2px dashed #CBD5E1;border-radius:12px;padding:14px;text-align:center;margin:10px 0">
+      <div style="font-size:28px">📷</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px">${prev ? 'Cambiar foto del cuaderno' : 'Sacar foto o elegir imagen'}</div>
+      <input id="inpFotoCuad" type="file" accept="image/*" capture="environment" onchange="cuadernoPrepararFoto_(this)" style="max-width:100%;font-size:12px">
+      <div id="prevFotoCuad" style="margin-top:10px"></div>
+    </div>
+    <div id="estFotoCuad" style="font-size:12px;color:var(--muted);margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px">
+      <button id="btnSubirCuad" class="btn btn-success" style="flex:1;justify-content:center" onclick="cuadernoSubirFoto_(${a.id})">☁️ Subir foto a Google Drive</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cerrar</button>
+    </div>`);
+}
+
+function cuadernoPrepararFoto_(input){
+  const file = input && input.files && input.files[0];
+  const prevDiv = document.getElementById('prevFotoCuad');
+  const estDiv = document.getElementById('estFotoCuad');
+  if(!file){ window.__fotoCuadB64 = ''; if(prevDiv) prevDiv.innerHTML=''; return; }
+  if(estDiv) estDiv.textContent = '⏳ Comprimiendo imagen para que suba rápido...';
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const img = new Image();
+    img.onload = function(){
+      const maxDim = 1280;
+      let w = img.width, h = img.height;
+      if(w > maxDim || h > maxDim){
+        if(w >= h){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      window.__fotoCuadB64 = dataUrl;
+      const kb = Math.round((dataUrl.length * 0.75) / 1024);
+      if(prevDiv) prevDiv.innerHTML = `<img src="${dataUrl}" style="max-width:100%;max-height:200px;border-radius:8px;border:1px solid var(--border)">`;
+      if(estDiv) estDiv.textContent = `✅ Lista para subir (~${kb} KB). No ocupa espacio en la app.`;
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function cuadernoSubirFoto_(tareaId){
+  const a = loadStore('actividades', []).find(x => String(x.id) === String(tareaId));
+  if(!a) return;
+  if(!window.__fotoCuadB64) return toast('Primero sacá o elegí una foto de tu cuaderno');
+  const url = cuadernoUrlDeGrado_(a.grado);
+  if(!url) return toast('Este curso no tiene una planilla conectada');
+  const btn = document.getElementById('btnSubirCuad');
+  const est = document.getElementById('estFotoCuad');
+  if(btn){ btn.disabled = true; btn.textContent = '⏳ Subiendo a Google Drive...'; }
+  if(est) est.textContent = '☁️ Enviando imagen al Drive de la escuela...';
+
+  const alumnoId = getAlumnoId();
+  const uploadId = 'u_' + Date.now();
+  const payload = {
+    accion: 'subir_cuaderno',
+    t: (typeof API_TOKEN !== 'undefined' ? API_TOKEN : '1281katuete'),
+    uploadId,
+    tareaId: String(a.id),
+    grado: a.grado || '',
+    materia: a.materia || '',
+    tituloTarea: a.titulo || '',
+    cedula: String(alumnoId),
+    alumno: currentUser.name || '',
+    puntajeMax: Number(a.puntajeMax || 5),
+    mimeType: 'image/jpeg',
+    base64: window.__fotoCuadB64
+  };
+
+  fetch(url, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    let intentos = 0;
+    const verificar = () => {
+      intentos++;
+      cuadernoBajar_(a.grado, a.id, alumnoId, (ok, filas) => {
+        const enc = filas && filas.find(f => String(f.tareaId) === String(a.id) && String(f.cedula) === String(alumnoId));
+        if(enc && enc.driveUrl){
+          window.__fotoCuadB64 = '';
+          closeModal();
+          refrescar('actividades');
+          toast('✅ Foto guardada en Drive y registrada en la planilla');
+        } else if(intentos < 4){
+          setTimeout(verificar, 1800);
+        } else {
+          if(btn){ btn.disabled = false; btn.textContent = '☁️ Subir foto a Google Drive'; }
+          if(est) est.textContent = '⚠️ Se envió, pero tardó en confirmar. Tocá Sincronizar en unos segundos.';
+        }
+      });
+    };
+    setTimeout(verificar, 1800);
+  }).catch(() => {
+    if(btn){ btn.disabled = false; btn.textContent = '☁️ Subir foto a Google Drive'; }
+    toast('⚠️ Error de conexión al subir la foto');
+  });
+}
+
+function verSeguimientoTradicional_(tareaId, _sinSync){
+  const tarea = loadStore('actividades', []).find(a => String(a.id) === String(tareaId));
+  if(!tarea) return;
+  if(!_sinSync){
+    cuadernoBajar_(tarea.grado, tarea.id, '', (ok, filas) => {
+      if(ok) verSeguimientoTradicional_(tareaId, true);
+    });
+  }
+  const entregas = loadStore('entregasCuaderno', []).filter(e => String(e.tareaId) === String(tareaId));
+  const listaAl = (typeof alumnosCurso === 'function')
+    ? alumnosCurso().map(a => ({ id: String(a.cedula), nombre: a.nombre }))
+    : [];
+  entregas.forEach(e => {
+    if(!listaAl.some(a => String(a.id) === String(e.cedula))){
+      listaAl.unshift({ id: String(e.cedula), nombre: String(e.alumno || e.cedula) });
+    }
+  });
+  const maxP = Number(tarea.puntajeMax || 5);
+  openModal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h3 style="margin:0">📸 Entregas de cuaderno — ${tarea.titulo}</h3>
+      <button class="btn btn-ghost" style="font-size:11.5px;padding:5px 10px" onclick="cuadernoBajar_('${cotejoEsc_(tarea.grado)}','${tarea.id}','',()=>{verSeguimientoTradicional_(${tarea.id},true);toast('🔄 Lista actualizada')})">🔄 Actualizar</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted)">${tarea.grado} • ${tarea.materia} • Puntaje máximo: <b>${maxP} pts</b> • ${entregas.length} foto(s) subida(s)</p>
+    <div style="max-height:300px;overflow:auto;margin:10px 0">
+      ${listaAl.map(a => {
+        const ent = entregas.find(e => String(e.cedula) === String(a.id));
+        const cid = 'c_' + String(a.id).replace(/[^a-zA-Z0-9]/g,'');
+        return `<div class="list-item" style="align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="avatar">${(a.nombre||'A')[0]}</div>
+          <div style="flex:1;min-width:160px">
+            <b style="font-size:13px">${a.nombre}</b>
+            ${ent ? `<span class="pill ${ent.estado==='Corregido'?'pill-green':'pill-blue'}" style="font-size:10px">${ent.estado}</span>` : `<span class="pill pill-amber" style="font-size:10px">Pendiente</span>`}
+            <br><span style="font-size:11px;color:var(--muted)">${ent ? ent.fecha : 'Sin foto aún'}</span>
+          </div>
+          ${ent ? `<button class="btn btn-ghost" style="padding:6px 9px;font-size:11.5px" onclick="window.open('${ent.driveUrl}','_blank','noopener')">👁️ Ver foto</button>
+            <input id="pt_${cid}" type="number" min="0" max="${maxP}" value="${ent.puntaje!==''&&ent.puntaje!==undefined?ent.puntaje:''}" placeholder="Pts" class="input" style="width:62px;padding:5px 6px;font-size:12px">
+            <input id="ob_${cid}" type="text" value="${cotejoEsc_(ent.obs||'')}" placeholder="Obs." class="input" style="width:110px;padding:5px 6px;font-size:12px">
+            <button class="btn btn-primary" style="padding:6px 9px;font-size:11.5px" onclick="cuadernoGuardarNota_(${tarea.id},'${cotejoEsc_(a.id)}','${cid}')">💾</button>` : ''}
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:10px;font-size:12px">
+      <b>📤 Pasar estos puntajes a la planilla oficial</b><br>
+      Una vez corregidas las fotos, enviá directo los puntajes a la casilla ACT o Proyecto del curso:
+      <div style="margin-top:8px">
+        <button class="btn btn-primary" style="font-size:12px;padding:7px 12px" onclick="cuadernoPrepararYEnviarPlanilla_(${tarea.id})">📤 Enviar directo a la planilla</button>
+      </div>
+    </div>`);
+}
+
+function cuadernoGuardarNota_(tareaId, cedula, cid){
+  const tarea = loadStore('actividades', []).find(a => String(a.id) === String(tareaId));
+  if(!tarea) return;
+  const ptEl = document.getElementById('pt_' + cid);
+  const obEl = document.getElementById('ob_' + cid);
+  const puntaje = ptEl ? ptEl.value : '';
+  const obs = obEl ? obEl.value : '';
+  if(puntaje === '') return toast('Ingresá un puntaje');
+  const url = cuadernoUrlDeGrado_(tarea.grado);
+  if(!url) return toast('Planilla no conectada');
+  jsonpCall(url, { cuadernocalif: '1', tareaId: String(tareaId), cedula: String(cedula), puntaje: String(puntaje), obs: String(obs) }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('⚠️ No se pudo guardar en la planilla');
+    const local = loadStore('entregasCuaderno', []);
+    const ent = local.find(e => String(e.tareaId) === String(tareaId) && String(e.cedula) === String(cedula));
+    if(ent){ ent.puntaje = Number(puntaje); ent.obs = obs; ent.estado = 'Corregido'; saveStore('entregasCuaderno', local); }
+    toast('💾 Nota guardada (' + puntaje + ' pts)');
+  }, { timeout: 20000 });
+}
+
+function cuadernoPrepararYEnviarPlanilla_(tareaId){
+  const tarea = loadStore('actividades', []).find(a => String(a.id) === String(tareaId));
+  if(!tarea) return;
+  const local = loadStore('entregasCuaderno', []);
+  const url = cuadernoUrlDeGrado_(tarea.grado);
+  let cambios = 0;
+  local.filter(e => String(e.tareaId) === String(tareaId)).forEach(ent => {
+    const cid = 'c_' + String(ent.cedula).replace(/[^a-zA-Z0-9]/g,'');
+    const ptEl = document.getElementById('pt_' + cid);
+    const obEl = document.getElementById('ob_' + cid);
+    if(ptEl && ptEl.value !== ''){
+      const nuevoPt = Number(ptEl.value);
+      const nuevaObs = obEl ? obEl.value : (ent.obs || '');
+      if(ent.puntaje !== nuevoPt || String(ent.obs||'') !== String(nuevaObs)){
+        ent.puntaje = nuevoPt;
+        ent.obs = nuevaObs;
+        ent.estado = 'Corregido';
+        cambios++;
+        if(url){
+          try { jsonpCall(url, { cuadernocalif: '1', tareaId: String(tareaId), cedula: String(ent.cedula), puntaje: String(nuevoPt), obs: String(nuevaObs) }, ()=>{}, { timeout: 15000 }); } catch(e){}
+        }
+      }
+    }
+  });
+  if(cambios > 0) saveStore('entregasCuaderno', local);
+  tareaEnviarPlanillaModal_(tareaId);
+}
 
 
 
@@ -3188,7 +3903,7 @@ function recalcularEntrega(entrega, tarea) {
     const pts = Number(p.puntos) || 1;
     total += pts;
     const det = (entrega.detalle || [])[i] || {};
-    let f = det.fraccion != null ? det.fraccion : 0;
+    let f = det.fraccion != null ? det.fraccion : (det.esCorrecta ? 1 : 0);
     if (entrega.manual && entrega.manual[p.id] != null) f = Number(entrega.manual[p.id]);
     if (det.estado === 'revisar' && !(entrega.manual && entrega.manual[p.id] != null)) pendientes++;
     logrado += pts * f;
@@ -5062,6 +5777,9 @@ function famSubir_(av, cb) {
     familias: Number(av.familias || 0), estado: 'ACTIVO',
     destino: String(av.destino || 'CURSO').toUpperCase(), alumno: String(av.alumno || '') }]);
   jsonpCall(url, { famsave: '1', d: d }, (res) => {
+    if (res && res.ok) {
+      pushEnviarFamilia_({ titulo: av.titulo || 'Aviso escolar', mensaje: av.mensaje || '', curso: av.cursoKey || '', cedula: av.alumno || '' });
+    }
     cb(!!(res && res.ok), res);
   }, { timeout: 45000 });
 }
@@ -5712,7 +6430,7 @@ function renderNotifs(){
   const notifs=loadStore('notifs',[]).filter(n=>String(n.estado||'ACTIVO').toUpperCase()==='ACTIVO'), isDoc=currentUser.role==='docente'||currentUser.role==='director', isPadre=currentUser.role==='padre';
   const hayNoLeidas=notifs.some(n=>n.unread);
   return `<div class="grid2"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><div class="card-title">🔔 Notificaciones</div><div class="card-sub">${isDoc?'Avisos publicados en la PWA · sincronizados entre dispositivos':'Avisos de la escuela — solo lectura'}</div></div>${hayNoLeidas?`<button class="btn btn-ghost" style="font-size:12px" onclick="notifMarcarLeidas_()">✓ Marcar leídas</button>`:''}</div>${isPadre?`<div style="background:#EFF6FF;border:1px solid #BFDBFE;padding:8px;border-radius:8px;font-size:11px;margin-bottom:8px">👪 Usted <b>solo ve</b> los avisos — no puede enviar. Los envía el docente/dirección.</div>`:''}${notifs.map(n=>`<div class="notif ${n.unread?'unread':''}"><span style="font-size:18px">${n.unread?'🔵':'✅'}</span><div style="flex:1"><b style="font-size:13px">${contenidoAdminEsc_(n.titulo)}</b><p style="font-size:12px;color:var(--muted)">${contenidoAdminEsc_(n.desc)}</p><span style="font-size:11px" class="pill pill-gray">${contenidoAdminEsc_(n.fecha)} • ${contenidoAdminEsc_(n.para)}</span></div></div>`).join('')}</div>
-  <div>${isDoc?`<div class="card"><div class="card-title">📢 Enviar aviso</div><select id="notifPara" class="select" style="margin:6px 0"><option>Todos</option>${cursos.map(c=>`<option>${c.nombre}</option>`).join('')}</select><input id="notifTit" class="input" placeholder="Título" style="margin:6px 0"><textarea id="notifDesc" class="textarea" placeholder="Mensaje..."></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" style="flex:1" onclick="enviarNotif()">📲 Enviar</button><button class="btn btn-whatsapp" onclick="enviarNotifWA()">💬 +WhatsApp</button></div></div>`: `<div class="card"><div class="card-title">📲 Tus avisos — solo lectura</div><p style="font-size:13px;color:var(--muted)">${isPadre?`Usted ve los avisos de <b>${currentUser.hijo}</b>. No puede enviar — solo la escuela envía.`:`Recibís todo en la PWA.`}</p><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="toast('🔔 Notificaciones activas')">Activar push</button></div>`}
+  <div>${isDoc?`<div class="card"><div class="card-title">📢 Enviar aviso</div><select id="notifPara" class="select" style="margin:6px 0"><option>Todos</option>${cursos.map(c=>`<option>${c.nombre}</option>`).join('')}</select><input id="notifTit" class="input" placeholder="Título" style="margin:6px 0"><textarea id="notifDesc" class="textarea" placeholder="Mensaje..."></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" style="flex:1" onclick="enviarNotif()">📲 Enviar</button><button class="btn btn-whatsapp" onclick="enviarNotifWA()">💬 +WhatsApp</button></div></div>`: `<div class="card"><div class="card-title">📲 Tus avisos — solo lectura</div><p style="font-size:13px;color:var(--muted)">${isPadre?`Usted ve los avisos de <b>${currentUser.hijo}</b>. No puede enviar — solo la escuela envía.`:`Recibís todo en la PWA.`}</p><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="pushActivarUI()">🔔 Activar notificaciones en este celular</button></div>`}
   <div class="card" style="margin-top:14px"><div class="card-title">💬 WhatsApp</div>
     <p style="font-size:12px;color:#475569">Se abre una conversación por familia con el mensaje ya escrito (gratis, sin cuenta de Meta).
     Usa el <b>celular del padre</b> cargado en 👥 Alumnos.<br>
@@ -5727,7 +6445,11 @@ function enviarNotif(){
   const a=loadStore('notifs',[]);a.unshift(n);saveStore('notifs',a);navigate('notifs');toast('⏳ Publicando aviso…');
   const url=comUrl();if(!url)return toast('⚠️ Quedó en este equipo; falta enlace del servidor');
   jsonpCall(url,{notifsave:'1',id:n.id,fecha:n.fecha,titulo:n.titulo,mensaje:n.desc,destino:destino,autor:n.autor},(r)=>{
-    if(r&&r.ok)toast('✅ Aviso publicado y sincronizado');else toast('⚠️ No se sincronizó: '+((r&&r.error)||'revisar conexión'));
+    if(r&&r.ok){
+      const cKey = (cursoSel && typeof notasApiKey_==='function') ? notasApiKey_(cursoSel.grado, cursoSel.turno, cursoSel.seccion||'A') : (para==='Todos'?'Todos':destino);
+      pushEnviarFamilia_({ titulo: n.titulo, mensaje: n.desc, curso: cKey });
+      toast('✅ Aviso publicado y sincronizado');
+    }else toast('⚠️ No se sincronizó: '+((r&&r.error)||'revisar conexión'));
   },{timeout:45000});
 }
 /** 📲 Guarda el aviso en la app y ADEMÁS abre la lista de familias por WhatsApp. */
@@ -5938,10 +6660,10 @@ function padronCursoPull_(cursoObj,cb){
         ci=soloDig(f.cedula||f.ci||f.codigo); nom=String(f.nombre||''); cel=String(f.celPadre||f.cel||''); pin=String(f.pin||''); est=String(f.estado||'activo');
       }
       if(!ci) return;
+      const old=local.find(x=>soloDig(x.cedula)===ci);
       const reg={codigo:ci,cedula:ci,nombre:nom,grado:cursoObj.grado,turno:cursoObj.turno,seccion:cursoObj.seccion,
         curso:cursoObj.curso,pin:pinBonito(pin||ci.slice(-4)),estado:est.toLowerCase(),
-        celPadre:cel,verif:'',roster2027:usaAlum?'ALUMNOS':'COMUNICACION'};
-      const old=local.find(x=>soloDig(x.cedula)===ci);
+        celPadre:cel||(old&&old.celPadre)||'',verif:'',roster2027:usaAlum?'ALUMNOS':'COMUNICACION'};
       if(old){
         Object.assign(old,reg);
         actualizados++;
@@ -5959,21 +6681,29 @@ function padron1TAPull_(cb){ return padronCursoPull_(ROSTER_2027_CURSOS[1], cb);
 function padronTodosPull_(cb){
   cb=cb||function(){};
   const ejecutar=()=>{
-    const lista = rosterCursosActivos_();
-    let idx=0, okAny=false, total=0, nuevos=0, actualizados=0, errores=[];
-    const paso=()=>{
-      if(idx>=lista.length){
-        return cb(okAny, okAny ? {nuevos,actualizados,total} : (errores.join(' · ')||'No se pudo sincronizar'));
+    const lista = rosterCursosActivos_().filter(c => !!getNotasApiUrl(c.grado, c.turno, c.seccion));
+    if(!lista.length) return cb(false, 'No hay cursos conectados todavía');
+    let idx=0, activos=0, okAny=false, total=0, nuevos=0, actualizados=0, errores=[];
+    const lanzar=()=>{
+      while(activos < 4 && idx < lista.length){
+        const c = lista[idx++];
+        activos++;
+        padronCursoPull_(c,(ok,det)=>{
+          activos--;
+          if(ok){
+            okAny=true; total+=(det.total||0); nuevos+=(det.nuevos||0); actualizados+=(det.actualizados||0);
+            if((det.nuevos||det.actualizados) && (currentView==='alumnos'||currentView==='asistencia'||currentView==='dashboard')){
+              try{ refrescar(currentView); }catch(e){}
+            }
+          } else { errores.push(c.label+': '+det); }
+          if(idx >= lista.length && activos === 0){
+            return cb(okAny, okAny ? {nuevos,actualizados,total} : (errores.join(' · ')||'No se pudo sincronizar'));
+          }
+          lanzar();
+        });
       }
-      const c=lista[idx++];
-      if(!getNotasApiUrl(c.grado, c.turno, c.seccion)){ paso(); return; }
-      padronCursoPull_(c,(ok,det)=>{
-        if(ok){ okAny=true; total+=(det.total||0); nuevos+=(det.nuevos||0); actualizados+=(det.actualizados||0); }
-        else { errores.push(c.label+': '+det); }
-        paso();
-      });
     };
-    paso();
+    lanzar();
   };
   if(cursosApiUrl_() && navigator.onLine!==false){
     cursosCentralPull_(()=>ejecutar());
@@ -6080,6 +6810,7 @@ function renderAlumnos(){
         <button class="btn btn-ghost" onclick="importarAlumnosModal()">⬆️ Importar Excel/CSV</button>
         <button class="btn btn-ghost" onclick="exportarAlumnosCSV()">⬇️ Exportar</button>
         <button class="btn btn-ghost" onclick="navigate('movimientos')">🎓 Movimientos</button>
+        <button class="btn btn-ghost" onclick="openConfigPlanilla()">🔗 Planillas por curso</button>
       </div>
     </div>
     ${alumnosPendiente() ? `<div style="background:#FEF2F2;border:2px solid #FCA5A5;border-radius:12px;padding:11px 13px;margin-top:10px">
@@ -6092,6 +6823,7 @@ function renderAlumnos(){
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px">
       ${alumnosBadge()}
       <button class="btn btn-ghost" onclick="alumnosSubirUI()">☁️ Subir fichas a la planilla</button>
+      <button class="btn btn-primary" onclick="toast('⏳ Bajando alumnos de todos los cursos...');padronTodosPull_((ok,det)=>{refrescar('alumnos');toast(ok?'✅ Padrón actualizado: '+det.total+' alumnos':'⚠️ '+det);})">🔄 Actualizar todos los cursos</button>
       <button class="btn btn-ghost" onclick="alumnosBajarUI()">⬇️ Traer fichas de la planilla</button>
       <button class="btn btn-ghost" onclick="padron1MAPull_(function(ok,d){toast(ok?'☁️ 1.º mañana A actualizado: '+d.total+' alumnos':'⚠️ '+d);refrescar('alumnos')})">⬇️ Actualizar 1.º mañana A 2027</button>
       <button class="btn btn-ghost" onclick="padron1TAPull_(function(ok,d){toast(ok?'☁️ 1.º tarde A actualizado: '+d.total+' alumnos':'⚠️ '+d);refrescar('alumnos')})">⬇️ Actualizar 1.º tarde A 2027</button>
@@ -7325,10 +8057,10 @@ function contenidoAdminCambiar_(tipo,idCod,estado){
 
 /* Módulos permitidos por rol. Si no está en la lista, no entra. */
 const PERMISOS = {
-  director: ['dashboard', 'alumnos', 'movimientos', 'docentes', 'asistencia', 'familias', 'actividades',
+  director: ['dashboard', 'alumnos', 'movimientos', 'docentes', 'asistencia', 'familias', 'actividades', 'cotejo',
     'calificaciones', 'uniforme', 'aporte', 'informes', 'mensajes', 'cuadernillos', 'recursos',
     'notifs', 'reportes', 'diagnostico', 'comunicados', 'gestioncontenido', 'plataformas'],
-  docente: ['dashboard', 'asistencia', 'actividades', 'calificaciones',
+  docente: ['dashboard', 'asistencia', 'actividades', 'cotejo', 'calificaciones',
     'informes', 'mensajes', 'cuadernillos', 'recursos', 'avisos', 'plataformas', 'familias', 'uniforme'],
   estudiante: ['dashboard', 'avisosfam', 'actividades', 'calificaciones', 'asistencia',
     'uniforme', 'cuadernillos', 'recursos', 'notifs'],
@@ -7760,7 +8492,7 @@ function puedeEditarRecurso(r) {
 
 /** Lo que ve cada rol. */
 function recursosVisibles() {
-  let arr = recStore().filter(r => r.estado !== 'borrado');
+  let arr = recStore().filter(r => r.estado !== 'borrado' && r.tipo !== 'cuadernillo');
   if (currentUser.role === 'docente') {
     // el docente ve todo el material de su grado, no solo el suyo
     const g = currentUser.grado || '9no Grado';
@@ -8326,9 +9058,13 @@ function recRegistro(r) {
     sep(r.url), sep(r.descripcion), sep(r.autor), sep(r.fecha), sep(r.estado || 'activo')].join('|');
 }
 
-function recSubir(cb) {
+function recSubir(cb, targetGrado) {
   cb = cb || function () { };
-  const url = alumnoApiUrl();
+  let url = alumnoApiUrl();
+  if (targetGrado && targetGrado !== 'Todos' && typeof tarUrlsDelGrado_ === 'function') {
+    const us = tarUrlsDelGrado_(targetGrado, '', '');
+    if (us && us.length) url = us[0];
+  }
   if (!url) return cb(false, 'La PWA no tiene configurado el enlace de la planilla');
   const arr = recStore();   // incluye los 'borrado': así la baja también llega a la planilla
   if (!arr.length) return cb(false, 'No hay recursos cargados');
@@ -8410,7 +9146,7 @@ function recAutoBajar() {
   if (navigator.onLine === false) return;
   if (window.__recBajando) return;
   window.__recBajando = true;
-  recBajar((ok) => { if (ok) { try { refrescar('recursos'); } catch (e) { } } });
+  recBajar((ok) => { if (ok) { try { refrescar('recursos'); refrescar('cuadernillos'); } catch (e) { } } });
 }
 
 /* ============================================================================
@@ -8435,9 +9171,44 @@ function tandasDe(regs, maximo) {
 }
 
 /** Sube registros en tandas y avisa al final. param = 'tar' | 'ent' | 'rec' */
-function subirTandas(param, regs, cb) {
+function tarUrlsDelGrado_(grado, turno, seccion) {
+  const g = String(grado || asisGradoActual() || '').trim();
+  const t = String(turno || '').trim();
+  const sec = String(seccion || '').trim().toUpperCase();
+  const out = [];
+  const pushU = (u) => {
+    u = String(u || '').trim();
+    if (u && out.indexOf(u) < 0) out.push(u);
+  };
+  if (g && t) pushU(getNotasApiUrl(g, t, sec || 'A'));
+  if (!out.length && g) pushU(getNotasApiUrl(g, '', sec));
+  try {
+    const map = Object.assign({}, NOTAS_API_URLS, loadStore('notasApiUrls', {}));
+    const prefG = (g ? g.toLowerCase() + '|' : '');
+    Object.keys(map).forEach(k => {
+      if (!prefG || String(k).toLowerCase().indexOf(prefG) !== 0) return;
+      if (sec) {
+        const partes = String(k).split('|');
+        const kSec = (partes[2] || '').trim().toUpperCase();
+        if (kSec && kSec !== sec) return;
+      }
+      pushU(map[k]);
+    });
+  } catch (e) { }
+  try {
+    (typeof cursosCentralStore_ === 'function' ? cursosCentralStore_() : []).forEach(c => {
+      if (!c || !c.url || String(c.estado || 'ACTIVO').toUpperCase() !== 'ACTIVO') return;
+      if (g && String(c.grado || '').trim().toLowerCase() !== g.toLowerCase()) return;
+      if (sec && c.seccion && String(c.seccion).trim().toUpperCase() !== sec) return;
+      pushU(c.url);
+    });
+  } catch (e) { }
+  if (!out.length && !g) pushU(alumnoApiUrl());
+  return out;
+}
+
+function subirTandasAUrl_(url, param, regs, cb) {
   cb = cb || function () { };
-  const url = alumnoApiUrl();
   if (!url) return cb(false, 'La PWA no tiene configurado el enlace de la planilla');
   if (!regs.length) return cb(false, 'No hay nada para subir');
   const tandas = tandasDe(regs);
@@ -8445,12 +9216,18 @@ function subirTandas(param, regs, cb) {
   const siguiente = () => {
     if (i >= tandas.length) return cb(true, { enviados: enviados, tandas: tandas.length });
     const params = {}; params[param] = '1'; params.d = tandas[i].join(';');
-    jsonpCall(url, params, (res) => {
-      if (res && res.ok) { enviados += (res.agregados || 0) + (res.actualizados || 0); i++; return siguiente(); }
-      cb(false, (res && res.error) || 'La planilla no respondió');
+    jsonpCall(url, params, (err, res) => {
+      const r = (err && !res) ? null : (res || err);
+      if (r && r.ok) { enviados += (r.agregados || 0) + (r.actualizados || 0); i++; return siguiente(); }
+      cb(false, (r && r.error) || 'La planilla no respondió');
     }, { timeout: 45000 });
   };
   siguiente();
+}
+
+function subirTandas(param, regs, cb) {
+  const urls = tarUrlsDelGrado_(asisGradoActual(), asisTurnoActual(), asisSeccionActual());
+  subirTandasAUrl_(urls[0] || alumnoApiUrl(), param, regs, cb);
 }
 
 /** Google Sheets devuelve las fechas como "Sat Oct 31 2026 00:00:00 GMT-0400".
@@ -8475,7 +9252,7 @@ function tareaRegistro(t) {
   const json = encodeURIComponent(JSON.stringify({
     id: t.id, titulo: t.titulo, materia: t.materia, grado: t.grado, vence: t.vence,
     intentos: t.intentos, tiempo: t.tiempo, desc: t.desc, tipo: t.tipo,
-    creador: t.creador, puntos: t.puntos, preguntas: t.preguntas || [],
+    creador: t.creador, puntos: t.puntos, puntajeMax: t.puntajeMax || t.puntos || 5, preguntas: t.preguntas || [],
     materialTexto: t.materialTexto || '', materialUrl: t.materialUrl || ''
   }));
   const sep = v => String(v == null ? '' : v).replace(/[|;]/g, ' ');
@@ -8489,70 +9266,120 @@ function tareaRegistro(t) {
 function tarSubir(cb) {
   cb = cb || function () { };
   // solo las creadas en la app por un docente (las de ejemplo NO se comparten)
-  const acts = loadStore('actividades', []).filter(a => a.app === true && a.tipo === 'interactiva' && (a.preguntas || []).length && String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO');
-  if (!acts.length) return cb(false, 'Todavía no hay tareas interactivas');
+  const acts = loadStore('actividades', []).filter(a => a.app === true && ((a.tipo === 'interactiva' && (a.preguntas || []).length) || a.tipo === 'tradicional') && String(a.estado||'').toUpperCase()!=='ARCHIVADO' && String(a.estado||'').toUpperCase()!=='BORRADO');
+  if (!acts.length) return cb(false, 'Todavía no hay tareas para subir');
   const regs = acts.map(tareaRegistro);
   if (regs.some(r => r.length > 12000)) {
     toast('⚠️ Esa tarea es muy larga para compartir. Queda en este equipo.');
     return cb(false, 'Tarea demasiado grande');
   }
   toast('☁️ Compartiendo la tarea…');
-  subirTandas('tar', regs, (ok, det) => {
-    tarMarcarSync(ok ? 'ok' : 'err', ok ? acts.length + ' tareas' : det);
-    tarPendSet(!ok);
-    if (ok) toast('☁️ Tarea compartida: la ven todos los alumnos');
-    cb(ok, det);
+  const porUrl = {};
+  acts.forEach((a, idx) => {
+    let urls = [];
+    if (a.grado && a.grado === asisGradoActual()) {
+      urls = tarUrlsDelGrado_(a.grado, asisTurnoActual(), asisSeccionActual());
+    }
+    if (!urls.length && a.grado) urls = tarUrlsDelGrado_(a.grado, '', '');
+    if (!urls.length) urls = tarUrlsDelGrado_(asisGradoActual(), asisTurnoActual(), asisSeccionActual());
+    urls.forEach(u => {
+      if (!u) return;
+      if (!porUrl[u]) porUrl[u] = [];
+      if (porUrl[u].indexOf(regs[idx]) < 0) porUrl[u].push(regs[idx]);
+    });
   });
+  const listaUrls = Object.keys(porUrl);
+  if (!listaUrls.length) return cb(false, 'La PWA no tiene configurado el enlace de la planilla');
+  let i = 0, okAlguna = false, ultimoErr = '';
+  const sig = () => {
+    if (i >= listaUrls.length) {
+      tarMarcarSync(okAlguna ? 'ok' : 'err', okAlguna ? acts.length + ' tareas' : ultimoErr);
+      tarPendSet(!okAlguna);
+      if (okAlguna) toast('☁️ Tarea compartida: la ven todos los alumnos');
+      return cb(okAlguna, ultimoErr);
+    }
+    const u = listaUrls[i++];
+    subirTandasAUrl_(u, 'tar', porUrl[u], (ok, det) => {
+      if (ok) okAlguna = true; else ultimoErr = det || 'Error';
+      sig();
+    });
+  };
+  sig();
 }
 
 /** Trae las tareas publicadas por otros equipos y las suma a la lista local. */
-function tarBajar(cb) {
+function tarBajar(cb, _reintento) {
   cb = cb || function () { };
-  const url = alumnoApiUrl();
-  if (!url) return cb(false, 'sin enlace');
-  jsonpCall(url, { target: '1' }, (res) => {
-    if (!res || !res.ok) return cb(false, (res && res.error) || 'La planilla no respondió');
-    const filas = res.filas || [];
-    if (!filas.length) return cb(true, { nuevos: 0, total: loadStore('actividades', []).length });
-    const local = loadStore('actividades', []);
-    let nuevos = 0, actualizados = 0;
-    filas.forEach(f => {
-      let obj = null;
-      try { obj = JSON.parse(decodeURIComponent(f[12] || '')); } catch (e) { return; }
-      if (!obj || !obj.id) return;
-      const ya = local.findIndex(x => String(x.id) === String(obj.id));
-      const estadoServidor = String(f[11] || 'ACTIVO').toUpperCase();
-      if (estadoServidor === 'ARCHIVADO' || estadoServidor === 'BORRADO') {
-        if (ya >= 0 && String(local[ya].estado || '').toUpperCase() !== estadoServidor) { local[ya].estado = estadoServidor; actualizados++; }
-        return;
-      }
-      const tarea = {
-        id: obj.id, titulo: obj.titulo || f[1], materia: obj.materia || f[2], grado: obj.grado || f[3],
-        vence: fechaLimpia(obj.vence || f[4]), intentos: Number(obj.intentos || f[5] || 1), tiempo: obj.tiempo || f[6],
-        desc: obj.desc || '', tipo: 'interactiva', creador: obj.creador || f[8],
-        puntos: Number(obj.puntos || f[7] || 0), preguntas: obj.preguntas || [],
-        materialTexto: obj.materialTexto || '', materialUrl: obj.materialUrl || '',
-        estado: 'pendiente', fecha: fechaLimpia(f[9]), cursoId: obj.cursoId || f[3] || obj.grado || '9A', app: false, remota: true
-      };
-      if (ya >= 0) {
-        // Actualiza el material agregado después: los celulares conservan copias locales.
-        const anterior = local[ya];
-        if(String(anterior.estado||'').toUpperCase()!=='ACTIVO'){anterior.estado='ACTIVO';actualizados++;}
-        const textoNuevo = String(tarea.materialTexto || '');
-        const enlaceNuevo = String(tarea.materialUrl || '');
-        if (String(anterior.materialTexto || '') !== textoNuevo || String(anterior.materialUrl || '') !== enlaceNuevo) {
-          anterior.materialTexto = textoNuevo;
-          anterior.materialUrl = enlaceNuevo;
-          actualizados++;
-        }
-        return;
-      }
-      local.push(tarea); nuevos++;
+  const urls = tarUrlsDelGrado_(asisGradoActual(), asisTurnoActual(), asisSeccionActual()).slice();
+  const addU = (u) => { if (u && urls.indexOf(u) < 0) urls.push(u); };
+  try {
+    loadStore('actividades', []).forEach(a => {
+      if (a && a.grado) tarUrlsDelGrado_(a.grado, '', '').forEach(addU);
     });
-    if (nuevos || actualizados) saveStore('actividades', local);
-    tarMarcarSync('ok', local.length + ' tareas');
-    cb(true, { nuevos, actualizados, total: local.length });
-  }, { timeout: 45000 });
+  } catch (e) { }
+  try {
+    if (currentUser && currentUser.role === 'docente' && currentUser.docente && typeof docenteCursos === 'function') {
+      docenteCursos(currentUser.docente).forEach(c => {
+        tarUrlsDelGrado_(c.grado, c.turno, c.seccion).forEach(addU);
+      });
+    }
+  } catch (e) { }
+  if (!urls.length && !_reintento && typeof cursosCentralPull_ === 'function') {
+    return cursosCentralPull_(() => tarBajar(cb, true));
+  }
+  if (!urls.length) return cb(false, 'sin enlace');
+  let i = 0, nuevos = 0, actualizados = 0, okAlguna = false, ultimoErr = '';
+  const local = loadStore('actividades', []);
+  const sig = () => {
+    if (i >= urls.length) {
+      if (okAlguna) {
+        if (nuevos || actualizados) saveStore('actividades', local);
+        tarMarcarSync('ok', local.length + ' tareas');
+        return cb(true, { nuevos, actualizados, total: local.length });
+      }
+      return cb(false, ultimoErr || 'La planilla no respondió');
+    }
+    const url = urls[i++];
+    jsonpCall(url, { target: '1' }, (err, res) => {
+      const r = (err && !res) ? null : (res || err);
+      if (!r || !r.ok) { ultimoErr = (r && r.error) || 'Sin respuesta'; return sig(); }
+      okAlguna = true;
+      (r.filas || []).forEach(f => {
+        let obj = null;
+        try { obj = JSON.parse(decodeURIComponent(f[12] || '')); } catch (e) { return; }
+        if (!obj || !obj.id) return;
+        const ya = local.findIndex(x => String(x.id) === String(obj.id));
+        const estadoServidor = String(f[11] || 'ACTIVO').toUpperCase();
+        if (estadoServidor === 'ARCHIVADO' || estadoServidor === 'BORRADO' || tarBorradasList_().indexOf(String(obj.id)) >= 0) {
+          if (ya >= 0 && String(local[ya].estado || '').toUpperCase() !== estadoServidor) { local[ya].estado = estadoServidor; actualizados++; } if (estadoServidor === 'BORRADO' && typeof tarBorradaAdd_ === 'function') { tarBorradaAdd_(obj.id); }
+          return;
+        }
+        const tarea = {
+          id: obj.id, titulo: obj.titulo || f[1], materia: obj.materia || f[2], grado: obj.grado || f[3],
+          vence: fechaLimpia(obj.vence || f[4]), intentos: Number(obj.intentos || f[5] || 1), tiempo: obj.tiempo || f[6],
+          desc: obj.desc || '', tipo: obj.tipo || 'interactiva', creador: obj.creador || f[8],
+          puntos: Number(obj.puntos || f[7] || 0), puntajeMax: Number(obj.puntajeMax || obj.puntos || f[7] || 5), preguntas: obj.preguntas || [],
+          materialTexto: obj.materialTexto || '', materialUrl: obj.materialUrl || '',
+          estado: 'pendiente', fecha: fechaLimpia(f[9]), cursoId: obj.cursoId || f[3] || obj.grado || '9A', app: false, remota: true
+        };
+        if (ya >= 0) {
+          const anterior = local[ya];
+          if(String(anterior.estado||'').toUpperCase()!=='ACTIVO'){anterior.estado='ACTIVO';actualizados++;}
+          const textoNuevo = String(tarea.materialTexto || '');
+          const enlaceNuevo = String(tarea.materialUrl || '');
+          if (String(anterior.materialTexto || '') !== textoNuevo || String(anterior.materialUrl || '') !== enlaceNuevo) {
+            anterior.materialTexto = textoNuevo;
+            anterior.materialUrl = enlaceNuevo;
+            actualizados++;
+          }
+          return;
+        }
+        local.push(tarea); nuevos++;
+      });
+      sig();
+    }, { timeout: 25000 });
+  };
+  sig();
 }
 
 /* ---------- ENTREGAS ---------- */
@@ -8567,56 +9394,96 @@ function entregaRegistro(e) {
     sep(e.pendientesRevision || 0), sep(e.intentos || 1), json].join('|');
 }
 
-function entSubir(cb) {
+function entSubir(cb, _reintento) {
   cb = cb || function () { };
   const todas = loadStore('entregasInteractivas', []);
   if (!todas.length) return cb(false, 'No hay entregas');
-  // sube solo las que todavía no están confirmadas
   const pend = entPendiente();
   const lista = pend.length ? todas.filter(e => pend.indexOf(String(e.tareaId) + '|' + String(e.alumnoId)) >= 0) : todas;
   if (!lista.length) return cb(true, { enviados: 0 });
-  subirTandas('ent', lista.map(entregaRegistro), (ok, det) => {
-    if (ok) {
-      const ya = entPendiente().filter(k => !lista.some(e => String(e.tareaId) + '|' + String(e.alumnoId) === k));
-      entPendSet(ya);
-    } else {
-      const conPend = listadaUnica(entPendiente().concat(lista.map(e => String(e.tareaId) + '|' + String(e.alumnoId))));
-      entPendSet(conPend);
-    }
-    cb(ok, det);
+  const acts = loadStore('actividades', []);
+  const porUrl = {};
+  lista.forEach(e => {
+    const t = acts.find(a => String(a.id) === String(e.tareaId));
+    let urls = tarUrlsDelGrado_((t && t.grado) || asisGradoActual(), asisTurnoActual(), asisSeccionActual());
+    if (!urls.length) urls = tarUrlsDelGrado_(asisGradoActual(), '', '');
+    const reg = entregaRegistro(e);
+    urls.forEach(u => {
+      if (!u) return;
+      if (!porUrl[u]) porUrl[u] = [];
+      if (porUrl[u].indexOf(reg) < 0) porUrl[u].push(reg);
+    });
   });
+  const listaUrls = Object.keys(porUrl);
+  if (!listaUrls.length && !_reintento && typeof cursosCentralPull_ === 'function') {
+    return cursosCentralPull_(() => entSubir(cb, true));
+  }
+  if (!listaUrls.length) return cb(false, 'Sin enlace de planilla');
+  let i = 0, okAlguna = false, ultimoErr = '';
+  const sig = () => {
+    if (i >= listaUrls.length) {
+      if (okAlguna) {
+        const ya = entPendiente().filter(k => !lista.some(e => String(e.tareaId) + '|' + String(e.alumnoId) === k));
+        entPendSet(ya);
+      } else {
+        const conPend = listadaUnica(entPendiente().concat(lista.map(e => String(e.tareaId) + '|' + String(e.alumnoId))));
+        entPendSet(conPend);
+      }
+      return cb(okAlguna, ultimoErr);
+    }
+    const u = listaUrls[i++];
+    subirTandasAUrl_(u, 'ent', porUrl[u], (ok, det) => {
+      if (ok) okAlguna = true; else ultimoErr = det || 'Error';
+      sig();
+    });
+  };
+  sig();
 }
 function listadaUnica(a) { return Array.from(new Set(a || [])); }
 
 /** El docente y Dirección ven las entregas hechas en otros celulares. */
-function entBajar(cb) {
+function entBajar(cb, _reintento, gradoOpt) {
   cb = cb || function () { };
-  const url = alumnoApiUrl();
-  if (!url) return cb(false, 'sin enlace');
-  jsonpCall(url, { entget: '1' }, (res) => {
-    if (!res || !res.ok) return cb(false, (res && res.error) || 'La planilla no respondió');
-    const filas = res.filas || [];
-    if (!filas.length) return cb(true, { nuevos: 0 });
-    const local = loadStore('entregasInteractivas', []);
-    let nuevos = 0, actualizados = 0;
-    filas.forEach(f => {
-      let detalle = [];
-      try { detalle = JSON.parse(decodeURIComponent(f[10] || '')) || []; } catch (e) { detalle = []; }
-      if (!detalle.length) return;
-      const obj = {
-        tareaId: Number(f[0]) || f[0], alumnoId: String(f[1]), alumnoNombre: String(f[2]),
-        fecha: String(f[3]), puntaje: Number(f[4]) || 0, porcentaje: Number(f[5]) || 0,
-        correctas: Number(f[6]) || 0, total: Number(f[7]) || 0,
-        pendientesRevision: Number(f[8]) || 0, intentos: Number(f[9]) || 1,
-        detalle, respuestas: {}, manual: {}
-      };
-      const i = local.findIndex(x => String(x.tareaId) === String(obj.tareaId) && String(x.alumnoId) === String(obj.alumnoId));
-      if (i < 0) { local.push(obj); nuevos++; }
-      else if (Number(obj.intentos) >= Number(local[i].intentos || 0)) { local[i] = { ...local[i], ...obj }; actualizados++; }
-    });
-    if (nuevos || actualizados) saveStore('entregasInteractivas', local);
-    cb(true, { nuevos, actualizados, total: local.length });
-  }, { timeout: 45000 });
+  const gBus = gradoOpt || asisGradoActual();
+  const urls = tarUrlsDelGrado_(gBus, gradoOpt ? '' : asisTurnoActual(), gradoOpt ? '' : asisSeccionActual());
+  if (!urls.length && !_reintento && typeof cursosCentralPull_ === 'function') {
+    return cursosCentralPull_(() => entBajar(cb, true, gradoOpt));
+  }
+  if (!urls.length) return cb(false, 'sin enlace');
+  let i = 0, nuevos = 0, actualizados = 0, okAlguna = false, ultimoErr = '';
+  const local = loadStore('entregasInteractivas', []);
+  const sig = () => {
+    if (i >= urls.length) {
+      if (okAlguna) {
+        if (nuevos || actualizados) saveStore('entregasInteractivas', local);
+        return cb(true, { nuevos, actualizados, total: local.length });
+      }
+      return cb(false, ultimoErr || 'La planilla no respondió');
+    }
+    const url = urls[i++];
+    jsonpCall(url, { entget: '1' }, (err, res) => {
+      const r = (err && !res) ? null : (res || err);
+      if (!r || !r.ok) { ultimoErr = (r && r.error) || 'Sin respuesta'; return sig(); }
+      okAlguna = true;
+      (r.filas || []).forEach(f => {
+        let detalle = [];
+        try { detalle = JSON.parse(decodeURIComponent(f[10] || '')) || []; } catch (e) { detalle = []; }
+        if (!detalle.length) return;
+        const obj = {
+          tareaId: Number(f[0]) || f[0], alumnoId: String(f[1]), alumnoNombre: String(f[2]),
+          fecha: String(f[3]), puntaje: Number(f[4]) || 0, porcentaje: Number(f[5]) || 0,
+          correctas: Number(f[6]) || 0, total: Number(f[7]) || 0,
+          pendientesRevision: Number(f[8]) || 0, intentos: Number(f[9]) || 1,
+          detalle, respuestas: {}, manual: {}
+        };
+        const idx = local.findIndex(x => String(x.tareaId) === String(obj.tareaId) && String(x.alumnoId) === String(obj.alumnoId));
+        if (idx < 0) { local.push(obj); nuevos++; }
+        else if (Number(obj.intentos) >= Number(local[idx].intentos || 0)) { local[idx] = { ...local[idx], ...obj }; actualizados++; }
+      });
+      sig();
+    }, { timeout: 25000 });
+  };
+  sig();
 }
 
 /** Se llama al abrir Tareas: comparte lo pendiente y trae lo de otros equipos. */
@@ -8624,6 +9491,15 @@ function tareasAutoSync() {
   if (navigator.onLine === false) return;
   if (window.__tarSync) return;
   window.__tarSync = true;
+  window.__tarSyncTs = Date.now();
+  const cursos = (typeof cursosCentralStore_ === 'function') ? cursosCentralStore_() : [];
+  if (!cursos.length && typeof cursosCentralPull_ === 'function') {
+    cursosCentralPull_(() => {
+      window.__tarSync = false;
+      tareasAutoSync();
+    });
+    return;
+  }
   const esDoc = currentUser.role === 'docente' || currentUser.role === 'director';
   // 1) traer lo que publicaron otros
   tarBajar(() => {
@@ -8631,12 +9507,11 @@ function tareasAutoSync() {
     if (currentUser.role === 'estudiante' || currentUser.role === 'padre') {
       if (entPendiente().length) entSubir(() => { });
     }
-    // 3) docente y dirección traen las entregas
+    // 3) docente y dirección traen las entregas (y recién después suben lo pendiente, respetando BORRADO)
     if (esDoc) entBajar(() => { });
-    try { refrescar('actividades'); } catch (e) { }
+    if (esDoc && tarPendiente()) setTimeout(() => tarSubir(() => { }), 400);
+    try { if (currentView === 'actividades') refrescar('actividades'); else if (currentView === 'dashboard') refrescar('dashboard'); } catch (e) { }
   });
-  // si quedó una tarea sin subir (se publicó sin internet), se reintenta
-  if (esDoc && tarPendiente()) setTimeout(() => tarSubir(() => { }), 2500);
 }
 
 /** Después de entregar: sube sola (y si no hay internet queda en cola). */
@@ -8646,7 +9521,7 @@ function entSubirAuto(entrega) {
     entPendSet(listadaUnica(entPendiente().concat([k])));
   }
   if (navigator.onLine === false) return;
-  setTimeout(() => entSubir(() => { }), 600);
+  setTimeout(() => entSubir((ok) => { if(ok) toast('☁️ Tu resultado llegó al docente'); }), 600);
 }
 
 /* ============================================================================
@@ -9739,12 +10614,11 @@ function verificarTodas(){
 
 // ---------- IMPORTACIÓN MASIVA (Excel .xlsx / CSV / pegar) ----------
 function refrescar(vista){
+  if (vista && currentView && vista !== currentView) return;
   const destino = vista || currentView;
   // 🅰️🅱️ los cursos (con sus secciones) se recalculan cada vez que se repinta
   try { if (typeof cursosDesdeAlumnos_ === 'function') cursosDesdeAlumnos_(); } catch (e) { }
-  /* 🔒 En la computadora, cuando la pantalla se vuelve a dibujar (sincronización
-   * de justificativos, reintento de subida, guardar el día) la página saltaba
-   * arriba. Ahora se guarda y se devuelve la posición exacta. */
+  /* 🔒 Guardar y restaurar posición exacta sin saltar arriba */
   let y = 0;
   try { y = window.scrollY || window.pageYOffset || 0; } catch (e) { }
   let caja = null, ty = 0;
@@ -9752,9 +10626,11 @@ function refrescar(vista){
     caja = document.querySelector('.table-wrap');
     ty = caja ? caja.scrollTop : 0;
   } catch (e) { }
+  window.__sinScrollTemp = true;
   window.__asisSinScroll = (destino === 'asistencia');
   navigate(destino);
   window.__asisSinScroll = false;
+  window.__sinScrollTemp = false;
   try {
     const restaurar = () => {
       const c2 = document.querySelector('.table-wrap');
@@ -10170,7 +11046,7 @@ function renderCalificaciones(){
     const lista = alumnos.slice(0, 60);
     const _calCurso = (typeof asisEtiquetaActual === 'function') ? asisEtiquetaActual() : '9no Grado';
     return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">📊 Calificaciones — ${contenidoAdminEsc_(_calCurso)} · ${contenidoAdminEsc_(matActual||'—')}</div><div class="card-sub">${soyDoc?'Resultado de la PWA de tu materia • lo ven los padres de tus alumnos':'Carga de notas por trimestre • Se sincroniza a la PWA de cada padre'}</div></div><span class="pill pill-blue">${currentUser.name}</span></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><select class="select" style="width:auto" onchange="window.calMateria=this.value;refrescar('calificaciones')">${mats.map(m=>`<option ${m===matActual?'selected':''}>${m}</option>`).join('')}</select><select class="select" style="width:auto"><option>1er Trimestre</option><option>2do Trimestre</option><option>3er Trimestre</option></select><button class="btn btn-primary" onclick="toast('💾 Notas guardadas — padres notificados')">💾 Guardar notas</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><select class="select" style="width:auto" onchange="window.calMateria=this.value;refrescar('calificaciones')">${mats.map(m=>`<option ${m===matActual?'selected':''}>${m}</option>`).join('')}</select><select class="select" style="width:auto"><option>1er Trimestre</option><option>2do Trimestre</option><option>3er Trimestre</option></select><button class="btn btn-primary" onclick="toast('💾 Notas guardadas — padres notificados')">💾 Guardar notas</button><button class="btn btn-ghost" onclick="openConfigPlanilla()">🔗 Planillas por curso</button></div>
       <div class="table-wrap"><table><tr><th>#</th><th>Alumno</th><th>T1</th><th>T2</th><th>T3</th><th>Promedio</th><th>Estado</th></tr>
       ${lista.map((a,i)=>{ const n=notas.find(x=>x.alumnoId===a.id)||{}; const p=((n.t1||4)+(n.t2||4)+(n.t3||4.5))/3; return `<tr><td>${i+1}</td><td><b>${a.nombre}</b><br><span style="font-size:11px;color:var(--muted)">${a.id}</span></td>
         <td><input class="input" style="width:56px;padding:5px" value="${n.t1??''}" placeholder="—" onchange="setNota('${a.id}','t1',this.value)"></td>
@@ -10962,7 +11838,29 @@ function aporHist() { const o = loadStore('apor_hist', {}); return (o && typeof 
 function aporHistGuardar(o) { saveStore('apor_hist', o || {}); }
 function aporHoy() { return new Date().toISOString().slice(0, 10); }
 function aporClave(id, f) { return String(id) + '|' + String(f || aporHoy()).slice(0, 10); }
-function aporDe(id) { return aporStore()[String(id)] || null; }
+function aporKey_(idOrAl) {
+  if (idOrAl && typeof idOrAl === 'object') {
+    return String(idOrAl.cedula || idOrAl.ci || idOrAl.id || '').replace(/\D/g, '') || String(idOrAl.id || '');
+  }
+  const s = String(idOrAl || '').trim();
+  const dig = s.replace(/\D/g, '');
+  try {
+    const todos = (typeof alumnosStore === 'function' ? alumnosStore() : []);
+    const a = todos.find(x => String(x.id) === s || String(x.cedula || '').replace(/\D/g, '') === dig);
+    if (a && a.cedula) return String(a.cedula).replace(/\D/g, '') || s;
+  } catch (e) { }
+  return dig || s;
+}
+function aporDe(idOrAl) {
+  const u = aporStore();
+  if (idOrAl && typeof idOrAl === 'object') {
+    const ced = String(idOrAl.cedula || idOrAl.ci || '').replace(/\D/g, '');
+    return (ced && u[ced]) || u[String(idOrAl.id || '')] || null;
+  }
+  const s = String(idOrAl || '').trim();
+  const dig = s.replace(/\D/g, '');
+  return (dig && u[dig]) || u[s] || u[aporKey_(s)] || null;
+}
 function aporSubir_(ids, fecha, cb) {
   cb = cb || function () { };
   const url = aporApiUrl_();
@@ -10970,12 +11868,13 @@ function aporSubir_(ids, fecha, cb) {
   const hh = aporHist();
   const todos = (typeof alumnosStore === 'function' ? alumnosStore() : []);
   const regs = (ids || []).map(id => {
+    const cedKey = aporKey_(id);
     const dia = String(fecha || aporHoy()).slice(0, 10);
-    const m = hh[aporClave(id, dia)];
+    const m = hh[aporClave(cedKey, dia)] || hh[aporClave(id, dia)];
     if (!m || !m.estado) return null;
-    const a = todos.find(x => String(x.id) === String(id)) || {};
+    const a = todos.find(x => String(x.id) === String(id) || String(x.cedula || '').replace(/\D/g, '') === cedKey) || {};
     return {
-      cedula: String(a.cedula || id), nombre: String(a.nombre || ''),
+      cedula: String(a.cedula || cedKey || id).replace(/\D/g, ''), nombre: String(a.nombre || ''),
       grado: String(a.grado || ''), turno: String(a.turno || ''), seccion: String(a.seccion || ''),
       estado: String(m.estado), fecha: dia, por: String(m.por || '')
     };
@@ -10991,7 +11890,7 @@ function aporBajar_(cb) {
   if (!url) { cb(false, 0); return; }
   const rol = (currentUser && currentUser.role) || '';
   const esFamilia = (rol === 'padre' || rol === 'estudiante');
-  const miId = String((rol === 'padre' ? (currentUser.hijoId || currentUser.ci) : (currentUser.codigo || currentUser.ci)) || '');
+  const miId = String((rol === 'padre' ? (currentUser.hijoCi || currentUser.ci || currentUser.hijoId) : (currentUser.ci || currentUser.codigo)) || '').replace(/\D/g, '');
   const params = { aporget: '1' };
   if (esFamilia && miId) params.cedula = miId;
   jsonpCall(url, params, (res) => {
@@ -11002,16 +11901,16 @@ function aporBajar_(cb) {
       const ced = String(f[1] || '').replace(/\D/g, '');
       const est = String(f[3] || '').toLowerCase().trim();
       if (!ced || !aporEstado(est)) return;
-      const fechaISO = uniISO_(f[2]);
-      if (!fechaISO) return;
+      const fechaISO = uniISO_(f[2]) || aporHoy();
       const clave = aporClave(ced, fechaISO);
       const previo = hh[clave];
       if (!previo || previo.estado !== est || !previo.nube) {
         hh[clave] = { id: ced, fecha: fechaISO, estado: est, por: String(f[8] || ''), nube: true };
         cambios++;
       }
-      if (!u[ced] || (u[ced].fecha || '') <= fechaISO) {
+      if (!u[ced] || (u[ced].fecha || '') <= fechaISO || u[ced].estado !== est) {
         u[ced] = { estado: est, fecha: fechaISO, por: String(f[8] || ''), nube: true };
+        cambios++;
       }
     });
     aporGuardar(u); aporHistGuardar(hh);
@@ -11023,20 +11922,23 @@ function aporSincronizar_(silencioso) {
   if (silencioso && window.__aporSyncTs && (ahora - window.__aporSyncTs) < 25000) return;
   window.__aporSyncTs = ahora;
   aporBajar_((ok, cambios) => {
-    if (ok && cambios > 0 && currentView === 'aporte') aporRepintar();
+    if (ok && (cambios > 0 || !silencioso) && currentView === 'aporte') aporRepintar();
   });
 }
 function aporSet(id, estado) {
   const dia = aporHoy(), por = 'ACE';
+  const cedKey = aporKey_(id);
   const u = aporStore(), hh = aporHist();
-  u[String(id)] = { estado: estado, fecha: dia, por: por };
-  hh[aporClave(id, dia)] = { id: String(id), fecha: dia, estado: estado, por: por, nube: false };
+  const reg = { estado: estado, fecha: dia, por: por };
+  u[cedKey] = reg;
+  if (String(id) !== cedKey) u[String(id)] = reg;
+  hh[aporClave(cedKey, dia)] = { id: cedKey, fecha: dia, estado: estado, por: por, nube: false };
   aporGuardar(u); aporHistGuardar(hh);
   if (currentView === 'aporte') aporRepintar();
-  aporSubir_([String(id)], dia, (okk) => {
+  aporSubir_([cedKey], dia, (okk) => {
     if (okk) {
       const h2 = aporHist();
-      if (h2[aporClave(id, dia)]) h2[aporClave(id, dia)].nube = true;
+      if (h2[aporClave(cedKey, dia)]) h2[aporClave(cedKey, dia)].nube = true;
       aporHistGuardar(h2);
       toast('☁️ Aporte guardado en la planilla');
     } else toast('⚠️ Quedó en este celular pero NO se pudo subir a la planilla');
@@ -11050,14 +11952,19 @@ function aporSetTodos(estado) {
   if (!confirm('¿Marcar ' + e.t + ' a los ' + alumnos.length + ' alumnos del curso?')) return;
   const dia = aporHoy(), por = 'ACE';
   const u = aporStore(), hh = aporHist();
+  const cedKeys = [];
   alumnos.forEach(a => {
-    u[String(a.id)] = { estado: estado, fecha: dia, por: por };
-    hh[aporClave(a.id, dia)] = { id: String(a.id), fecha: dia, estado: estado, por: por, nube: false };
+    const cedKey = aporKey_(a);
+    const reg = { estado: estado, fecha: dia, por: por };
+    u[cedKey] = reg;
+    if (String(a.id) !== cedKey) u[String(a.id)] = reg;
+    hh[aporClave(cedKey, dia)] = { id: cedKey, fecha: dia, estado: estado, por: por, nube: false };
+    cedKeys.push(cedKey);
   });
   aporGuardar(u); aporHistGuardar(hh);
   toast(e.ic + ' ' + e.t + ' a todo el curso (' + alumnos.length + ')');
   aporRepintar();
-  aporSubir_(alumnos.map(a => String(a.id)), dia, (okk, res) => {
+  aporSubir_(cedKeys, dia, (okk, res) => {
     if (okk) toast('☁️ ' + ((res && res.total) || alumnos.length) + ' registros guardados en la planilla');
     else toast('⚠️ Quedó en este celular pero NO se pudo subir a la planilla');
   });
@@ -11069,9 +11976,12 @@ function aporBorrarHoy() {
   const u = aporStore(), hh = aporHist();
   const ids = [];
   alumnos.forEach(a => {
+    const cedKey = aporKey_(a);
+    delete hh[aporClave(cedKey, dia)];
     delete hh[aporClave(a.id, dia)];
+    if (u[cedKey] && u[cedKey].fecha === dia) delete u[cedKey];
     if (u[String(a.id)] && u[String(a.id)].fecha === dia) delete u[String(a.id)];
-    ids.push(String(a.id) + '-' + dia.replace(/-/g, ''));
+    ids.push(cedKey + '-' + dia.replace(/-/g, ''));
   });
   aporGuardar(u); aporHistGuardar(hh);
   toast('🧹 Marcas de hoy borradas');
@@ -11099,9 +12009,9 @@ function aporRepintar() {
   if (c && currentView === 'aporte') c.innerHTML = renderAporte();
 }
 function aporResumen(alumnos) {
-  const u = aporStore(), r = { total: 0, parcial: 0, pendiente: 0, sinmarcar: 0 };
+  const r = { total: 0, parcial: 0, pendiente: 0, sinmarcar: 0 };
   (alumnos || []).forEach(a => {
-    const e = u[String(a.id)];
+    const e = aporDe(a);
     if (e && e.estado && r[e.estado] != null) r[e.estado]++; else r.sinmarcar++;
   });
   return r;
@@ -11115,7 +12025,6 @@ function renderAporte() {
     const cursoTxt = (sel && sel.label) || 'Mi curso';
     const r = aporResumen(alumnos);
     const filtro = window.__aporFiltro || 'todos';
-    const u = aporStore();
 
     const chip = (k, txt, n, col) => `<button onclick="aporFiltrar('${k}')"
       style="cursor:pointer;border:1px solid ${filtro === k ? col.br : '#E2E8F0'};background:${filtro === k ? col.bg : 'white'};
@@ -11124,7 +12033,7 @@ function renderAporte() {
 
     const lista = alumnos.filter(a => {
       if (filtro === 'todos') return true;
-      const e = u[String(a.id)];
+      const e = aporDe(a);
       if (filtro === 'sinmarcar') return !(e && e.estado);
       return !!(e && e.estado === filtro);
     });
@@ -11141,7 +12050,7 @@ function renderAporte() {
 
       ${cursos.length ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0">
         <span style="font-size:12px;font-weight:700;color:#334155">🏫 Curso:</span>
-        <select class="select" style="width:auto;min-width:190px;font-weight:700" onchange="window.__uniCursoKey=this.value;aporRepintar()">
+        <select class="select" style="width:auto;min-width:190px;font-weight:700" onchange="window.__uniCurso=this.value;window.__aporFiltro='todos';aporRepintar()">
           ${cursos.map(c => `<option value="${c.k}" ${sel && c.k === sel.k ? 'selected' : ''}>${c.label} · ${c.seccion || '—'}</option>`).join('')}
         </select>
         <span style="font-size:11px;color:#64748B">${alumnos.length} alumno(s)</span>
@@ -11162,7 +12071,7 @@ function renderAporte() {
       </div>
 
       ${lista.length ? lista.map((a, i) => {
-      const e = u[String(a.id)] || {};
+      const e = aporDe(a) || {};
       return `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 0;border-top:1px solid #E2E8F0">
         <div style="min-width:170px;flex:1">
           <b style="font-size:13px">${i + 1}. ${a.nombre || ''}</b><br>
@@ -11789,11 +12698,11 @@ function renderMensajes(){
   const all=loadStore('mensajes',[]);
   if(isDoc){
     const dee=all.filter(m=>m.de==='padre');
-    const porAlumno=[...new Set(dee.map(m=>String(m.alumnoId)))];
+    const porAlumno=[...new Set(all.map(m=>String(m.alumnoId||'')).filter(Boolean))];
     const sel=window.msgSelAlumno||porAlumno[0];
     if(sel) window.msgSelAlumno=sel;
     const hilo=all.filter(m=>String(m.alumnoId)===String(sel));
-    return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">✉️ Mensajes de padres</div><div class="card-sub">Bandeja de la profe — puede responder</div></div><span class="pill pill-blue">${dee.filter(m=>!m.leido).length} sin leer</span></div>
+    return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">✉️ Mensajes con padres</div><div class="card-sub">Podés iniciar un mensaje o responder a las familias</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill pill-blue">${dee.filter(m=>!m.leido).length} sin leer</span><button class="btn btn-primary" style="padding:7px 12px;font-size:12px" onclick="msgNuevoModal_()">✉️ Nuevo mensaje</button></div></div>
       <div class="grid2" style="margin-top:12px"><div>
         ${porAlumno.length? porAlumno.map((al,i)=>{ const h=all.filter(m=>String(m.alumnoId)===String(al)); const last=h[h.length-1]; return `<div class="list-item" style="cursor:pointer;background:${al===sel?'#EFF6FF':'white'}" onclick="window.msgSelAlumno='${al}';navigate('mensajes')"><span style="font-size:20px">👪</span><div style="flex:1"><b style="font-size:13px">${last?last.alumnoNombre:al}</b><br><span style="font-size:11px;color:var(--muted)">${last?last.texto.slice(0,45)+(last.texto.length>45?'…':''):''}</span></div>${last&&last.de==='padre'&&!last.leido?'<span class="badge-count">1</span>':''}</div>`}).join('') : `<p style="font-size:13px;color:var(--muted);padding:12px">Sin mensajes de padres todavía.</p>`}
       </div>
@@ -11808,7 +12717,7 @@ function renderMensajes(){
   const hilo=all.filter(m=>String(m.alumnoId)===String(miId));
   // marcar leídos
   if(hilo.some(m=>m.de==='docente'&&!m.leido)){ const up=all.map(m=>(String(m.alumnoId)===String(miId)&&m.de==='docente')?{...m,leido:true}:m); saveStore('mensajes',up); }
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">✉️ Mensajes con la maestra</div><div class="card-sub">Único lugar donde usted puede escribir • Prof. María González • Matemática</div></div><span class="pill pill-green">✅ Permitido para padres</span></div>
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">✉️ Mensajes con la maestra</div><div class="card-sub">Canal directo con la escuela • ${isPadre ? (currentUser.hijoCurso || currentUser.grado || '') : (currentUser.grado || '')}</div></div><span class="pill pill-green">✅ Permitido para padres</span></div>
     <div style="margin:12px 0;background:#F0FDF4;border:1px solid #BBF7D0;padding:9px 12px;border-radius:10px;font-size:12px">✉️ Puede escribir consultas sobre <b>${isPadre? currentUser.hijo : 'sus tareas'}</b>: justificar una falta, preguntar por una nota o por el uniforme. La maestra responde aquí mismo.</div>
     <div style="border:1px solid var(--border);border-radius:12px;padding:12px;background:#FAFBFC;min-height:240px;max-height:340px;overflow:auto">
       ${hilo.length? hilo.map(m=>`<div style="margin:8px 0;display:flex;justify-content:${m.de==='padre'||m.de==='estudiante'?'flex-end':'flex-start'}"><div style="max-width:80%;background:${m.de==='padre'||m.de==='estudiante'?'#059669':'white'};color:${m.de==='padre'||m.de==='estudiante'?'white':'#0F172A'};border:1px solid ${m.de==='padre'||m.de==='estudiante'?'#059669':'var(--border)'};padding:8px 10px;border-radius:10px;font-size:12px"><b style="font-size:10px;opacity:0.85">${m.autor}</b><br>${m.texto}<br><span style="font-size:9px;opacity:0.7">${m.fecha}</span></div></div>`).join('') : `<p style="font-size:13px;color:var(--muted);text-align:center;padding:24px">Todavía no hay mensajes.<br>Escriba abajo su primera consulta a la maestra. 👇</p>`}
@@ -11833,6 +12742,74 @@ function enviarMensajePadre(){
   const nt=loadStore('notifs',[]); nt.unshift({id:Date.now(), titulo:'✉️ Mensaje de '+currentUser.name, desc:t.trim().slice(0,80), fecha:'Ahora', unread:true, para:'Prof. '+(currentUser.detail?'docente':'María González')}); saveStore('notifs',nt);
   navigate('mensajes'); toast('✅ Mensaje enviado a la maestra');
 }
+
+function msgNuevoModal_(cursoIdxOpt){
+  const cursos = (typeof cotejoCursosDisponibles_ === 'function') ? cotejoCursosDisponibles_() : [];
+  if(!cursos.length) return toast('No hay cursos disponibles');
+  const cIdx = (cursoIdxOpt != null) ? Number(cursoIdxOpt) : 0;
+  const curso = cursos[cIdx] || cursos[0];
+  const normT = (t) => (typeof rosterNormTurno_ === 'function') ? rosterNormTurno_(t) : String(t || '').trim();
+  const als = (typeof alumnosStore === 'function' ? alumnosStore() : []).filter(a => {
+    if(!a || (a.estado && String(a.estado).toUpperCase() !== 'ACTIVO')) return false;
+    if(String(a.grado || '').trim() !== String(curso.grado || '').trim()) return false;
+    if(curso.turno && a.turno && normT(curso.turno) !== normT(a.turno)) return false;
+    if(curso.seccion && a.seccion && String(curso.seccion).toUpperCase() !== String(a.seccion).toUpperCase()) return false;
+    return true;
+  });
+  const optsC = cursos.map((c, i) => `<option value="${i}" ${i===cIdx?'selected':''}>${cotejoEsc_(c.label)}</option>`).join('');
+  const optsA = als.map(a => `<option value="${cotejoEsc_(String(a.cedula||a.id||''))}" data-nom="${cotejoEsc_(a.nombre)}">${cotejoEsc_(a.nombre)} (${cotejoEsc_(String(a.cedula||''))})</option>`).join('');
+  openModal(`
+    <h3 style="margin:0 0 6px">✉️ Nuevo mensaje a padre/madre</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Elegí el curso y el estudiante para iniciar la conversación.</p>
+    <div style="display:grid;gap:8px;margin-bottom:10px">
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Curso</label>
+        <select class="select" onchange="msgNuevoModal_(this.value)">${optsC}</select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Estudiante</label>
+        <select id="msgNuevoAl" class="select">${optsA || '<option value="">Sin alumnos cargados en este curso</option>'}</select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Mensaje</label>
+        <textarea id="msgNuevoTxt" class="textarea" rows="3" placeholder="Escribí el mensaje para la familia..."></textarea>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="msgNuevoEnviar_()" ${!als.length?'disabled':''}>📤 Enviar mensaje</button>
+    </div>
+  `);
+}
+
+function msgNuevoEnviar_(){
+  const selEl = document.getElementById('msgNuevoAl');
+  const txtEl = document.getElementById('msgNuevoTxt');
+  const ci = selEl ? String(selEl.value || '').trim() : '';
+  const nom = (selEl && selEl.selectedOptions && selEl.selectedOptions[0]) ? (selEl.selectedOptions[0].getAttribute('data-nom') || ci) : ci;
+  const t = txtEl ? String(txtEl.value || '').trim() : '';
+  if(!ci) return toast('Elegí un estudiante');
+  if(!t) return toast('Escribí el mensaje');
+  const arr = loadStore('mensajes', []);
+  const m = {
+    id: Date.now(),
+    de: 'docente',
+    autor: currentUser.name,
+    texto: t,
+    fecha: new Date().toLocaleString('es-PY',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),
+    alumnoId: ci,
+    alumnoNombre: nom,
+    leido: false
+  };
+  arr.push(m);
+  saveStore('mensajes', arr);
+  window.msgSelAlumno = ci;
+  try { msgSubir_(m, () => {}); } catch(e) {}
+  closeModal();
+  navigate('mensajes');
+  toast('✅ Mensaje enviado a la familia de ' + nom);
+}
+
 function enviarMensajeDoc(alumnoId){
   const t=(document.getElementById('msgDocTxt')||{}).value;
   if(!t||!t.trim()) return toast('Escriba una respuesta');
@@ -11979,6 +12956,833 @@ try{
 try { appActualizarAviso(); } catch(e){}
 let deferredPrompt=null; window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e; const b=document.getElementById('btnInstall'); if(b) b.style.display='inline-flex';});
 function promptInstall(){ if(deferredPrompt) deferredPrompt.prompt(); else toast('📲 Menú ⋮ → Agregar a pantalla principal'); }
+
+/* ============================================================================
+ * ☑️ LISTAS DE COTEJO (Docentes y Dirección -> suma directo en planilla)
+ * ============================================================================ */
+let __cot = {
+  cursoIdx: 0,
+  materia: '',
+  cargando: false,
+  error: '',
+  url: '',
+  hoja: '',
+  slots: [],
+  alumnos: [],
+  listas: [],
+  editando: null,   // { id, titulo, fecha, slotId, indicadores:[], resultados:{ci:'101...'}, filtro:'' }
+  guardando: false
+};
+
+function cotejoEsc_(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function cotejoCursosDisponibles_(){
+  if(currentUser && currentUser.role === 'docente' && currentUser.docente){
+    return docenteCursosEtiquetas(currentUser.docente);
+  }
+  const vistos = {}, out = [];
+  const add = (g, t, sec) => {
+    g = String(g || '').trim();
+    if(!g) return;
+    t = (typeof rosterNormTurno_ === 'function') ? rosterNormTurno_(t || 'Mañana (TM)') : String(t || 'Mañana (TM)').trim();
+    sec = String(sec || 'A').trim().toUpperCase() || 'A';
+    const k = (g + '|' + t + '|' + sec).toLowerCase();
+    if(vistos[k]) return;
+    vistos[k] = true;
+    const label = (typeof etiquetaCurso === 'function') ? (etiquetaCurso(g, t, sec) || g) : (g + ' · ' + t + ' · ' + sec);
+    out.push({ label, grado: g, turno: t, seccion: sec });
+  };
+  try{
+    (typeof cursosCentralStore_ === 'function' ? cursosCentralStore_() : []).forEach(c => {
+      if(c && String(c.estado || 'ACTIVO').toUpperCase() === 'ACTIVO') add(c.grado, c.turno, c.seccion || 'A');
+    });
+  }catch(e){}
+  try{
+    (typeof asisCursosDisponibles === 'function' ? asisCursosDisponibles() : []).forEach(c => add(c.grado, c.turno, c.seccion || 'A'));
+  }catch(e){}
+  if(!out.length) add('7mo Grado', 'Mañana (TM)', 'A');
+  return out;
+}
+
+function cotejoMateriasParaCurso_(curso){
+  if(currentUser && currentUser.role === 'docente'){
+    const mias = (typeof materiasDelDocente === 'function') ? materiasDelDocente() : [];
+    if(mias && mias.length) return mias;
+  }
+  const g = (curso && curso.grado) || '7mo Grado';
+  if(typeof materiasDeGrado === 'function'){
+    const m = materiasDeGrado(g);
+    if(m && m.length) return m;
+  }
+  return ['LENGUA Y LITERATURA CASTELLANA'];
+}
+
+function cotejoUrlCurso_(curso){
+  if(!curso) return '';
+  try{
+    const k = (typeof notasApiKey_ === 'function')
+      ? notasApiKey_(curso.grado, curso.turno, curso.seccion || 'A')
+      : (curso.grado + '|' + curso.turno + '|' + (curso.seccion || 'A'));
+    const map = loadStore('notasApiUrls', {});
+    if(map && map[k]) return String(map[k]).trim();
+    // fallback: buscar en cursos_central_lista por grado/turno/seccion
+    const lista = (typeof cursosCentralStore_ === 'function') ? cursosCentralStore_() : [];
+    const nt = (typeof rosterNormTurno_ === 'function') ? rosterNormTurno_(curso.turno) : curso.turno;
+    const sec = String(curso.seccion || 'A').toUpperCase();
+    const hit = lista.find(c =>
+      String(c.estado || 'ACTIVO').toUpperCase() === 'ACTIVO' &&
+      String(c.grado || '').trim() === String(curso.grado || '').trim() &&
+      ((typeof rosterNormTurno_ === 'function') ? rosterNormTurno_(c.turno) : c.turno) === nt &&
+      String(c.seccion || 'A').trim().toUpperCase() === sec &&
+      c.url
+    );
+    return hit ? String(hit.url).trim() : '';
+  }catch(e){ return ''; }
+}
+
+function cotejoAutoCargar_(forzar){
+  const cursos = cotejoCursosDisponibles_();
+  if(!cursos.length) return;
+  if(__cot.cursoIdx >= cursos.length) __cot.cursoIdx = 0;
+  const curso = cursos[__cot.cursoIdx];
+  const mats = cotejoMateriasParaCurso_(curso);
+  if(!__cot.materia || mats.indexOf(__cot.materia) < 0) __cot.materia = mats[0] || '';
+
+  let url = cotejoUrlCurso_(curso);
+  if(!url && !forzar && typeof cursosCentralPull_ === 'function'){
+    __cot.cargando = true; __cot.error = '';
+    if(currentView === 'cotejo') document.getElementById('appContent').innerHTML = renderCotejo();
+    cursosCentralPull_(() => cotejoAutoCargar_(true));
+    return;
+  }
+  __cot.url = url;
+  if(!url){
+    __cot.cargando = false;
+    __cot.error = 'Este curso todavía no tiene una planilla conectada en 📚 Cursos.';
+    __cot.slots = []; __cot.alumnos = []; __cot.listas = [];
+    if(currentView === 'cotejo') document.getElementById('appContent').innerHTML = renderCotejo();
+    return;
+  }
+  if(!__cot.materia){
+    __cot.cargando = false;
+    __cot.error = 'Elegí una materia para cargar las Listas de Cotejo.';
+    if(currentView === 'cotejo') document.getElementById('appContent').innerHTML = renderCotejo();
+    return;
+  }
+
+  __cot.cargando = true; __cot.error = '';
+  if(currentView === 'cotejo') document.getElementById('appContent').innerHTML = renderCotejo();
+
+  jsonpCall(url, { cotejostatus: '1', materia: __cot.materia }, (err, res) => {
+    __cot.cargando = false;
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok){
+      __cot.error = (r && r.error) || 'No se pudo conectar con la planilla. Si actualizaste el código, recordá implementar una nueva versión en Apps Script.';
+      __cot.slots = []; __cot.alumnos = []; __cot.listas = [];
+    } else {
+      __cot.hoja = r.hoja || __cot.materia;
+      __cot.slots = Array.isArray(r.slots) ? r.slots : [];
+      __cot.alumnos = Array.isArray(r.alumnos) ? r.alumnos : [];
+      __cot.listas = Array.isArray(r.listas) ? r.listas : [];
+    }
+    if(currentView === 'cotejo') document.getElementById('appContent').innerHTML = renderCotejo();
+  }, { timeout: 22000 });
+}
+
+function cotejoCambiarCurso_(idx){
+  __cot.cursoIdx = Number(idx) || 0;
+  __cot.editando = null;
+  const cursos = cotejoCursosDisponibles_();
+  const mats = cotejoMateriasParaCurso_(cursos[__cot.cursoIdx]);
+  if(mats.indexOf(__cot.materia) < 0) __cot.materia = mats[0] || '';
+  cotejoAutoCargar_();
+}
+
+function cotejoCambiarMateria_(mat){
+  __cot.materia = String(mat || '');
+  __cot.editando = null;
+  cotejoAutoCargar_();
+}
+
+const COTEJO_INSTITUCIONAL_10 = [
+  'Asiste regularmente a clases y respeta los horarios establecidos por la institución.',
+  'Se presenta con el uniforme reglamentario y en adecuadas condiciones de higiene personal.',
+  'Cumple oportunamente con las tareas, trabajos prácticos y demás responsabilidades académicas.',
+  'Participa activamente en las actividades académicas, culturales, deportivas y formativas de la institución.',
+  'Demuestra respeto hacia directivos, docentes, funcionarios y compañeros.',
+  'Cumple las normas de convivencia institucional y las disposiciones de directivos y docentes.',
+  'Cuida y conserva la infraestructura, el mobiliario, los materiales didácticos y demás bienes institucionales.',
+  'Utiliza responsablemente los dispositivos tecnológicos y los recursos digitales con fines educativos.',
+  'Mantiene una convivencia pacífica, evitando actos de violencia, discriminación, acoso escolar y ciberacoso.',
+  'Contribuye al mantenimiento del orden, el respeto y la inclusión dentro de la comunidad educativa.'
+];
+
+function cotejoInstitucional_(){
+  if(!__cot.slots.length){
+    return toast('⚠️ Primero conectá una planilla con actividades disponibles');
+  }
+  const existente = (__cot.listas || []).find(l =>
+    String(l.id || '').indexOf('cot_institucional_') === 0 ||
+    String(l.titulo || '').toLowerCase().indexOf('lista de cotejo institucional') >= 0
+  );
+  if(existente){
+    return cotejoAbrirLista_(existente.id);
+  }
+  const libre = __cot.slots.find(s => !s.conDatos && !s.maxPt) || __cot.slots[0];
+  const hoy = new Date().toISOString().slice(0, 10);
+  const matSlug = String(__cot.materia || 'general').toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 24);
+  __cot.editando = {
+    id: 'cot_institucional_' + matSlug,
+    esNueva: true,
+    esInstitucional: true,
+    titulo: 'Lista de Cotejo Institucional',
+    fecha: hoy,
+    slotId: libre ? libre.id : '',
+    indicadores: COTEJO_INSTITUCIONAL_10.slice(),
+    resultados: {},
+    filtro: ''
+  };
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoNuevaLista_(){
+  if(!__cot.slots.length){
+    return toast('⚠️ Primero conectá una planilla con actividades disponibles');
+  }
+  const libre = __cot.slots.find(s => !s.conDatos && !s.maxPt) || __cot.slots[0];
+  const hoy = new Date().toISOString().slice(0, 10);
+  __cot.editando = {
+    id: 'cot_' + Date.now(),
+    esNueva: true,
+    titulo: '',
+    fecha: hoy,
+    slotId: libre ? libre.id : '',
+    indicadores: [''],
+    resultados: {},
+    filtro: ''
+  };
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoAbrirLista_(id){
+  const l = __cot.listas.find(x => x.id === id);
+  if(!l) return;
+  __cot.editando = {
+    id: l.id,
+    esNueva: false,
+    titulo: l.titulo || '',
+    fecha: l.fecha || new Date().toISOString().slice(0, 10),
+    slotId: l.slotId || ((__cot.slots[0] && __cot.slots[0].id) || ''),
+    indicadores: (l.indicadores && l.indicadores.length) ? l.indicadores.slice() : [''],
+    resultados: Object.assign({}, l.resultados || {}),
+    filtro: ''
+  };
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoCerrarEditor_(){
+  __cot.editando = null;
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoAddIndicador_(){
+  if(!__cot.editando) return;
+  __cot.editando.indicadores.push('');
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoDelIndicador_(idx){
+  if(!__cot.editando) return;
+  if(__cot.editando.indicadores.length <= 1) return toast('Debe quedar al menos 1 indicador');
+  __cot.editando.indicadores.splice(idx, 1);
+  // Ajustar bits de resultados
+  const n = __cot.editando.indicadores.length;
+  Object.keys(__cot.editando.resultados).forEach(ci => {
+    const arr = String(__cot.editando.resultados[ci] || '').split('');
+    arr.splice(idx, 1);
+    while(arr.length < n) arr.push('0');
+    __cot.editando.resultados[ci] = arr.slice(0, n).join('');
+  });
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoPegarVarios_(){
+  if(!__cot.editando) return;
+  openModal(`
+    <h3 style="margin:0 0 6px">📋 Pegar varios indicadores</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Escribí o pegá un indicador por renglón (cada uno vale 1 punto):</p>
+    <textarea id="cotPegarTxt" class="textarea" rows="7" placeholder="Lee comprensivamente el texto&#10;Identifica la idea principal&#10;Respeta signos de puntuación"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="cotejoAplicarPegados_()">Agregar indicadores</button>
+    </div>
+  `);
+}
+
+function cotejoAplicarPegados_(){
+  const raw = String((document.getElementById('cotPegarTxt') || {}).value || '');
+  const lineas = raw.split(/\r?\n/).map(s => s.replace(/^\s*[\d\-\*\•\.]+\s*/, '').trim()).filter(Boolean);
+  if(!lineas.length) return toast('No se encontraron renglones para agregar');
+  if(__cot.editando){
+    const actuales = __cot.editando.indicadores.filter(x => String(x || '').trim() !== '');
+    __cot.editando.indicadores = actuales.concat(lineas);
+  }
+  closeModal();
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoToggleBit_(ci, idx){
+  if(!__cot.editando) return;
+  const n = __cot.editando.indicadores.length;
+  const arr = String(__cot.editando.resultados[ci] || '').split('');
+  while(arr.length < n) arr.push('0');
+  arr[idx] = (arr[idx] === '1') ? '0' : '1';
+  __cot.editando.resultados[ci] = arr.slice(0, n).join('');
+  // Actualizar solo la celda y el total de ese alumno para no perder scroll
+  const cell = document.getElementById('cot_c_' + ci + '_' + idx);
+  if(cell){
+    const on = arr[idx] === '1';
+    cell.className = 'btn ' + (on ? 'btn-primary' : 'btn-ghost');
+    cell.style.background = on ? '#16A34A' : '';
+    cell.style.borderColor = on ? '#16A34A' : '';
+    cell.style.color = on ? '#fff' : '';
+    cell.textContent = on ? '✓' : String(idx + 1);
+  }
+  const totEl = document.getElementById('cot_tot_' + ci);
+  if(totEl){
+    const s = arr.slice(0, n).filter(x => x === '1').length;
+    totEl.textContent = s + ' / ' + n;
+  }
+}
+
+function cotejoMarcarAlumno_(ci, val){
+  if(!__cot.editando) return;
+  const n = __cot.editando.indicadores.length;
+  __cot.editando.resultados[ci] = (val ? '1' : '0').repeat(n);
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoMarcarTodos_(val){
+  if(!__cot.editando) return;
+  const n = __cot.editando.indicadores.length;
+  const pat = (val ? '1' : '0').repeat(n);
+  __cot.alumnos.forEach(a => { __cot.editando.resultados[a.ci] = pat; });
+  document.getElementById('appContent').innerHTML = renderCotejo();
+}
+
+function cotejoGuardarYEnviar_(){
+  const ed = __cot.editando;
+  if(!ed || __cot.guardando) return;
+  const titulo = String(ed.titulo || '').trim();
+  if(!titulo) return toast('⚠️ Escribí un título para la Lista de Cotejo');
+  const inds = ed.indicadores.map(x => String(x || '').trim()).filter(Boolean);
+  if(!inds.length) return toast('⚠️ Agregá al menos un indicador con texto');
+  if(!ed.slotId) return toast('⚠️ Elegí en qué actividad de la planilla suma');
+
+  const slot = __cot.slots.find(s => s.id === ed.slotId);
+  if(ed.esNueva && slot && slot.conDatos > 0){
+    if(!confirm('⚠️ ' + slot.corto + ' ya tiene notas cargadas en ' + slot.conDatos + ' alumno(s) de la planilla.\n\n¿Querés reemplazar esa columna con esta Lista de Cotejo?')) return;
+  }
+
+  // Compactar resultados solo con 0/1 del largo exacto
+  const n = inds.length;
+  const resComp = {};
+  Object.keys(ed.resultados || {}).forEach(ci => {
+    const bits = String(ed.resultados[ci] || '').slice(0, n).padEnd(n, '0');
+    if(bits.indexOf('1') >= 0 || Object.prototype.hasOwnProperty.call(ed.resultados, ci)){
+      resComp[ci] = bits;
+    }
+  });
+
+  const payload = {
+    id: ed.id,
+    titulo: titulo,
+    fecha: ed.fecha || new Date().toISOString().slice(0, 10),
+    materia: __cot.materia,
+    slotId: ed.slotId,
+    indicadores: inds,
+    resultados: resComp,
+    docente: (currentUser && currentUser.name) || 'Docente'
+  };
+
+  __cot.guardando = true;
+  document.getElementById('appContent').innerHTML = renderCotejo();
+
+  jsonpCall(__cot.url, { cotejosave: '1', data: JSON.stringify(payload) }, (err, res) => {
+    __cot.guardando = false;
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok){
+      toast('❌ ' + ((r && r.error) || 'No se pudo guardar en la planilla'));
+      document.getElementById('appContent').innerHTML = renderCotejo();
+      return;
+    }
+    toast('✅ Guardado y sumado en ' + r.hoja + ' (' + r.slot + ' · ' + r.maxPt + ' pts · ' + r.actualizados + ' alumnos)');
+    __cot.editando = null;
+    cotejoAutoCargar_();
+  }, { timeout: 25000 });
+}
+
+function cotejoEliminar_(id){
+  if(!confirm('¿Eliminar esta Lista de Cotejo del historial? (Las notas ya cargadas en la planilla no se borran.)')) return;
+  jsonpCall(__cot.url, { cotejodel: '1', id: id }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('⚠️ No se pudo eliminar');
+    toast('🗑️ Lista eliminada');
+    cotejoAutoCargar_();
+  });
+}
+
+function cotejoImprimir_(id){
+  const l = id ? __cot.listas.find(x => x.id === id) : __cot.editando;
+  if(!l) return;
+  const cursos = cotejoCursosDisponibles_();
+  const curso = cursos[__cot.cursoIdx] || {};
+  const inds = (l.indicadores || []).filter(Boolean);
+  const n = inds.length;
+  const slot = __cot.slots.find(s => s.id === l.slotId);
+
+  const filasAl = __cot.alumnos.map((a, idx) => {
+    const bits = String((l.resultados || {})[a.ci] || '');
+    let suma = 0;
+    const tds = inds.map((_, i) => {
+      const ok = bits.charAt(i) === '1';
+      if(ok) suma++;
+      return `<td style="text-align:center;font-weight:700;color:${ok?'#15803D':'#94A3B8'}">${ok?'✓':'—'}</td>`;
+    }).join('');
+    return `<tr>
+      <td style="text-align:center">${idx + 1}</td>
+      <td>${cotejoEsc_(a.nombre)}</td>
+      <td style="text-align:center">${cotejoEsc_(a.ci)}</td>
+      ${tds}
+      <td style="text-align:center;font-weight:700">${bits ? (suma + ' / ' + n) : '—'}</td>
+    </tr>`;
+  }).join('');
+
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8">
+  <title>Lista de Cotejo - ${cotejoEsc_(l.titulo)}</title>
+  <style>
+    body{font-family:Arial,sans-serif;font-size:12px;color:#111;margin:20px}
+    h2,h3{margin:0 0 4px}
+    .meta{margin:8px 0 12px;font-size:12px;line-height:1.5}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border:1px solid #444;padding:4px 6px}
+    th{background:#f1f5f9;font-size:11px}
+    .inds{margin:8px 0;padding-left:18px;font-size:11.5px}
+    @media print{button{display:none}}
+  </style></head><body>
+  <button onclick="window.print()" style="padding:8px 14px;margin-bottom:12px;cursor:pointer">🖨️ Imprimir / Guardar PDF</button>
+  <h3>ESCUELA BÁSICA N.º 1.281 "SAGRADO CORAZÓN DE JESÚS" — KATUETÉ</h3>
+  <h2>Lista de Cotejo: ${cotejoEsc_(l.titulo || 'Sin título')}</h2>
+  <div class="meta">
+    <b>Curso:</b> ${cotejoEsc_(curso.label || '')} &nbsp;|&nbsp;
+    <b>Área / Materia:</b> ${cotejoEsc_(__cot.materia)} &nbsp;|&nbsp;
+    <b>Planilla:</b> ${cotejoEsc_(slot ? slot.corto : (l.slotLabel || l.slotId || ''))} &nbsp;|&nbsp;
+    <b>Fecha:</b> ${cotejoEsc_(l.fecha || '')} &nbsp;|&nbsp;
+    <b>Docente:</b> ${cotejoEsc_(l.docente || (currentUser && currentUser.name) || '')} &nbsp;|&nbsp;
+    <b>Total:</b> ${n} pts (1 pt c/indicador)
+  </div>
+  <b>Indicadores evaluados:</b>
+  <ol class="inds">${inds.map(x => `<li>${cotejoEsc_(x)}</li>`).join('')}</ol>
+  <table>
+    <thead><tr>
+      <th style="width:28px">N.º</th>
+      <th>Estudiante</th>
+      <th style="width:76px">C.I.</th>
+      ${inds.map((_, i) => `<th style="width:26px">I${i+1}</th>`).join('')}
+      <th style="width:54px">Total</th>
+    </tr></thead>
+    <tbody>${filasAl}</tbody>
+  </table>
+  </body></html>`;
+
+  const w = window.open('', '_blank');
+  if(!w) return toast('⚠️ Permití las ventanas emergentes para imprimir');
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+function renderCotejo(){
+  const cursos = cotejoCursosDisponibles_();
+  const curso = cursos[__cot.cursoIdx] || cursos[0];
+  const mats = cotejoMateriasParaCurso_(curso);
+  if(!__cot.materia || mats.indexOf(__cot.materia) < 0) __cot.materia = mats[0] || '';
+
+  const selCurso = cursos.map((c, i) => `<option value="${i}" ${i===__cot.cursoIdx?'selected':''}>${cotejoEsc_(c.label)}</option>`).join('');
+  const selMat = mats.map(m => `<option value="${cotejoEsc_(m)}" ${m===__cot.materia?'selected':''}>${cotejoEsc_(m)}</option>`).join('');
+
+  const barraTop = `
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between">
+        <div>
+          <h2 style="margin:0 0 4px">☑️ Listas de Cotejo</h2>
+          <p style="margin:0;font-size:12.5px;color:var(--muted)">Creá tus listas (1 punto por indicador), evaluá desde el celular y sumá directo en la planilla.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost" onclick="cotejoAutoCargar_(true)" ${__cot.cargando?'disabled':''}>🔄 Actualizar</button>
+          ${!__cot.editando ? `<button class="btn btn-success" onclick="cotejoInstitucional_()" ${(!__cot.url||__cot.cargando)?'disabled':''}>🏫 Lista Institucional (10 pts)</button><button class="btn btn-primary" onclick="cotejoNuevaLista_()" ${(!__cot.url||__cot.cargando)?'disabled':''}>➕ Nueva Lista de Cotejo</button>` : ''}
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px">
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Curso</label>
+          <select class="select" onchange="cotejoCambiarCurso_(this.value)">${selCurso}</select>
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Materia / Área</label>
+          <select class="select" onchange="cotejoCambiarMateria_(this.value)">${selMat}</select>
+        </div>
+      </div>
+      ${__cot.cargando ? `<div class="mini-alert-blue mini-alert" style="margin-top:10px">⏳ Conectando con la planilla de ${cotejoEsc_(curso && curso.label)}...</div>` : ''}
+      ${__cot.error ? `<div class="mini-alert" style="margin-top:10px;background:#FEF2F2;border-color:#FECACA;color:#991B1B">⚠️ ${cotejoEsc_(__cot.error)}</div>` : ''}
+    </div>
+  `;
+
+  if(__cot.editando){
+    const ed = __cot.editando;
+    const n = ed.indicadores.length;
+    const f = String(ed.filtro || '').trim().toLowerCase();
+    const alVis = __cot.alumnos.filter(a => !f || a.nombre.toLowerCase().includes(f) || a.ci.includes(f));
+
+    const optsSlot = __cot.slots.map(s => {
+      const tag = s.conDatos ? `⚠️ con ${s.conDatos} notas` : 'libre';
+      return `<option value="${cotejoEsc_(s.id)}" ${s.id===ed.slotId?'selected':''}>${cotejoEsc_(s.label)} — ${tag}</option>`;
+    }).join('');
+
+    const indsHtml = ed.indicadores.map((txt, idx) => `
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
+        <span style="min-width:26px;font-weight:700;font-size:12px;color:var(--muted)">${idx+1}.</span>
+        <input class="input" style="flex:1" value="${cotejoEsc_(txt)}" placeholder="Ej: Lee con fluidez y entonación" oninput="__cot.editando.indicadores[${idx}]=this.value">
+        <span style="font-size:11px;color:#15803D;font-weight:700;white-space:nowrap">1 pt</span>
+        <button class="btn btn-ghost" style="padding:6px 9px" onclick="cotejoDelIndicador_(${idx})" title="Quitar">✕</button>
+      </div>
+    `).join('');
+
+    const filasAl = alVis.map((a, idx) => {
+      const bits = String(ed.resultados[a.ci] || '');
+      let suma = 0;
+      const btns = ed.indicadores.map((_, i) => {
+        const on = bits.charAt(i) === '1';
+        if(on) suma++;
+        return `<button id="cot_c_${cotejoEsc_(a.ci)}_${i}" class="btn ${on?'btn-primary':'btn-ghost'}"
+          style="min-width:34px;padding:6px 4px;font-size:12px;${on?'background:#16A34A;border-color:#16A34A;color:#fff':''}"
+          onclick="cotejoToggleBit_('${cotejoEsc_(a.ci)}',${i})">${on?'✓':(i+1)}</button>`;
+      }).join('');
+      return `
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid var(--border)">
+          <div style="min-width:190px;flex:1">
+            <div style="font-weight:700;font-size:13px">${idx+1}. ${cotejoEsc_(a.nombre)}</div>
+            <div style="font-size:11px;color:var(--muted)">C.I. ${cotejoEsc_(a.ci)}</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">${btns}</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span id="cot_tot_${cotejoEsc_(a.ci)}" style="font-weight:800;font-size:13px;color:#15803D;min-width:46px;text-align:right">${suma} / ${n}</span>
+            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" onclick="cotejoMarcarAlumno_('${cotejoEsc_(a.ci)}',true)" title="Marcar todos">✓</button>
+            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" onclick="cotejoMarcarAlumno_('${cotejoEsc_(a.ci)}',false)" title="Limpiar">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return barraTop + `
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h3 style="margin:0">${ed.esNueva ? '➕ Nueva Lista de Cotejo' : '✏️ Editando Lista de Cotejo'} · ${cotejoEsc_(__cot.hoja || __cot.materia)}</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="cotejoGuardarYEnviar_()" ${__cot.guardando?'disabled':''}>${__cot.guardando ? '⏳ Guardando...' : '💾 Guardar y sumar'}</button>
+            <button class="btn btn-ghost" onclick="cotejoImprimir_()">🖨️ PDF</button>
+            <button class="btn btn-ghost" onclick="cotejoCerrarEditor_()">← Volver</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px">
+          <div>
+            <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Título de la actividad</label>
+            <input class="input" value="${cotejoEsc_(ed.titulo)}" placeholder="Ej: Comprensión lectora - Texto 1" oninput="__cot.editando.titulo=this.value">
+          </div>
+          <div>
+            <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Fecha</label>
+            <input type="date" class="input" value="${cotejoEsc_(ed.fecha)}" oninput="__cot.editando.fecha=this.value">
+          </div>
+          <div>
+            <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Suma en la planilla en</label>
+            <select class="select" onchange="__cot.editando.slotId=this.value">${optsSlot}</select>
+          </div>
+        </div>
+
+        <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <b>Indicadores a evaluar (Total: ${n} ${n===1?'punto':'puntos'})</b>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-ghost" style="font-size:12px;padding:5px 10px" onclick="cotejoPegarVarios_()">📋 Pegar varios</button>
+              <button class="btn btn-primary" style="font-size:12px;padding:5px 10px" onclick="cotejoAddIndicador_()">+ Indicador</button>
+            </div>
+          </div>
+          ${indsHtml}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <input class="input" style="max-width:260px" placeholder="🔍 Buscar alumno o C.I." value="${cotejoEsc_(ed.filtro)}" oninput="__cot.editando.filtro=this.value;document.getElementById('appContent').innerHTML=renderCotejo()">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-ghost" style="font-size:12px" onclick="cotejoMarcarTodos_(true)">✓ Marcar toda la clase</button>
+            <button class="btn btn-ghost" style="font-size:12px" onclick="cotejoMarcarTodos_(false)">✕ Limpiar toda la clase</button>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff">
+          ${filasAl || '<div style="padding:18px;text-align:center;color:var(--muted)">No hay estudiantes para mostrar.</div>'}
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;margin-bottom:18px;flex-wrap:wrap">
+          <button class="btn btn-ghost" onclick="cotejoCerrarEditor_()">Cancelar</button>
+          <button class="btn btn-primary" onclick="cotejoGuardarYEnviar_()" ${__cot.guardando?'disabled':''}>
+            ${__cot.guardando ? '⏳ Guardando en planilla...' : '💾 Guardar y sumar en la planilla'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  const cardsListas = __cot.listas.length
+    ? __cot.listas.map(l => {
+        const evals = Object.keys(l.resultados || {}).length;
+        return `
+          <div class="card" style="margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-weight:800;font-size:14.5px">${cotejoEsc_(l.titulo)}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">
+                📅 ${cotejoEsc_(l.fecha || '')} · 📌 <b>${cotejoEsc_(l.slotLabel || l.slotId)}</b> · 🎯 <b>${l.maxPt || 0} pts</b> · 👥 ${evals} evaluados · 👩‍🏫 ${cotejoEsc_(l.docente || '')}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-primary" style="font-size:12px;padding:6px 11px" onclick="cotejoAbrirLista_('${cotejoEsc_(l.id)}')">✏️ Evaluar / Editar</button>
+              <button class="btn btn-ghost" style="font-size:12px;padding:6px 11px" onclick="cotejoImprimir_('${cotejoEsc_(l.id)}')">🖨️ PDF</button>
+              <button class="btn btn-ghost" style="font-size:12px;padding:6px 9px" onclick="cotejoEliminar_('${cotejoEsc_(l.id)}')" title="Eliminar">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('')
+    : `<div class="card" style="text-align:center;color:var(--muted);padding:24px">
+         Todavía no hay Listas de Cotejo creadas para <b>${cotejoEsc_(__cot.materia)}</b> en este curso.<br>
+         Tocá <b>➕ Nueva Lista de Cotejo</b> para crear la primera.
+       </div>`;
+
+  return barraTop + cardsListas;
+}
+
+
+/* ── 📤 Enviar notas de Tarea Interactiva directo a la planilla ─────────────── */
+let __tPlan = { tareaId: null, cursoIdx: 0, materia: '', slotId: '', modo: 'real', url: '', slots: [], cargando: false, error: '' };
+
+function tareaPuntosReales_(entrega, tarea){
+  const preguntas = (tarea.preguntas || []).map(itemNorm);
+  let logrado = 0, total = 0;
+  preguntas.forEach((p, i) => {
+    const pts = Number(p.puntos) || 1;
+    total += pts;
+    const det = (entrega.detalle || [])[i] || {};
+    let f = det.fraccion != null ? det.fraccion : 0;
+    if(entrega.manual && entrega.manual[p.id] != null) f = Number(entrega.manual[p.id]);
+    logrado += pts * f;
+  });
+  return { logrado: Math.round(logrado * 100) / 100, total: total || preguntas.length || 5 };
+}
+
+function tareaEnviarPlanillaModal_(tareaId){
+  const tarea = loadStore('actividades', []).find(a => a.id === tareaId);
+  if(!tarea) return toast('No se encontró la tarea');
+  const cursos = cotejoCursosDisponibles_();
+  let cIdx = 0;
+  if(tarea.grado){
+    const idxMatch = cursos.findIndex(c => c.grado === tarea.grado && (!tarea.turno || c.turno === tarea.turno));
+    if(idxMatch >= 0) cIdx = idxMatch;
+  }
+  __tPlan = {
+    tareaId: tareaId,
+    cursoIdx: cIdx,
+    materia: tarea.materia || (cotejoMateriasParaCurso_(cursos[cIdx])[0] || ''),
+    slotId: '',
+    modo: 'real',
+    url: '',
+    slots: [],
+    cargando: false,
+    error: ''
+  };
+  tareaPlanillaCargarSlots_();
+}
+
+function tareaPlanillaCargarSlots_(){
+  const cursos = cotejoCursosDisponibles_();
+  const curso = cursos[__tPlan.cursoIdx] || cursos[0];
+  const url = cotejoUrlCurso_(curso);
+  __tPlan.url = url;
+  if(!url){
+    __tPlan.cargando = false;
+    __tPlan.slots = [];
+    __tPlan.error = 'Este curso todavía no tiene una planilla conectada en 📚 Cursos.';
+    return tareaPlanillaPintarModal_();
+  }
+  __tPlan.cargando = true; __tPlan.error = '';
+  tareaPlanillaPintarModal_();
+  jsonpCall(url, { cotejostatus: '1', materia: __tPlan.materia }, (err, res) => {
+    __tPlan.cargando = false;
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok){
+      __tPlan.error = (r && r.error) || 'No se pudo consultar la planilla (verificá que tenga el código actualizado).';
+      __tPlan.slots = [];
+    } else {
+      __tPlan.slots = Array.isArray(r.slots) ? r.slots : [];
+      const codTar = 'tar_' + String(__tPlan.tareaId);
+      const previa = (Array.isArray(r.listas) ? r.listas : []).find(l => String(l.id) === codTar);
+      const mapaLocal = loadStore('tar_slots_vinc', {});
+      const vincKey = codTar + '|' + String(__tPlan.materia || '');
+      const slotVinc = (previa && previa.slotId) || mapaLocal[vincKey] || '';
+      __tPlan.vinculadaSlot = slotVinc;
+      if(slotVinc && __tPlan.slots.some(s => s.id === slotVinc)){
+        __tPlan.slotId = slotVinc;
+      } else {
+        const libre = __tPlan.slots.find(s => !s.conDatos && !s.maxPt) || __tPlan.slots[0];
+        __tPlan.slotId = libre ? libre.id : '';
+      }
+    }
+    tareaPlanillaPintarModal_();
+  }, { timeout: 20000 });
+}
+
+function tareaPlanillaPintarModal_(){
+  const tarea = loadStore('actividades', []).find(a => a.id === __tPlan.tareaId);
+  if(!tarea) return;
+  const entregas = (tarea.tipo === 'interactiva')
+    ? loadStore('entregasInteractivas', []).filter(e => e.tareaId === tarea.id)
+    : loadStore('entregasCuaderno', []).filter(e => String(e.tareaId) === String(tarea.id) && e.puntaje !== '' && e.puntaje !== undefined);
+  const pend = (tarea.tipo === 'interactiva') ? entregas.filter(e => e.pendientesRevision > 0).length : 0;
+  const cursos = cotejoCursosDisponibles_();
+  const curso = cursos[__tPlan.cursoIdx] || cursos[0];
+  const mats = cotejoMateriasParaCurso_(curso);
+  if(__tPlan.materia && mats.indexOf(__tPlan.materia) < 0) mats.unshift(__tPlan.materia);
+
+  const optsCurso = cursos.map((c, i) => `<option value="${i}" ${i===__tPlan.cursoIdx?'selected':''}>${cotejoEsc_(c.label)}</option>`).join('');
+  const optsMat = mats.map(m => `<option value="${cotejoEsc_(m)}" ${m===__tPlan.materia?'selected':''}>${cotejoEsc_(m)}</option>`).join('');
+  const optsSlot = __tPlan.slots.map(s => {
+    const tag = s.conDatos ? `⚠️ con ${s.conDatos} notas` : 'libre';
+    return `<option value="${cotejoEsc_(s.id)}" ${s.id===__tPlan.slotId?'selected':''}>${cotejoEsc_(s.label)} — ${tag}</option>`;
+  }).join('');
+
+  const totPts = (tarea.tipo === 'interactiva')
+    ? ((tarea.preguntas || []).reduce((acc, p) => acc + (Number((itemNorm(p)).puntos) || 1), 0) || 5)
+    : (Number(tarea.puntajeMax || 5) || 5);
+
+  openModal(`
+    <h3 style="margin:0 0 6px">📤 Enviar notas a la planilla</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px"><b>${cotejoEsc_(tarea.titulo)}</b> · ${entregas.length} entrega(s) registrada(s)</p>
+    ${!entregas.length ? `<div class="mini-alert" style="margin-bottom:10px;background:#FFFBEB;border-color:#FDE68A;color:#92400E">⚠️ Todavía no hay entregas calificadas. Poné el puntaje a los alumnos en <b>Seguimiento</b> antes de enviar a la planilla.</div>` : ''}
+    ${pend ? `<div class="mini-alert" style="margin-bottom:10px;background:#FFFBEB;border-color:#FDE68A;color:#92400E">⚠️ Hay ${pend} entrega(s) con preguntas pendientes de revisión manual.</div>` : ''}
+    ${__tPlan.vinculadaSlot ? `<div class="mini-alert-green mini-alert" style="margin-bottom:10px">🔗 Tarea vinculada a <b>${cotejoEsc_(__tPlan.vinculadaSlot.replace('_',' '))}</b> (código <code>tar_${cotejoEsc_(String(__tPlan.tareaId))}</code>). Los nuevos puntajes se sumarán en esa misma columna.</div>` : ''}
+    <div style="display:grid;gap:8px;margin-bottom:10px">
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Curso</label>
+        <select class="select" onchange="__tPlan.cursoIdx=Number(this.value)||0;tareaPlanillaCargarSlots_()">${optsCurso}</select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Materia / Área</label>
+        <select class="select" onchange="__tPlan.materia=this.value;tareaPlanillaCargarSlots_()">${optsMat}</select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Puntaje a registrar</label>
+        <select class="select" onchange="__tPlan.modo=this.value">
+          <option value="real" ${__tPlan.modo==='real'?'selected':''}>Puntaje real de la tarea (sobre ${totPts} pts)</option>
+          <option value="escala5" ${__tPlan.modo==='escala5'?'selected':''}>Escala 1 a 5</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Casilla en la planilla</label>
+        ${__tPlan.cargando ? '<div class="mini-alert-blue mini-alert">⏳ Leyendo actividades de la planilla...</div>'
+          : (__tPlan.slots.length ? `<select class="select" onchange="__tPlan.slotId=this.value">${optsSlot}</select>` : '<div style="font-size:12px;color:var(--muted)">Sin casillas disponibles</div>')}
+      </div>
+    </div>
+    ${__tPlan.error ? `<div class="mini-alert" style="margin-bottom:10px;background:#FEF2F2;border-color:#FECACA;color:#991B1B">⚠️ ${cotejoEsc_(__tPlan.error)}</div>` : ''}
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="tareaEnviarPlanillaConfirmar_()" ${(__tPlan.cargando||!__tPlan.slots.length||!entregas.length)?'disabled':''}>💾 Enviar a la planilla</button>
+    </div>
+  `);
+}
+
+function tareaEnviarPlanillaConfirmar_(){
+  const tarea = loadStore('actividades', []).find(a => String(a.id) === String(__tPlan.tareaId));
+  if(!tarea || !__tPlan.url || !__tPlan.slotId) return;
+  const entregas = (tarea.tipo === 'interactiva')
+    ? loadStore('entregasInteractivas', []).filter(e => String(e.tareaId) === String(tarea.id))
+    : loadStore('entregasCuaderno', []).filter(e => String(e.tareaId) === String(tarea.id) && e.puntaje !== '' && e.puntaje !== undefined);
+  if(!entregas.length) return toast('No hay entregas corregidas para enviar');
+
+  const slot = (__tPlan.slots || []).find(s => s.id === __tPlan.slotId);
+  if(slot && slot.conDatos > 0 && __tPlan.vinculadaSlot !== __tPlan.slotId){
+    if(!confirm('⚠️ ' + slot.corto + ' ya tiene ' + slot.conDatos + ' nota(s) cargada(s) de otra actividad.\n\n¿Querés usar esa columna igualmente?')) return;
+  }
+
+  let maxPt = 5;
+  const puntosPorAlumno = {};
+  const puntosPorNombre = {};
+  const normN = (s) => String(s || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  entregas.forEach(e => {
+    const ci = String(e.alumnoId || e.cedula || '').replace(/\D/g, '');
+    const nom = normN(e.alumnoNombre || e.alumno || '');
+    let pt = 0;
+    if(tarea.tipo !== 'interactiva'){
+      const pMaxT = Number(tarea.puntajeMax || e.puntajeMax || 5) || 5;
+      const pObt = Number(e.puntaje || 0);
+      if(__tPlan.modo === 'escala5'){
+        maxPt = 5;
+        pt = Math.max(1, Math.min(5, Math.round((pObt / pMaxT) * 5)));
+      } else {
+        maxPt = pMaxT;
+        pt = pObt;
+      }
+    } else if(__tPlan.modo === 'escala5'){
+      maxPt = 5;
+      pt = Number(e.puntaje || 0);
+    } else {
+      const r = tareaPuntosReales_(e, tarea);
+      maxPt = r.total;
+      pt = r.logrado;
+    }
+    if(ci && ci.length >= 5) puntosPorAlumno[ci] = pt;
+    if(nom) puntosPorNombre[nom] = pt;
+  });
+
+  if(!Object.keys(puntosPorAlumno).length && !Object.keys(puntosPorNombre).length){
+    return toast('⚠️ Ninguna entrega tiene cédula ni nombre válido para cruzar con la planilla');
+  }
+
+  const payload = {
+    id: 'tar_' + tarea.id,
+    titulo: '[Tarea PWA] ' + String(tarea.titulo || ''),
+    fecha: new Date().toISOString().slice(0, 10),
+    materia: __tPlan.materia,
+    slotId: __tPlan.slotId,
+    maxPt: maxPt,
+    indicadores: ['Tarea interactiva: ' + String(tarea.titulo || '') + ' (' + maxPt + ' pts)'],
+    puntosPorAlumno: puntosPorAlumno,
+    puntosPorNombre: puntosPorNombre,
+    resultados: puntosPorAlumno,
+    docente: (currentUser && currentUser.name) || 'Docente'
+  };
+
+  jsonpCall(__tPlan.url, { cotejosave: '1', data: JSON.stringify(payload) }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('❌ ' + ((r && r.error) || 'No se pudo enviar a la planilla'));
+    try {
+      const mV = loadStore('tar_slots_vinc', {});
+      mV['tar_' + String(__tPlan.tareaId) + '|' + String(__tPlan.materia || '')] = __tPlan.slotId;
+      saveStore('tar_slots_vinc', mV);
+    } catch(e) {}
+    closeModal();
+    toast('✅ Notas enviadas a ' + r.hoja + ' (' + r.slot + ' · ' + r.maxPt + ' pts · ' + r.actualizados + ' alumnos)');
+  }, { timeout: 25000 });
+}
+
 </script>
 <div id="printArea"></div>
 </body>
