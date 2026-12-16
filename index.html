@@ -9,6 +9,10 @@
 <meta http-equiv="Expires" content="0">
 <title>Mi Escuela App — PWA Esc. 1.281 Katueté v2.7 (Padre: solo lectura + mensajes)</title>
 <link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi Escuela 1281">
 <!-- 🚫 El sello «Powered by Netlify» lo inyecta Netlify y tapaba el menú del celular.
      Se oculta desde el arranque (además de borrarlo por JS). -->
 <style id="sinSelloNetlify">
@@ -415,7 +419,7 @@ function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
 const APP_VERSION='2.4-v3130';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.133';
+const APP_VERSION_UI='v3.134';
 const _prevVer = localStorage.getItem('app_version') || '';
 if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3129' && _prevVer !== '2.4-v3128' && _prevVer !== '2.4-v3127' && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
@@ -12974,7 +12978,17 @@ try{
 }catch(e){}
 try { appActualizarAviso(); } catch(e){}
 let deferredPrompt=null; window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e; const b=document.getElementById('btnInstall'); if(b) b.style.display='inline-flex';});
-function promptInstall(){ if(deferredPrompt) deferredPrompt.prompt(); else toast('📲 Menú ⋮ → Agregar a pantalla principal'); }
+function esDispositivoIOS_(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+if(esDispositivoIOS_() && window.navigator.standalone === true){ const b=document.getElementById('btnInstall'); if(b) b.style.display='none'; }
+function promptInstall(){
+  if(deferredPrompt){ deferredPrompt.prompt(); return; }
+  if(esDispositivoIOS_()){
+    if(window.navigator.standalone === true){ toast('✅ La app ya está instalada en este iPhone'); return; }
+    alert('📲 Cómo instalar en iPhone / iPad:\n\n1. Abrí este enlace en Safari (no desde WhatsApp).\n2. Tocá el botón Compartir (cuadradito con flecha ⬆️ abajo).\n3. Bajá y tocá «Agregar a pantalla de inicio» → «Agregar».');
+    return;
+  }
+  toast('📲 Menú ⋮ → Agregar a pantalla principal');
+}
 
 /* ============================================================================
  * ☑️ LISTAS DE COTEJO (Docentes y Dirección -> suma directo en planilla)
