@@ -419,7 +419,7 @@ function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
 const APP_VERSION='2.4-v3130';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.136';
+const APP_VERSION_UI='v3.137';
 const _prevVer = localStorage.getItem('app_version') || '';
 if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3129' && _prevVer !== '2.4-v3128' && _prevVer !== '2.4-v3127' && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
@@ -6832,7 +6832,8 @@ function renderAlumnos(){
         <button class="btn btn-ghost" onclick="importarAlumnosModal()">⬆️ Importar Excel/CSV</button>
         <button class="btn btn-ghost" onclick="exportarAlumnosCSV()">⬇️ Exportar</button>
         <button class="btn btn-ghost" onclick="navigate('movimientos')">🎓 Movimientos</button>
-        <button class="btn btn-ghost" onclick="openConfigPlanilla()">🔗 Planillas por curso</button>
+        ${(currentUser && currentUser.role === 'director') ? `<button class="btn btn-ghost" onclick="nr1281VerAuditoria_()">🛡️ Auditoría de cambios</button>` : ''}
+      <button class="btn btn-ghost" onclick="openConfigPlanilla()">🔗 Planillas por curso</button>
       </div>
     </div>
     ${alumnosPendiente() ? `<div style="background:#FEF2F2;border:2px solid #FCA5A5;border-radius:12px;padding:11px 13px;margin-top:10px">
@@ -8107,7 +8108,7 @@ function esDirector() { return currentUser && currentUser.role === 'director'; }
 
 /* ---------------- materias del 9no (nombres reales de la planilla) -------- */
 const MATERIAS_COMUN_3C = [
-  'LENGUA Y LITERATURA CASTELLANA', 'LENGUA Y LITERATURA GUARANI', 'EDUCACION ARTISTICA',
+  'CASTELLANO', 'GUARANI', 'EDUCACION ARTISTICA',
   'MATEMATICA', 'HISTORIA Y GEOGRAFIA', 'FORMACION ETICA Y CIUDADANA',
   'CIENCIAS DE LA NATURALEZA Y DE LA SALUD', 'TRABAJO Y TECNOLOGIA', 'EDUCACION FISICA'
 ];
@@ -13054,7 +13055,8 @@ function cotejoMateriasParaCurso_(curso){
   const g = (curso && curso.grado) || '7mo Grado';
   const delGrado = (typeof materiasDeGrado === 'function') ? (materiasDeGrado(g) || []) : [];
   if(currentUser && currentUser.role === 'docente'){
-    const mias = (typeof materiasDelDocente === 'function') ? materiasDelDocente() : [];
+    const _normMat3C = x => x === 'LENGUA Y LITERATURA CASTELLANA' ? 'CASTELLANO' : (x === 'LENGUA Y LITERATURA GUARANI' ? 'GUARANI' : x);
+    const mias = ((typeof materiasDelDocente === 'function') ? materiasDelDocente() : []).map(_normMat3C);
     if(delGrado.length){
       const coinc = mias.filter(m => delGrado.indexOf(m) >= 0);
       if(coinc.length){
@@ -13066,7 +13068,7 @@ function cotejoMateriasParaCurso_(curso){
     if(mias && mias.length) return mias;
   }
   if(delGrado.length) return delGrado;
-  return ['LENGUA Y LITERATURA CASTELLANA'];
+  return ['CASTELLANO'];
 }
 
 function cotejoUrlCurso_(curso){
@@ -14150,6 +14152,7 @@ function nr1281ConfirmarVolcar_(){
     motivo: String(document.getElementById('nr1281Instrumento')?.value || __nr1281.instrumento || 'Carga rápida desde App').trim(),
     docente: (currentUser && currentUser.name) || 'Docente',
     ci_docente: (currentUser && currentUser.cedula) || '',
+    editarColumna: Boolean(__nr1281.colActual && Number(__nr1281.colActual.col) === col && __nr1281.colActual.etapa === __nr1281.etapa),
     notas_por_ci: notas_por_ci
   };
 
@@ -14165,6 +14168,40 @@ function nr1281ConfirmarVolcar_(){
     toast(`✅ ${r.escritos} puntajes guardados en ${r.hoja} (${r.columna_label}) · ${r.auditados||0} registro(s) en auditoría`);
     refrescar('calificaciones');
   }, { timeout: 25000 });
+}
+
+
+function nr1281VerAuditoria_(){
+  const { curso } = nrAsegurarCurso_();
+  const url = nrUrlCurso_(curso);
+  if(!url) return toast('⚠️ Este curso no tiene planilla vinculada.');
+  toast('⏳ Leyendo LOG_CAMBIOS_NOTAS...');
+  jsonpCall(url, { nrlog: '1' }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('❌ ' + ((r && r.error) || 'No se pudo leer la auditoría.'));
+    const regs = Array.isArray(r.registros) ? r.registros : [];
+    const body = regs.length
+      ? `<div class="table-wrap" style="max-height:380px;overflow:auto"><table>
+          <tr><th>Fecha</th><th>Docente</th><th>Materia / Col.</th><th>Estudiante</th><th>Cambio</th><th>Motivo</th></tr>
+          ${regs.map(x => `<tr>
+            <td style="font-size:11px;white-space:nowrap">${cotejoEsc_(x.fecha)}</td>
+            <td style="font-size:11.5px"><b>${cotejoEsc_(x.docente)}</b></td>
+            <td style="font-size:11.5px">${cotejoEsc_(x.materia)}<br><small style="color:var(--muted)">${cotejoEsc_(x.etapa)} · ${cotejoEsc_(x.columna)}</small></td>
+            <td style="font-size:11.5px">${cotejoEsc_(x.nombreAlumno)}<br><small style="color:var(--muted)">CI: ${cotejoEsc_(x.ciAlumno)}</small></td>
+            <td style="font-size:12px;white-space:nowrap"><b>${cotejoEsc_(x.anterior)} → <span style="color:#059669">${cotejoEsc_(x.nuevo)}</span></b></td>
+            <td style="font-size:11px">${cotejoEsc_(x.motivo || x.instrumento)}</td>
+          </tr>`).join('')}
+        </table></div>`
+      : `<p style="color:var(--muted);font-size:13px;padding:12px 0">Todavía no hay cambios registrados en <b>LOG_CAMBIOS_NOTAS</b> para este curso.</p>`;
+    openModal(`
+      <h3 style="margin:0 0 6px;color:var(--navy)">🛡️ Auditoría de cambios de notas</h3>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 10px">${cotejoEsc_(curso ? curso.label : '')} · Últimos ${regs.length} registro(s) de <b>LOG_CAMBIOS_NOTAS</b>.</p>
+      ${body}
+      <div style="display:flex;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-primary" onclick="closeModal()">Cerrar</button>
+      </div>
+    `);
+  }, { timeout: 20000 });
 }
 
 </script>
