@@ -419,7 +419,7 @@ function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
 const APP_VERSION='2.4-v3130';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.140';
+const APP_VERSION_UI='v3.141';
 const _prevVer = localStorage.getItem('app_version') || '';
 if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3129' && _prevVer !== '2.4-v3128' && _prevVer !== '2.4-v3127' && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
@@ -10447,12 +10447,28 @@ function docenteChecksMaterias(marcadas, gradosForzados) {
     const gs = grados.filter(g => cic.grados.indexOf(g) >= 0);
     if (!gs.length) return;
     if (cic.id === 'c3') {
-      gs.forEach(g => {
-        const mats = materiasDeGrado(g);
+      const listas = gs.map(g => ({ g, mats: materiasDeGrado(g) }));
+      const comunes = (listas.length > 1)
+        ? listas[0].mats.filter(m => listas.every(x => x.mats.indexOf(m) >= 0))
+        : [];
+      if (comunes.length) {
         html += `<div style="font-size:11px;font-weight:800;color:#1D4ED8;margin:6px 0 2px;border-top:1px solid #E2E8F0;padding-top:6px">
-            ${g}</div>`;
-        mats.forEach(m => {
+            Materias comunes — ${gs.join(', ')}</div>`;
+        comunes.forEach(m => {
           if (vistas.has(m)) return;
+          vistas.add(m);
+          html += `<label style="display:flex;gap:7px;align-items:flex-start;font-size:12.5px;padding:3px 0">
+            <input type="checkbox" class="dm" value="${m}" ${marcadas.has(m) ? 'checked' : ''} style="margin-top:2px">
+            <span>${m}</span></label>`;
+        });
+      }
+      listas.forEach(({ g, mats }) => {
+        const esp = mats.filter(m => !vistas.has(m));
+        if (!esp.length) return;
+        const titulo = comunes.length ? `Específicas de ${g}` : g;
+        html += `<div style="font-size:11px;font-weight:800;color:#1D4ED8;margin:6px 0 2px;border-top:1px solid #E2E8F0;padding-top:6px">
+            ${titulo}</div>`;
+        esp.forEach(m => {
           vistas.add(m);
           html += `<label style="display:flex;gap:7px;align-items:flex-start;font-size:12.5px;padding:3px 0">
             <input type="checkbox" class="dm" value="${m}" ${marcadas.has(m) ? 'checked' : ''} style="margin-top:2px">
