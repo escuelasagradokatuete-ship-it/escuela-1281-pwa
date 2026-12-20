@@ -419,7 +419,7 @@ function loadStore(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb
 // FORZAR ACTUALIZACIÓN A v2.1 - Tareas interactivas
 const APP_VERSION='2.4-v3130';
 /** 🏷️ sello que se muestra en el menú (dirección + versión de la PWA). Se cambia solo acá. */
-const APP_VERSION_UI='v3.135';
+const APP_VERSION_UI='v3.136';
 const _prevVer = localStorage.getItem('app_version') || '';
 if(_prevVer !== APP_VERSION && _prevVer !== '2.4-v3129' && _prevVer !== '2.4-v3128' && _prevVer !== '2.4-v3127' && _prevVer !== '2.4-v3126' && _prevVer !== '2.4-v3125' && _prevVer !== '2.4-v3124' && _prevVer !== '2.4-v3123' && _prevVer !== '2.4-v3122' && _prevVer !== '2.4-v3121' && _prevVer !== '2.4-v3120' && _prevVer !== '2.4-v3119' && _prevVer !== '2.4-v3118' && _prevVer !== '2.4-v3117' && _prevVer !== '2.4-v3116' && _prevVer !== '2.4-v3115' && _prevVer !== '2.4-v3114' && _prevVer !== '2.4-v3113' && _prevVer !== '2.4-v3112' && _prevVer !== '2.4-v3111' && _prevVer !== '2.4-v3110' && _prevVer !== '2.4-v3109' && _prevVer !== '2.4-v3108' && _prevVer !== '2.4-v3107' && _prevVer !== '2.4-v3106' && _prevVer !== '2.4-v3105' && _prevVer !== '2.4-v3104' && _prevVer !== '2.4-v3103' && _prevVer !== '2.4-v3102' && _prevVer !== '2.4-v3101' && _prevVer !== '2.4-v3100' && _prevVer !== '2.4-v399b' && _prevVer !== '2.4-v399' && _prevVer !== '2.4-v398' && _prevVer !== '2.4-v397' && _prevVer !== '2.4-v396' && _prevVer !== '2.4-v395n'){
   // v3.95g: limpiar datos de prueba (9no grado, justificativos y avisos de prueba), dejando 1er Grado TM.
@@ -11069,7 +11069,15 @@ function renderCalificaciones(){
     const matActual = window.calMateria && mats.indexOf(window.calMateria)>=0 ? window.calMateria : mats[0];
     const lista = alumnos.slice(0, 60);
     const _calCurso = (typeof asisEtiquetaActual === 'function') ? asisEtiquetaActual() : '9no Grado';
-    return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">📊 Calificaciones — ${contenidoAdminEsc_(_calCurso)} · ${contenidoAdminEsc_(matActual||'—')}</div><div class="card-sub">${soyDoc?'Resultado de la PWA de tu materia • lo ven los padres de tus alumnos':'Carga de notas por trimestre • Se sincroniza a la PWA de cada padre'}</div></div><span class="pill pill-blue">${currentUser.name}</span></div>
+    const _calModo = window.__calModo || 'rapida';
+    const _calTabs = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn ${_calModo==='rapida'?'btn-primary':'btn-ghost'}" onclick="window.__calModo='rapida';refrescar('calificaciones')">📝 Carga rápida (Planilla MEC)</button>
+      <button class="btn ${_calModo==='resumen'?'btn-primary':'btn-ghost'}" onclick="window.__calModo='resumen';refrescar('calificaciones')">📊 Resumen trimestral</button>
+    </div>`;
+    if(_calModo === 'rapida' && typeof renderNotasRapida1281_ === 'function'){
+      return _calTabs + renderNotasRapida1281_();
+    }
+    return _calTabs + `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div class="card-title">📊 Calificaciones — ${contenidoAdminEsc_(_calCurso)} · ${contenidoAdminEsc_(matActual||'—')}</div><div class="card-sub">${soyDoc?'Resultado de la PWA de tu materia • lo ven los padres de tus alumnos':'Carga de notas por trimestre • Se sincroniza a la PWA de cada padre'}</div></div><span class="pill pill-blue">${currentUser.name}</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><select class="select" style="width:auto" onchange="window.calMateria=this.value;refrescar('calificaciones')">${mats.map(m=>`<option ${m===matActual?'selected':''}>${m}</option>`).join('')}</select><select class="select" style="width:auto"><option>1er Trimestre</option><option>2do Trimestre</option><option>3er Trimestre</option></select><button class="btn btn-primary" onclick="toast('💾 Notas guardadas — padres notificados')">💾 Guardar notas</button><button class="btn btn-ghost" onclick="openConfigPlanilla()">🔗 Planillas por curso</button></div>
       <div class="table-wrap"><table><tr><th>#</th><th>Alumno</th><th>T1</th><th>T2</th><th>T3</th><th>Promedio</th><th>Estado</th></tr>
       ${lista.map((a,i)=>{ const n=notas.find(x=>x.alumnoId===a.id)||{}; const p=((n.t1||4)+(n.t2||4)+(n.t3||4.5))/3; return `<tr><td>${i+1}</td><td><b>${a.nombre}</b><br><span style="font-size:11px;color:var(--muted)">${a.id}</span></td>
@@ -13487,8 +13495,9 @@ function renderCotejo(){
     const alVis = __cot.alumnos.filter(a => !f || a.nombre.toLowerCase().includes(f) || a.ci.includes(f));
 
     const optsSlot = __cot.slots.map(s => {
-      const tag = s.conDatos ? `⚠️ con ${s.conDatos} notas` : 'libre';
-      return `<option value="${cotejoEsc_(s.id)}" ${s.id===ed.slotId?'selected':''}>${cotejoEsc_(s.label)} — ${tag}</option>`;
+      const bloq = Boolean(s.conDatos > 0 && (ed.esNueva || s.id !== ed.slotId));
+      const tag = s.conDatos ? `🔒 con ${s.conDatos} notas` : 'libre';
+      return `<option value="${cotejoEsc_(s.id)}" ${s.id===ed.slotId?'selected':''} ${bloq?'disabled':''}>${cotejoEsc_(s.label)} — ${tag}</option>`;
     }).join('');
 
     const indsHtml = ed.indicadores.map((txt, idx) => `
@@ -13705,8 +13714,9 @@ function tareaPlanillaPintarModal_(){
   const optsCurso = cursos.map((c, i) => `<option value="${i}" ${i===__tPlan.cursoIdx?'selected':''}>${cotejoEsc_(c.label)}</option>`).join('');
   const optsMat = mats.map(m => `<option value="${cotejoEsc_(m)}" ${m===__tPlan.materia?'selected':''}>${cotejoEsc_(m)}</option>`).join('');
   const optsSlot = __tPlan.slots.map(s => {
-    const tag = s.conDatos ? `⚠️ con ${s.conDatos} notas` : 'libre';
-    return `<option value="${cotejoEsc_(s.id)}" ${s.id===__tPlan.slotId?'selected':''}>${cotejoEsc_(s.label)} — ${tag}</option>`;
+    const bloq = Boolean(s.conDatos > 0 && s.id !== __tPlan.vinculadaSlot);
+    const tag = s.conDatos ? `🔒 con ${s.conDatos} notas` : 'libre';
+    return `<option value="${cotejoEsc_(s.id)}" ${s.id===__tPlan.slotId?'selected':''} ${bloq?'disabled':''}>${cotejoEsc_(s.label)} — ${tag}</option>`;
   }).join('');
 
   const totPts = (tarea.tipo === 'interactiva')
@@ -13820,6 +13830,340 @@ function tareaEnviarPlanillaConfirmar_(){
     } catch(e) {}
     closeModal();
     toast('✅ Notas enviadas a ' + r.hoja + ' (' + r.slot + ' · ' + r.maxPt + ' pts · ' + r.actualizados + ' alumnos)');
+  }, { timeout: 25000 });
+}
+
+
+/* ============================================================================
+ * 📝 CARGA RÁPIDA DE NOTAS (Planilla Oficial MEC · E1 / E2 · LOG_CAMBIOS_NOTAS)
+ * ============================================================================ */
+let __nr1281 = {
+  cursoIdx: 0,
+  materia: '',
+  etapa: 'E1',
+  instrumento: '',
+  totalPts: 20,
+  alumnos: [],
+  notasPrevias: {},
+  colActual: null,
+  cargando: false,
+  error: ''
+};
+
+function nrUrlCurso_(curso){
+  return (typeof cotejoUrlCurso_ === 'function') ? cotejoUrlCurso_(curso) : '';
+}
+
+function nrAsegurarCurso_(){
+  const cursos = (typeof cotejoCursosDisponibles_ === 'function') ? cotejoCursosDisponibles_() : [];
+  if(__nr1281.cursoIdx >= cursos.length) __nr1281.cursoIdx = 0;
+  const curso = cursos[__nr1281.cursoIdx] || cursos[0] || null;
+  const mats = curso && typeof cotejoMateriasParaCurso_ === 'function' ? cotejoMateriasParaCurso_(curso) : MATERIAS_9NO;
+  if(!__nr1281.materia || mats.indexOf(__nr1281.materia) < 0){
+    __nr1281.materia = mats[0] || '';
+  }
+  return { cursos, curso, mats };
+}
+
+function nrCargarAlumnosCurso_(curso){
+  const { curso: cDef } = nrAsegurarCurso_();
+  const c = curso || cDef;
+  const url = nrUrlCurso_(c);
+  if(!url){
+    __nr1281.alumnos = (typeof alumnosCurso === 'function')
+      ? alumnosCurso().map(a => ({ ci: String(a.cedula || '').replace(/\D/g, ''), nombre: a.nombre }))
+      : [];
+    return;
+  }
+  __nr1281.cargando = true;
+  __nr1281.error = '';
+  jsonpCall(url, { nrslots: '1', materia: __nr1281.materia, etapa: __nr1281.etapa }, (err, res) => {
+    __nr1281.cargando = false;
+    const r = (err && !res) ? null : (res || err);
+    if(r && r.ok && Array.isArray(r.alumnos)){
+      __nr1281.alumnos = r.alumnos;
+      __nr1281.error = '';
+    } else {
+      __nr1281.error = (r && r.error) || 'No se pudo conectar con la planilla oficial. Verificá que el Apps Script esté actualizado.';
+    }
+    if(window.__calModo === 'rapida') refrescar('calificaciones');
+  }, { timeout: 20000 });
+}
+
+function renderNotasRapida1281_(){
+  const { cursos, curso, mats } = nrAsegurarCurso_();
+  if(!__nr1281.alumnos.length && !__nr1281.cargando && !__nr1281.error){
+    __nr1281.alumnos = (typeof alumnosCurso === 'function')
+      ? alumnosCurso().map(a => ({ ci: String(a.cedula || '').replace(/\D/g, ''), nombre: a.nombre }))
+      : [];
+  }
+  const maxPts = Number(__nr1281.totalPts) || 20;
+  const optsCurso = cursos.map((c, i) => `<option value="${i}" ${i===__nr1281.cursoIdx?'selected':''}>${cotejoEsc_(c.label)}</option>`).join('');
+  const optsMat = mats.map(m => `<option value="${cotejoEsc_(m)}" ${m===__nr1281.materia?'selected':''}>${cotejoEsc_(m)}</option>`).join('');
+  const banner = __nr1281.colActual
+    ? `<div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:12.5px;color:#1E3A8A">
+        📌 Editando actualmente: <b>${cotejoEsc_(__nr1281.colActual.label)}</b> (${__nr1281.colActual.cargados} nota(s) cargadas de <b>${cotejoEsc_(__nr1281.colActual.hoja)}</b>). Al guardar, solo se registran en <b>LOG_CAMBIOS_NOTAS</b> los alumnos cuyos puntajes cambien.
+       </div>`
+    : '';
+
+  const filas = __nr1281.alumnos.map((a, i) => {
+    const ci = String(a.ci || '').replace(/\D/g, '');
+    const prev = (__nr1281.notasPrevias && __nr1281.notasPrevias[ci] !== undefined) ? __nr1281.notasPrevias[ci] : '';
+    return `<tr data-ci="${cotejoEsc_(ci)}" data-nombre="${cotejoEsc_(a.nombre || '')}">
+      <td style="color:var(--muted);font-weight:700;width:40px">${i+1}</td>
+      <td><b>${cotejoEsc_(a.nombre || '')}</b><br><span style="font-size:11px;color:var(--muted)">CI: ${cotejoEsc_(ci)}</span></td>
+      <td style="text-align:center;width:130px">
+        <input id="nrPts1281_${ci}" class="input nr1281-inp-pt" type="number" min="0" max="${maxPts}" step="0.5" data-idx="${i}" value="${prev}" placeholder="—"
+          style="text-align:center;font-weight:700;padding:7px 6px;width:96px"
+          onkeydown="nr1281Navegar_(event, ${i})"
+          oninput="nr1281ValidarTope_(this)">
+      </td>
+      <td style="text-align:center;width:85px">
+        <input id="nrAus1281_${ci}" type="checkbox" style="width:18px;height:18px;cursor:pointer" onchange="nr1281ToggleAusente_('${ci}', this.checked)">
+      </td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="4" style="padding:14px;text-align:center;color:var(--muted)">No hay estudiantes activos en este curso.</td></tr>`;
+
+  return `<div class="card" style="border-top:4px solid var(--blue)">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+      <div>
+        <div class="card-title" style="margin:0">📝 Carga rápida de puntajes (Planilla Oficial MEC)</div>
+        <div class="card-sub" style="margin:2px 0 0">Escribí el puntaje y usá <b>Enter</b> o <b>↓ / ↑</b> para moverte. El instrumento se transcribe en la <b>fila 3</b> de la columna elegida y cada cambio queda en <b>LOG_CAMBIOS_NOTAS</b>.</div>
+      </div>
+      <span class="pill pill-blue">${cotejoEsc_((currentUser && currentUser.name) || 'Docente')}</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0">
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Curso</label>
+        <select class="select" onchange="__nr1281.cursoIdx=Number(this.value)||0;__nr1281.colActual=null;__nr1281.notasPrevias={};__nr1281.materia='';nrCargarAlumnosCurso_();refrescar('calificaciones')">${optsCurso}</select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Materia / Área</label>
+        <select class="select" onchange="__nr1281.materia=this.value;__nr1281.colActual=null;__nr1281.notasPrevias={};nrCargarAlumnosCurso_();refrescar('calificaciones')">${optsMat}</select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Etapa del año lectivo</label>
+        <select id="nr1281Etapa" class="select" onchange="__nr1281.etapa=this.value;__nr1281.colActual=null;__nr1281.notasPrevias={};refrescar('calificaciones')">
+          <option value="E1" ${__nr1281.etapa==='E1'?'selected':''}>1.ª Etapa (E1 · Feb–Jun)</option>
+          <option value="E2" ${__nr1281.etapa==='E2'?'selected':''}>2.ª Etapa (E2 · Jul–Nov)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:10px">
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Instrumento / Motivo (se copia en fila 3)</label>
+        <input id="nr1281Instrumento" class="input" value="${cotejoEsc_(__nr1281.instrumento)}" oninput="__nr1281.instrumento=this.value" placeholder="Ej: Prueba Escrita 1 / Trabajo práctico">
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted)">Total de puntos</label>
+        <input id="nr1281TotalPts" type="number" min="1" class="input" value="${maxPts}" oninput="__nr1281.totalPts=Number(this.value)||20;nr1281ActualizarMax_()">
+      </div>
+    </div>
+
+    ${__nr1281.error ? `<div class="mini-alert" style="margin-bottom:10px;background:#FEF2F2;border-color:#FECACA;color:#991B1B">⚠️ ${cotejoEsc_(__nr1281.error)}</div>` : ''}
+    ${banner}
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn btn-primary" onclick="nr1281AbrirModalCargarActuales_()">👁️ Cargar notas actuales</button>
+      <button class="btn btn-primary" style="background:#059669;border-color:#059669" onclick="nr1281AbrirModalVolcar_()">📤 Guardar en Planilla Oficial MEC (ACT/PROY)</button>
+      <button class="btn btn-ghost" onclick="nr1281CompletarVaciosCero_()">0️⃣ Completar vacíos con 0</button>
+      <button class="btn btn-ghost" onclick="nrCargarAlumnosCurso_()">🔄 Sincronizar nómina</button>
+      <button class="btn btn-ghost" onclick="openConfigPlanilla()">🔗 Planillas por curso</button>
+    </div>
+
+    <div class="table-wrap" id="nr1281TablaWrap">
+      <table>
+        <tr>
+          <th style="width:40px">#</th>
+          <th>Estudiante</th>
+          <th style="text-align:center;width:130px">Puntaje (0–${maxPts})</th>
+          <th style="text-align:center;width:85px">Ausente</th>
+        </tr>
+        ${filas}
+      </table>
+    </div>
+  </div>`;
+}
+
+function nr1281Navegar_(e, idxActual){
+  if(e.key === 'Enter' || e.key === 'ArrowDown'){
+    e.preventDefault();
+    let k = idxActual + 1;
+    while(k < __nr1281.alumnos.length){
+      const sig = document.querySelector(`.nr1281-inp-pt[data-idx="${k}"]`);
+      if(sig && !sig.disabled){ sig.focus(); sig.select(); return; }
+      k++;
+    }
+  } else if(e.key === 'ArrowUp'){
+    e.preventDefault();
+    let k = idxActual - 1;
+    while(k >= 0){
+      const ant = document.querySelector(`.nr1281-inp-pt[data-idx="${k}"]`);
+      if(ant && !ant.disabled){ ant.focus(); ant.select(); return; }
+      k--;
+    }
+  }
+}
+
+function nr1281ValidarTope_(inp){
+  const maxPts = Number(document.getElementById('nr1281TotalPts')?.value || __nr1281.totalPts || 20);
+  if(inp.value === '') return;
+  const val = Number(inp.value);
+  if(val > maxPts){
+    inp.value = maxPts;
+    toast(`⚠️ El puntaje máximo es ${maxPts}`);
+  } else if(val < 0){
+    inp.value = 0;
+  }
+}
+
+function nr1281ActualizarMax_(){
+  const maxPts = Number(document.getElementById('nr1281TotalPts')?.value || 20);
+  document.querySelectorAll('.nr1281-inp-pt').forEach(inp => {
+    inp.max = maxPts;
+    nr1281ValidarTope_(inp);
+  });
+}
+
+function nr1281ToggleAusente_(ci, esAusente){
+  const inp = document.getElementById('nrPts1281_' + ci);
+  if(!inp) return;
+  inp.disabled = esAusente;
+  if(esAusente) inp.value = '';
+}
+
+function nr1281CompletarVaciosCero_(){
+  document.querySelectorAll('.nr1281-inp-pt').forEach(inp => {
+    if(!inp.disabled && inp.value === '') inp.value = '0';
+  });
+  toast('0️⃣ Casillas vacías completadas con 0');
+}
+
+function nr1281AbrirModalCargarActuales_(){
+  const { curso } = nrAsegurarCurso_();
+  const url = nrUrlCurso_(curso);
+  if(!url) return toast('⚠️ Este curso no tiene planilla vinculada.');
+  toast('⏳ Leyendo columnas de la planilla oficial...');
+  jsonpCall(url, { nrslots: '1', materia: __nr1281.materia, etapa: __nr1281.etapa }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('⚠️ ' + ((r && r.error) || 'No se pudo leer la planilla oficial.'));
+    const slots = r.slots || [];
+    if(!slots.length) return toast('⚠️ No se detectaron columnas ACT o PROY en ' + r.hoja);
+    openModal(`
+      <h3 style="margin:0 0 6px;color:var(--navy)">👁️ Cargar notas actuales de la planilla</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px">Hoja detectada: <b>${cotejoEsc_(r.hoja)}</b> · Etapa: <b>${__nr1281.etapa}</b> · Elegí la columna para traer los puntajes guardados y corregir solo al estudiante que haga falta.</p>
+      <select id="nr1281SelCargar" class="select" style="margin-bottom:14px">
+        ${slots.map(s => `<option value="${s.col}" data-label="${cotejoEsc_(s.label)}" data-max="${s.maxPt||20}" data-cargados="${s.cargados||0}">${cotejoEsc_(s.label)} — Máx actual: ${s.maxPt||0} pts (${s.cargados||0} notas)</option>`).join('')}
+      </select>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="nr1281ConfirmarCargarActuales_('${cotejoEsc_(r.hoja)}')">⬇️ Traer notas</button>
+      </div>
+    `);
+  }, { timeout: 20000 });
+}
+
+function nr1281ConfirmarCargarActuales_(hoja){
+  const sel = document.getElementById('nr1281SelCargar');
+  if(!sel || !sel.value) return;
+  const opt = sel.options[sel.selectedIndex];
+  const col = Number(sel.value);
+  const label = opt.dataset.label || ('Col. ' + col);
+  const { curso } = nrAsegurarCurso_();
+  const url = nrUrlCurso_(curso);
+  closeModal();
+  toast('⏳ Cargando puntajes actuales...');
+  jsonpCall(url, { nrcol: '1', hoja: hoja, materia: __nr1281.materia, col: col, etapa: __nr1281.etapa }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('❌ ' + ((r && r.error) || 'No se pudieron leer las notas actuales.'));
+    __nr1281.notasPrevias = r.notas || {};
+    if(r.maxPt > 0) __nr1281.totalPts = Number(r.maxPt);
+    if(r.instrumento) __nr1281.instrumento = String(r.instrumento);
+    const nCarg = Object.keys(__nr1281.notasPrevias).length;
+    __nr1281.colActual = { col, label, hoja: r.hoja, etapa: __nr1281.etapa, cargados: nCarg };
+    refrescar('calificaciones');
+    toast(`✅ ${nCarg} nota(s) cargadas desde ${label}`);
+  }, { timeout: 20000 });
+}
+
+function nr1281AbrirModalVolcar_(){
+  const cargados = Array.from(document.querySelectorAll('.nr1281-inp-pt')).filter(inp => !inp.disabled && inp.value !== '').length;
+  if(!cargados) return toast('⚠️ Escribí al menos un puntaje antes de guardar en la planilla.');
+  const { curso } = nrAsegurarCurso_();
+  const url = nrUrlCurso_(curso);
+  if(!url) return toast('⚠️ Este curso no tiene planilla vinculada.');
+  toast('⏳ Leyendo columnas de la planilla oficial del MEC...');
+  jsonpCall(url, { nrslots: '1', materia: __nr1281.materia, etapa: __nr1281.etapa }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('⚠️ ' + ((r && r.error) || 'No se pudo conectar con la planilla.'));
+    const slots = r.slots || [];
+    const esMisma = s => __nr1281.colActual && Number(__nr1281.colActual.col) === Number(s.col) && __nr1281.colActual.etapa === __nr1281.etapa;
+    const bloq = s => Boolean((s.bloqueada || Number(s.cargados || 0) > 0) && !esMisma(s));
+    const disponibles = slots.filter(s => !bloq(s));
+    const pre = disponibles.find(s => esMisma(s)) || disponibles[0] || null;
+    openModal(`
+      <h3 style="margin:0 0 6px;color:var(--navy)">📤 Guardar en Planilla Oficial MEC</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px">Hoja detectada: <b>${cotejoEsc_(r.hoja)}</b> · Etapa: <b>${__nr1281.etapa}</b> · Las columnas que ya tienen puntajes aparecen <b>🔒 deshabilitadas</b> para proteger los datos existentes.</p>
+      <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Casilla de destino (ACT o PROY):</label>
+      <select id="nr1281SelSlot" class="select" style="margin-bottom:10px" ${!pre?'disabled':''}>
+        ${slots.map(s => {
+          const b = bloq(s);
+          const selAttr = pre && Number(s.col) === Number(pre.col) ? 'selected' : '';
+          return `<option value="${s.col}" data-label="${cotejoEsc_(s.label)}" ${b?'disabled':''} ${selAttr}>${cotejoEsc_(s.label)} — Máx actual: ${s.maxPt||0} pts (${s.cargados||0} notas)${b?' 🔒':''}</option>`;
+        }).join('')}
+      </select>
+      ${!pre ? `<div class="mini-alert" style="margin-bottom:12px;background:#FFFBEB;border-color:#FDE68A;color:#92400E">🔒 Todas las columnas ya tienen puntajes guardados. Usá <b>«👁️ Cargar notas actuales»</b> para corregir una columna existente.</div>` : ''}
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-primary" style="background:#059669;border-color:#059669" onclick="nr1281ConfirmarVolcar_()" ${!pre?'disabled':''}>💾 Escribir puntajes ahora</button>
+      </div>
+    `);
+  }, { timeout: 20000 });
+}
+
+function nr1281ConfirmarVolcar_(){
+  const sel = document.getElementById('nr1281SelSlot');
+  if(!sel || !sel.value || sel.disabled) return toast('🔒 No hay columna disponible seleccionada.');
+  const opt = sel.options[sel.selectedIndex];
+  if(opt && opt.disabled) return toast('🔒 Esa columna está bloqueada porque ya tiene puntajes.');
+
+  const col = Number(sel.value);
+  const colLabel = (opt && opt.dataset && opt.dataset.label) || ('Col. ' + col);
+  const notas_por_ci = {};
+  document.querySelectorAll('.nr1281-inp-pt').forEach(inp => {
+    if(inp.disabled || inp.value === '') return;
+    const tr = inp.closest('tr[data-ci]');
+    if(!tr) return;
+    const ci = String(tr.dataset.ci || '').replace(/\D/g, '');
+    if(ci) notas_por_ci[ci] = Number(inp.value);
+  });
+
+  const payload = {
+    materia: __nr1281.materia,
+    etapa: __nr1281.etapa,
+    col_destino: col,
+    columna_label: colLabel,
+    max_pt: Number(document.getElementById('nr1281TotalPts')?.value || __nr1281.totalPts || 20),
+    instrumento: String(document.getElementById('nr1281Instrumento')?.value || __nr1281.instrumento || '').trim(),
+    motivo: String(document.getElementById('nr1281Instrumento')?.value || __nr1281.instrumento || 'Carga rápida desde App').trim(),
+    docente: (currentUser && currentUser.name) || 'Docente',
+    ci_docente: (currentUser && currentUser.cedula) || '',
+    notas_por_ci: notas_por_ci
+  };
+
+  const { curso } = nrAsegurarCurso_();
+  const url = nrUrlCurso_(curso);
+  closeModal();
+  toast('⏳ Escribiendo notas en la planilla oficial del MEC...');
+  jsonpCall(url, { nrsave: '1', data: JSON.stringify(payload) }, (err, res) => {
+    const r = (err && !res) ? null : (res || err);
+    if(!r || !r.ok) return toast('❌ ' + ((r && r.error) || 'No se pudo escribir en la planilla.'));
+    __nr1281.notasPrevias = Object.assign({}, __nr1281.notasPrevias, notas_por_ci);
+    __nr1281.colActual = { col: r.col, label: r.columna_label, hoja: r.hoja, etapa: __nr1281.etapa, cargados: Object.keys(__nr1281.notasPrevias).length };
+    toast(`✅ ${r.escritos} puntajes guardados en ${r.hoja} (${r.columna_label}) · ${r.auditados||0} registro(s) en auditoría`);
+    refrescar('calificaciones');
   }, { timeout: 25000 });
 }
 
